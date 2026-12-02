@@ -21,6 +21,26 @@ from bs4 import BeautifulSoup
 from tabulate import tabulate
 from utils import get_all_features
 
+# Per-suburb tech tallies for each breakdown date, split into one file per year: a single file for all years grew past
+# GitHub's 100 MB file limit in Sep 2026, after which every weekly "Update Breakdown" push was rejected.
+BREAKDOWN_SUBURBS_FILE = "results/breakdown-suburbs-{year}.json"
+
+
+def read_all_breakdown_suburbs() -> dict:
+    """Read the per-suburb breakdowns for all years, as {date: {state: {suburb: {tech: count}}}}."""
+    breakdown_suburbs = {}
+    for filename in sorted(glob.glob(BREAKDOWN_SUBURBS_FILE.format(year="*"))):
+        breakdown_suburbs |= utils.read_json_file(filename)
+    return breakdown_suburbs
+
+
+def write_breakdown_suburbs(breakdown_suburbs: dict):
+    """Write the per-suburb breakdowns, one file per year of the date keys given."""
+    for year in sorted({date[:4] for date in breakdown_suburbs}):
+        year_data = {date: v for date, v in sorted(breakdown_suburbs.items()) if date.startswith(year)}
+        utils.write_json_file(BREAKDOWN_SUBURBS_FILE.format(year=year), year_data, indent=None)
+
+
 NBN_UPGRADE_DATES_URL = (
     "https://www.nbnco.com.au/corporate-information/media-centre/media-statements/nbnco-announces-suburbs-and"
     "-towns-where-an-additional-ninty-thousand-homes-and-businesses-will-become-eligible-for-fibre-upgrades"
@@ -212,8 +232,7 @@ def update_historical_tech_and_upgrade_breakdown():
     # starting from ancient history, move forward 7 days at a time
     breakdown_file = "results/breakdown.json"
     breakdowns = utils.read_json_file(breakdown_file, True)
-    breakdown_suburbs_file = "results/breakdown-suburbs.json"
-    breakdown_suburbs = utils.read_json_file(breakdown_suburbs_file, True)
+    breakdown_suburbs = read_all_breakdown_suburbs()
 
     co_date = datetime(2023, 5, 23)
     while co_date < datetime.now():
@@ -227,7 +246,7 @@ def update_historical_tech_and_upgrade_breakdown():
             breakdowns[date_key] = get_tech_and_upgrade_breakdown(checkout_dir)
             breakdown_suburbs[date_key] = breakdowns[date_key].pop("suburb_tech")
             utils.write_json_file(breakdown_file, breakdowns)  # save each time
-            utils.write_json_file(breakdown_suburbs_file, breakdown_suburbs, indent=None)  # save each time
+            write_breakdown_suburbs(breakdown_suburbs)  # save each time
         co_date += timedelta(days=7)
 
     # print tech+upgrade breakdown
@@ -277,7 +296,7 @@ def generate_state_breakdown():
     """Generate results/breakdown.STATE.csv containing history of connection-types by state"""
     output = {}
     all_ctypes = set()
-    for date, state_info in utils.read_json_file("results/breakdown-suburbs.json").items():
+    for date, state_info in sorted(read_all_breakdown_suburbs().items()):
         logging.info("Processing %s", date)
         output[date] = {}
         for state, suburb_list in state_info.items():
@@ -368,9 +387,9 @@ def update_breakdown():
     """Update the breakdown.json file with the latest results (vs current checkout)."""
     breakdown_file = "results/breakdown.json"
     breakdowns = utils.read_json_file(breakdown_file, True)
-    breakdown_suburbs_file = "results/breakdown-suburbs.json"
-    breakdown_suburbs = utils.read_json_file(breakdown_suburbs_file, True)
     date_key = datetime.now().date().isoformat()
+    breakdown_suburbs_file = BREAKDOWN_SUBURBS_FILE.format(year=date_key[:4])
+    breakdown_suburbs = utils.read_json_file(breakdown_suburbs_file, True)
     if date_key in breakdowns:
         logging.info("Skipping %s", date_key)
     else:
