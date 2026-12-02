@@ -17,10 +17,15 @@ class NBNApi:
     LOOKUP_URL = "https://places.nbnco.net.au/places/v1/autocomplete?query="
     DETAIL_URL = "https://places.nbnco.net.au/places/v2/details/"
     HEADERS = {"referer": "https://www.nbnco.com.au/"}
+    # (connect, read) seconds: without a timeout a stalled connection can hang a worker thread indefinitely
+    TIMEOUT = (10, 30)
 
     def __init__(self):
         self.session = requests.Session()
-        self.session.mount("http://", HTTPAdapter(max_retries=(Retry(total=5))))
+        # Both API URLs are https://, so the retry adapter must be mounted there (it was previously only on http://,
+        # which meant no request was ever retried). Retry transient connection errors and 429/5xx with backoff.
+        retry = Retry(total=3, backoff_factor=1, status_forcelist=(429, 500, 502, 503, 504))
+        self.session.mount("https://", HTTPAdapter(max_retries=retry))
 
     def close(self):
         """Close the cache."""
@@ -29,7 +34,7 @@ class NBNApi:
 
     def get_nbn_data_json(self, url) -> dict:
         """Gets a JSON response from a URL."""
-        r = self.session.get(url, stream=True, headers=self.HEADERS)
+        r = self.session.get(url, stream=True, headers=self.HEADERS, timeout=self.TIMEOUT)
         r.raise_for_status()
         return r.json()
 

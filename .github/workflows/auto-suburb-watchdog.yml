@@ -1,0 +1,34 @@
+name: Suburb Automatic Watchdog
+# "Suburb Automatic" keeps itself going by dispatching its next run as its last step. If a run never starts (e.g.
+# "The job was not acquired by Runner", 5 Oct 2026) or the dispatch fails, the loop stops and previously had to be
+# restarted by hand. This checks every hour and restarts it if no run is queued or in progress.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write # needed to send repository_dispatch
+
+jobs:
+  restart-if-stopped:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Restart the auto-suburb loop if it has stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          active=0
+          for status in queued in_progress waiting pending requested; do
+            n=$(gh run list --workflow auto.yml --status "$status" --limit 5 --json databaseId --jq 'length')
+            active=$((active + n))
+          done
+          if [ "$active" -gt 0 ]; then
+            echo "auto-suburb loop is running ($active active run(s)), nothing to do"
+            exit 0
+          fi
+          echo "::warning::auto-suburb loop had stopped (no queued or running runs), restarting it"
+          gh api "repos/$GH_REPO/dispatches" -f event_type=auto-suburb
