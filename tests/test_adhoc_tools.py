@@ -62,3 +62,16 @@ def test_update_suburb_dates(monkeypatch):
         SAVED_JSON[filename] = data
 
     monkeypatch.setattr("suburbs.utils.write_json_file", dummy_write_json_file)
+
+
+def test_breakdown_suburbs_split_by_year(monkeypatch, tmp_path):
+    # one file per year keeps each under GitHub's 100 MB file limit
+    monkeypatch.setattr(adhoc_tools, "BREAKDOWN_SUBURBS_FILE", str(tmp_path / "breakdown-suburbs-{year}.json"))
+    data = {
+        "2025-12-30": {"ACT": {"Acton": {"FTTP": 1}}},
+        "2026-01-06": {"ACT": {"Acton": {"FTTP": 2}}},
+        "2026-01-13": {"ACT": {"Acton": {"FTTP": 3}}},
+    }
+    adhoc_tools.write_breakdown_suburbs(data)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["breakdown-suburbs-2025.json", "breakdown-suburbs-2026.json"]
+    assert adhoc_tools.read_all_breakdown_suburbs() == data
