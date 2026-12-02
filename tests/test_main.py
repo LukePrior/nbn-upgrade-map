@@ -63,7 +63,7 @@ def test_update_breakdown(monkeypatch):
     def _dummy_read_json_file(filename: str, empty_if_missing=False) -> dict:
         if filename == "results/breakdown.json" and empty_if_missing:
             return {}
-        elif filename == "results/breakdown-suburbs.json" and empty_if_missing:
+        elif filename.startswith("results/breakdown-suburbs-") and empty_if_missing:
             return {}
         elif filename == "results/combined-suburbs.json":
             return testutils.read_test_data_json("combined-suburbs.json")  # four ACT suburbs
@@ -101,7 +101,7 @@ def test_update_breakdown_rerun(monkeypatch):
     def _dummy_read_json_file(filename: str, empty_if_missing=False) -> dict:
         if filename == "results/breakdown.json" and empty_if_missing:
             return {date_key: dummy_value}
-        elif filename == "results/breakdown-suburbs.json" and empty_if_missing:
+        elif filename.startswith("results/breakdown-suburbs-") and empty_if_missing:
             return {date_key: dummy_value}
         raise NotImplementedError(f"Unexpected filename: {filename}")
 
