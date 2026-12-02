@@ -5,6 +5,7 @@ import argparse
 import itertools
 import logging
 import os
+import sys
 import traceback
 from collections import Counter
 from collections.abc import Generator
@@ -29,7 +30,49 @@ from utils import print_progress_bar
 GNAF_PID_TO_LOC: dict[str, str] = {}
 # a cache of gnaf_pid -> Address for FTTP addresses (which won't change)
 GNAF_PID_TO_FTTP_ADDRESS: dict[str, Address] = {}
+# gnaf_pid -> Address from the previous results, used as a fallback when the NBN API lookup for an address fails
+GNAF_PID_TO_PREVIOUS_ADDRESS: dict[str, Address] = {}
 MAX_LOC_CACHE_AGE_DAYS = 180
+
+# If NBN API lookups for a suburb fail at more than this rate (once there are at least MIN_FAILURES_TO_ABORT failures)
+# then the API is treated as unavailable: the suburb is abandoned without writing results, rather than overwriting good
+# data with a partial set. (Nov 2026: a TLS chain problem made every lookup fail for a week, and ~1M addresses were
+# silently dropped from the results because failed addresses were simply left out of the output.)
+MAX_FAILURE_RATE = 0.05
+MIN_FAILURES_TO_ABORT = 20
+
+
+class NBNApiUnavailableError(Exception):
+    """Too many NBN API lookups failed for a suburb; its results should not be written."""
+
+
+class FailureTracker:
+    """Thread-safe tally of NBN API lookups and how many of them failed with a network/HTTP error."""
+
+    def __init__(self):
+        self.attempts = 0
+        self.failures = 0
+        self._lock = Lock()
+
+    def record(self, failed: bool):
+        with self._lock:
+            self.attempts += 1
+            if failed:
+                self.failures += 1
+
+    def too_many_failures(self) -> bool:
+        return self.failures >= MIN_FAILURES_TO_ABORT and self.failures > self.attempts * MAX_FAILURE_RATE
+
+
+def copy_nbn_fields(source: Address, target: Address):
+    """Copy the NBN-derived fields from one Address to another."""
+    target.loc_id = source.loc_id
+    target.tech = source.tech
+    target.upgrade = source.upgrade
+    target.tech_change_status = source.tech_change_status
+    target.program_type = source.program_type
+    target.target_eligibility_quarter = source.target_eligibility_quarter
+
 
 # map the 'upgrade' value ending with _CT to a new 'tech' status
 CT_UPGRADE_MAP = {
@@ -72,18 +115,14 @@ def select_suburb(target_suburb: str, target_state: str) -> Generator[tuple[str,
         yield by_date[processed_date]
 
 
-def get_address(nbn: NBNApi, address: Address, get_status=True) -> Address:
+def get_address(nbn: NBNApi, address: Address, get_status=True, failures: FailureTracker = None) -> Address:
     """Return an Address for the given db address, probably augmented with data from the NBN API."""
     # Check if we have cached FTTP data for this address
     if cached_fttp_address := GNAF_PID_TO_FTTP_ADDRESS.get(address.gnaf_pid):
         # Return the cached FTTP address data (FTTP tech won't change)
-        address.loc_id = cached_fttp_address.loc_id
-        address.tech = cached_fttp_address.tech
-        address.upgrade = cached_fttp_address.upgrade
-        address.tech_change_status = cached_fttp_address.tech_change_status
-        address.program_type = cached_fttp_address.program_type
-        address.target_eligibility_quarter = cached_fttp_address.target_eligibility_quarter
+        copy_nbn_fields(cached_fttp_address, address)
         return address
+    failed = False
     try:
         if loc_id := GNAF_PID_TO_LOC.get(address.gnaf_pid):
             address.loc_id = loc_id
@@ -101,12 +140,21 @@ def get_address(nbn: NBNApi, address: Address, get_status=True) -> Address:
             address.tech_change_status = address_detail.get("techChangeStatus")
             address.program_type = address_detail.get("programType")
             address.target_eligibility_quarter = address_detail.get("targetEligibilityQuarter")
-    except (requests.exceptions.RequestException, ValueError) as err:
+    except requests.exceptions.RequestException as err:
+        # network/TLS/HTTP failure: this says nothing about the address itself, so keep what we knew before
+        # (an address with no tech/upgrade is left out of the results file, i.e. it would be deleted)
+        failed = True
+        logging.warning("Error fetching NBN data for %s: %s", address.name, err)
+        if previous_address := GNAF_PID_TO_PREVIOUS_ADDRESS.get(address.gnaf_pid):
+            copy_nbn_fields(previous_address, address)
+    except ValueError as err:
         logging.warning("Error fetching NBN data for %s: %s", address.name, err)
     except Exception:
         # gobble all exceptions so we can continue processing!
         logging.warning(traceback.format_exc())
 
+    if failures is not None:
+        failures.record(failed)
     return address
 
 
@@ -119,6 +167,7 @@ def get_all_addresses(
     sub_chunk_size = chunk_size // 10
     addresses_completed = 0
     lock = Lock()
+    failures = FailureTracker()
 
     def process_chunk(addresses_chunk: AddressList):
         """Process a chunk of DB addresses, augmenting them with NBN data."""
@@ -127,7 +176,9 @@ def get_all_addresses(
         results = []
         sub_chunks = (addresses_chunk[i : i + sub_chunk_size] for i in range(0, len(addresses_chunk), sub_chunk_size))
         for sub_chunk in sub_chunks:
-            results.extend(get_address(nbn, address, get_status) for address in sub_chunk)
+            if failures.too_many_failures():
+                break  # the API is failing: stop sending requests, the suburb will be abandoned below
+            results.extend(get_address(nbn, address, get_status, failures) for address in sub_chunk)
             with lock:
                 nonlocal addresses_completed
                 addresses_completed += len(sub_chunk)
@@ -147,6 +198,12 @@ def get_all_addresses(
         chunk_results = executor.map(process_chunk, chunks)
 
     addresses = list(itertools.chain.from_iterable(chunk_results))
+    if failures.too_many_failures():
+        raise NBNApiUnavailableError(
+            f"{failures.failures} of {failures.attempts} NBN API lookups failed (see warnings above for the cause)"
+        )
+    if failures.failures:
+        logging.info("%d of %d NBN API lookups failed (kept previous data)", failures.failures, failures.attempts)
     return addresses
 
 
@@ -179,7 +236,7 @@ def process_suburb(
     logging.info("Fetched %d addresses from database", len(db_addresses))
 
     # if the output file exists already the use it to cache locid lookup
-    global GNAF_PID_TO_LOC, GNAF_PID_TO_FTTP_ADDRESS
+    global GNAF_PID_TO_LOC, GNAF_PID_TO_FTTP_ADDRESS, GNAF_PID_TO_PREVIOUS_ADDRESS
     if results := geojson.read_geojson_file(suburb, state):
         file_generated = datetime.fromisoformat(results["generated"])
         if (datetime.now() - file_generated).days < MAX_LOC_CACHE_AGE_DAYS:
@@ -187,11 +244,15 @@ def process_suburb(
             GNAF_PID_TO_LOC = {
                 feature["properties"]["gnaf_pid"]: feature["properties"]["locID"] for feature in results["features"]
             }
-            # Cache FTTP addresses since they won't change
-            GNAF_PID_TO_FTTP_ADDRESS = {
+            GNAF_PID_TO_PREVIOUS_ADDRESS = {
                 feature["properties"]["gnaf_pid"]: geojson.feature_to_address(feature)
                 for feature in results["features"]
-                if feature["properties"].get("tech") == "FTTP"
+            }
+            # Cache FTTP addresses since they won't change
+            GNAF_PID_TO_FTTP_ADDRESS = {
+                gnaf_pid: address
+                for gnaf_pid, address in GNAF_PID_TO_PREVIOUS_ADDRESS.items()
+                if address.tech == "FTTP"
             }
             if GNAF_PID_TO_FTTP_ADDRESS:
                 logging.info("Cached %d FTTP addresses (will skip rechecking)", len(GNAF_PID_TO_FTTP_ADDRESS))
@@ -246,12 +307,19 @@ def main():
         if runtime.total_seconds() > 0:
             elapsed_seconds = timedelta(seconds=round((datetime.now() - start_time).total_seconds()))
             logging.info("Time elapsed: %s/%s", elapsed_seconds, runtime)
-        process_suburb(db, state, suburb, args.threads, progress_bar=args.progress)
+        try:
+            process_suburb(db, state, suburb, args.threads, progress_bar=args.progress)
+        except NBNApiUnavailableError as err:
+            # leave this suburb's existing results untouched and stop: the next run will retry it (it is still the
+            # oldest), and suburbs already completed in this run are kept (they are written as they finish)
+            logging.error("Abandoning %s, %s without writing results: %s", suburb.title(), state, err)
+            return 1
         if datetime.now() > (start_time + runtime):
             break
+    return 0
 
 
 if __name__ == "__main__":
     LOGLEVEL = os.environ.get("LOGLEVEL", "INFO").upper()
     logging.basicConfig(level=LOGLEVEL, format="%(asctime)s %(levelname)s %(threadName)s %(message)s")
-    main()
+    sys.exit(main())

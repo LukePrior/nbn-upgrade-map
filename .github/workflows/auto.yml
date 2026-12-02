@@ -4,10 +4,18 @@ on:
   repository_dispatch:
     types: [auto-suburb]
 
+# Only ever one run of this loop at a time (a second trigger waits, it doesn't run in parallel and race the push).
+concurrency:
+  group: auto-suburb
+  cancel-in-progress: false
+
 jobs:
   auto-suburb:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # main.py stops starting new suburbs after 60 minutes (-t 60), but the suburb in progress must be allowed to
+    # finish: the largest (Melbourne, ~94k addresses) takes 2-3 hours at the normal 500-700 addresses/min. With the
+    # old 90 minute limit it could never finish, and the loop cancelled itself on it every run (26-27 Nov 2026).
+    timeout-minutes: 300
     steps:
       - name: Sleep for 10 seconds
         run: sleep 10s
@@ -40,6 +48,9 @@ jobs:
           python code/sitemap.py
 
       - name: Commit changes
+        # main.py exits non-zero if it abandoned a suburb because the NBN API was failing; that suburb's file is left
+        # untouched, so still commit the suburbs that completed earlier in the run.
+        if: ${{ !cancelled() }}
         uses: EndBug/add-and-commit@v9
         with:
           message: Updated regions & results
@@ -55,6 +66,14 @@ jobs:
 
       - name: Start new workflow
         if: always()
-        uses: peter-evans/repository-dispatch@v3
-        with:
-          event-type: auto-suburb
+        # retried: a single transient API error here ("Bad credentials", "No server is currently available") used to
+        # end the loop until it was restarted by hand. auto-suburb-watchdog.yml restarts it if it still stops.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            gh api "repos/${{ github.repository }}/dispatches" -f event_type=auto-suburb && exit 0
+            echo "dispatch attempt $attempt failed, retrying"
+            sleep $((attempt * 30))
+          done
+          exit 1
