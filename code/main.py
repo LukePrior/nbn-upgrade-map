@@ -115,6 +115,12 @@ def select_suburb(target_suburb: str, target_state: str) -> Generator[tuple[str,
         yield by_date[processed_date]
 
 
+def is_not_found(err: Exception) -> bool:
+    """Return True if the error is an HTTP 404 from the NBN API."""
+    response = getattr(err, "response", None)
+    return response is not None and response.status_code == 404
+
+
 def get_address(nbn: NBNApi, address: Address, get_status=True, failures: FailureTracker = None) -> Address:
     """Return an Address for the given db address, probably augmented with data from the NBN API."""
     # Check if we have cached FTTP data for this address
@@ -124,14 +130,24 @@ def get_address(nbn: NBNApi, address: Address, get_status=True, failures: Failur
         return address
     failed = False
     try:
-        if loc_id := GNAF_PID_TO_LOC.get(address.gnaf_pid):
-            address.loc_id = loc_id
-        else:
-            address.loc_id = nbn.get_nbn_loc_id(address.gnaf_pid, address.name)
+        address.loc_id = GNAF_PID_TO_LOC.get(address.gnaf_pid) or nbn.get_nbn_loc_id(address.gnaf_pid, address.name)
         if address.loc_id and get_status:
-            status = nbn.get_nbn_loc_details(address.loc_id)
+            try:
+                status = nbn.get_nbn_loc_details(address.loc_id)
+            except requests.exceptions.HTTPError as err:
+                if not is_not_found(err):
+                    raise
+                # NBN has retired this locID (Dec 2026: LOC000108064420 started returning 404, and the suburb was
+                # abandoned on every run because the 404s were counted as API failures). Look the address up again.
+                old_loc_id = address.loc_id
+                address.loc_id = nbn.get_nbn_loc_id(address.gnaf_pid, address.name, refresh=True)
+                if not address.loc_id or address.loc_id == old_loc_id:
+                    raise
+                logging.info("%s moved from %s to %s", address.name, old_loc_id, address.loc_id)
+                status = nbn.get_nbn_loc_details(address.loc_id)
             address_detail = status["addressDetail"]
-            if address_detail["altReasonCode"] in CT_UPGRADE_MAP:
+            # altReasonCode is sometimes missing (Dec 2026); a KeyError here used to drop the address from the results
+            if address_detail.get("altReasonCode") in CT_UPGRADE_MAP:
                 address.tech = CT_UPGRADE_MAP[address_detail["altReasonCode"]]
                 address.upgrade = address_detail["techType"]
             else:
@@ -141,9 +157,11 @@ def get_address(nbn: NBNApi, address: Address, get_status=True, failures: Failur
             address.program_type = address_detail.get("programType")
             address.target_eligibility_quarter = address_detail.get("targetEligibilityQuarter")
     except requests.exceptions.RequestException as err:
+        # 404 means NBN does not know this location: an answer about the address, not an API outage, so it must not
+        # count towards abandoning the suburb. Keep what we knew before, as for other failures.
+        failed = not is_not_found(err)
         # network/TLS/HTTP failure: this says nothing about the address itself, so keep what we knew before
         # (an address with no tech/upgrade is left out of the results file, i.e. it would be deleted)
-        failed = True
         logging.warning("Error fetching NBN data for %s: %s", address.name, err)
         if previous_address := GNAF_PID_TO_PREVIOUS_ADDRESS.get(address.gnaf_pid):
             copy_nbn_fields(previous_address, address)

@@ -90,3 +90,63 @@ def test_main_returns_error_and_does_not_write_when_api_down(monkeypatch):
 
     assert main.main() == 1
     assert written == []
+
+
+def _http_error(status: int) -> requests.exceptions.HTTPError:
+    response = requests.Response()
+    response.status_code = status
+    return requests.exceptions.HTTPError(f"{status} Client Error", response=response)
+
+
+def test_retired_loc_id_is_looked_up_again(monkeypatch):
+    """Dec 2026: a locID cached from the previous results started returning 404 and the suburb was abandoned forever."""
+    main.GNAF_PID_TO_LOC["GNAF0001"] = "LOC000000000OLD"
+
+    def _details(self, place_id):
+        if place_id == "LOC000000000OLD":
+            raise _http_error(404)
+        return {"addressDetail": {"techType": "FTTP", "altReasonCode": "NULL_NA"}}
+
+    lookups = []
+
+    def _loc_id(self, key, address, refresh=False):
+        lookups.append(refresh)
+        return "LOC000000000NEW"
+
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_details", _details)
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", _loc_id)
+
+    failures = main.FailureTracker()
+    out = main.get_address(NBNApi(), _address(1), failures=failures)
+
+    assert lookups == [True]
+    assert (out.loc_id, out.tech) == ("LOC000000000NEW", "FTTP")
+    assert failures.failures == 0
+
+
+def test_not_found_does_not_abort_suburb(monkeypatch):
+    def _details(self, place_id):
+        raise _http_error(404)
+
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_details", _details)
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, refresh=False: "LOC000000000001")
+    previous = copy.copy(_address(1))
+    previous.loc_id, previous.tech, previous.upgrade = "LOC000000000001", "FTTN", "FTTP_SA"
+    main.GNAF_PID_TO_PREVIOUS_ADDRESS[previous.gnaf_pid] = previous
+
+    addresses = [_address(n) for n in range(100)]
+    out = main.get_all_addresses(addresses, max_threads=2)  # every lookup 404s: still not an outage
+
+    assert len(out) == 100
+    assert next(a for a in out if a.gnaf_pid == "GNAF0001").tech == "FTTN"  # previous data kept
+
+
+def test_server_errors_still_abort_suburb(monkeypatch):
+    def _details(self, place_id):
+        raise _http_error(503)
+
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_details", _details)
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, refresh=False: "LOC000000000001")
+
+    with pytest.raises(main.NBNApiUnavailableError):
+        main.get_all_addresses([_address(n) for n in range(100)], max_threads=2)
