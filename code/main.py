@@ -146,7 +146,8 @@ def get_address(nbn: NBNApi, address: Address, get_status=True, failures: Failur
                 logging.info("%s moved from %s to %s", address.name, old_loc_id, address.loc_id)
                 status = nbn.get_nbn_loc_details(address.loc_id)
             address_detail = status["addressDetail"]
-            if address_detail["altReasonCode"] in CT_UPGRADE_MAP:
+            # altReasonCode is sometimes missing (Dec 2026); a KeyError here used to drop the address from the results
+            if address_detail.get("altReasonCode") in CT_UPGRADE_MAP:
                 address.tech = CT_UPGRADE_MAP[address_detail["altReasonCode"]]
                 address.upgrade = address_detail["techType"]
             else:

@@ -1,5 +1,6 @@
 import difflib
 import logging
+import re
 import urllib.parse
 
 import diskcache
@@ -9,6 +10,83 @@ from requests.packages.urllib3.util.retry import Retry
 
 # 1GB LRU cache of gnaf_pid->loc_id and loc_id->details
 CACHE = diskcache.Cache("cache")
+
+# words that label the number after them as a lot/unit/level rather than the street number
+# (GNAF: "UNIT 4, 31 SMITH STREET", "LOT 41 WIDE BAY HIGHWAY"; NBN: "Unit 4 31 Smith St", "Fcty 2 208 ...")
+LOT_WORDS = {"lot"}
+LEVEL_WORDS = {"l", "level", "lvl", "floor", "fl"}
+SUB_WORDS = {
+    "unit", "u", "apt", "apartment", "flat", "shop", "suite", "ste", "fcty", "factory", "hse", "house", "bldg",
+    "building", "ctge", "cottage", "villa", "townhouse", "th", "office", "room", "kiosk", "shed", "site", "warehouse",
+}  # fmt: skip
+POSTCODE_RE = re.compile(r"\s+\d{4}$")  # the postcode at the end of a GNAF address
+
+
+def address_numbers(text: str) -> dict[str, set[str]]:
+    """Return the numbers in an address, grouped as {"lot": ..., "sub": ..., "level": ..., "street": ...}."""
+    numbers = {"lot": set(), "sub": set(), "level": set(), "street": set()}
+    for part in text.lower().split(","):  # a comma ends a label: "Canobolas Cottage, 463 Canobolas Rd"
+        previous = None
+        for token in re.findall(r"[a-z0-9]+", part):
+            if any(c.isdigit() for c in token):
+                if previous in LOT_WORDS:
+                    numbers["lot"].add(token)
+                elif previous in SUB_WORDS:
+                    numbers["sub"].add(token)
+                elif previous in LEVEL_WORDS:
+                    numbers["level"].add(token)
+                else:
+                    numbers["street"].add(token)
+            previous = token
+    return numbers
+
+
+def street_name_word(address: str) -> str | None:
+    """Return the first word of the street name of a GNAF address ("23 LEAWARRA AVENUE BARRACK HEIGHTS" -> leawarra)."""
+    tokens = re.findall(r"[a-z0-9]+", address.lower())
+    last_number = max((i for i, t in enumerate(tokens) if any(c.isdigit() for c in t)), default=None)
+    if last_number is None or last_number + 1 >= len(tokens):
+        return None
+    return tokens[last_number + 1]
+
+
+def numbers_match(address: str, suggestion: str) -> bool:
+    """Return True if the NBN suggestion is plausibly the GNAF address: same street name and lot/unit/street numbers.
+
+    Street numbers must be present exactly (so "8" is not "81" and "23" is not "Lot 23 85"), but a range may cover
+    them ("22" matches "22-24"); a suggestion may carry numbers the address lacks ("Lot 394 24 Drummond Dr" for
+    "24 DRUMMOND DRIVE"). Level numbers are ignored: GNAF addresses don't have them."""
+    street = POSTCODE_RE.sub("", address)
+    wanted, got = address_numbers(street), address_numbers(suggestion)
+    if not (wanted["street"] <= got["street"] and wanted["lot"] <= got["lot"] and wanted["sub"] <= got["sub"]):
+        return False
+    name_word = street_name_word(street)
+    if name_word is None:
+        return True
+    # tolerate GNAF/NBN spelling variants such as JENSENS/Jensen, MURPHY/Murphys and HUNTER/Huntersvale
+    stem = name_word[:4] if len(name_word) >= 4 else name_word
+    return any(
+        word == name_word
+        or (len(name_word) >= 4 and word.startswith(stem) and (word in name_word or name_word in word))
+        for word in re.findall(r"[a-z0-9]+", suggestion.lower())
+    )
+
+
+def suggestion_rank(address: str, suggestion: str) -> tuple:
+    """Sort key for suggestions that pass numbers_match: exact numbers, then same locality, then text similarity."""
+    street = POSTCODE_RE.sub("", address)
+    wanted, got = address_numbers(street), address_numbers(suggestion)
+    exact = all(wanted[k] == got[k] for k in ("lot", "sub", "street"))
+    # NBN suggestions look like "<street address>, <Locality>, <STATE>" or "..., <Locality> <STATE> <pc>, Australia"
+    parts = [p.strip() for p in suggestion.split(",")]
+    locality = (
+        parts[-2]
+        if len(parts) >= 3 and parts[-1].isalpha() and len(parts[-1]) <= 3
+        else parts[1] if len(parts) > 1 else ""
+    )
+    locality = re.sub(r"\s+[A-Z]{2,3}\s+\d{4}$", "", locality).lower()
+    same_locality = bool(locality) and f" {locality} " in f" {street.lower()} "
+    return exact, same_locality, difflib.SequenceMatcher(None, address.lower(), suggestion.lower()).ratio()
 
 
 class NBNApi:
@@ -47,11 +125,10 @@ class NBNApi:
         result = self.get_nbn_data_json(self.LOOKUP_URL + urllib.parse.quote(address))
         suggestions = result.get("suggestions", [])
         suggestions = [s for s in suggestions if "id" in s and s["id"].startswith("LOC")]
-        suggestions = sorted(
-            suggestions,
-            key=lambda s: difflib.SequenceMatcher(None, address, s["formattedAddress"]).ratio(),
-            reverse=True,
-        )
+        # NBN's autocomplete returns nearby properties too (e.g. "LOT 41 WIDE BAY HIGHWAY KINBOMBI" gives only
+        # "Lot 893 4150 Wide Bay Hwy, Cinnabar"), so only accept a suggestion whose numbers match the address
+        suggestions = [s for s in suggestions if numbers_match(address, s["formattedAddress"])]
+        suggestions = sorted(suggestions, key=lambda s: suggestion_rank(address, s["formattedAddress"]), reverse=True)
         if suggestions:
             loc_id = suggestions[0]["id"]
             CACHE[key] = loc_id  # cache indefinitely
