@@ -38,9 +38,11 @@ class NBNApi:
         r.raise_for_status()
         return r.json()
 
-    def get_nbn_loc_id(self, key: str, address: str) -> str:
-        """Return the NBN locID for the provided address, or None if there was an error."""
-        if key in CACHE:
+    def get_nbn_loc_id(self, key: str, address: str, refresh: bool = False) -> str:
+        """Return the NBN locID for the provided address, or None if there was an error.
+
+        With refresh=True the cached locID is ignored and looked up again (NBN sometimes retires a locID)."""
+        if key in CACHE and not refresh:
             return CACHE[key]
         result = self.get_nbn_data_json(self.LOOKUP_URL + urllib.parse.quote(address))
         suggestions = result.get("suggestions", [])
