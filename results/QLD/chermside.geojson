@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-11T03:23:27.926410",
+ "generated": "2026-12-20T12:54:03.579132",
  "suburb": "CHERMSIDE",
  "features": [
   {
@@ -28744,10 +28744,9 @@
    "properties": {
     "name": "UNIT 5, 491 HAMILTON ROAD CHERMSIDE 4032",
     "locID": "LOC000073857923",
-    "tech": "FTTN",
-    "upgrade": "FTTP",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD156428437",
-    "tech_change_status": "New Tech Connected",
     "program_type": "Customer-initiated N2P MDU Complex",
     "target_eligibility_quarter": "NA"
    }
@@ -55915,9 +55914,11 @@
     "name": "SHOP 2, 10 BANFIELD STREET CHERMSIDE 4032",
     "locID": "LOC100031097307",
     "tech": "FTTN",
-    "upgrade": "NULL_NA",
+    "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD159066821",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029"
    }
   },
   {
@@ -69134,9 +69135,11 @@
     "name": "10 BANFIELD STREET CHERMSIDE 4032",
     "locID": "LOC100031097307",
     "tech": "FTTN",
-    "upgrade": "NULL_NA",
+    "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD162461212",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029"
    }
   },
   {
@@ -144272,6 +144275,23 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721823744"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     153.02464183,
+     -27.38474825
+    ]
+   },
+   "properties": {
+    "name": "UNIT 2B, 567 HAMILTON ROAD CHERMSIDE 4032",
+    "locID": "LOC000171776712",
+    "tech": "HFC",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD721828160"
    }
   },
   {
