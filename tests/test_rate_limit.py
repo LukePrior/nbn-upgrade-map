@@ -87,17 +87,41 @@ def test_long_block_is_an_outage(clock, monkeypatch):
     assert len(calls) < 60
 
 
-def test_one_refused_address_does_not_retry_forever(clock, monkeypatch):
-    """The endpoint still answers other threads, so only the per-request limit can stop the retries."""
-    api = NBNApi()
+def test_one_refused_address_gives_up_quickly(clock, monkeypatch):
+    """NBN refuses one address but answers the others: don't keep pausing every thread for it."""
+    calls = []
 
     def _get(self, url, **kwargs):
-        api.DETAIL_LIMITER.succeeded()
-        return _response(403)
+        if url.endswith("REFUSED"):
+            calls.append(url)
+            NBNApi().get_nbn_data_json(NBNApi.DETAIL_URL + "LOCOTHER")  # another thread's request is answered
+            return _response(403)
+        return _response(200, DETAILS)
 
     monkeypatch.setattr("nbn.requests.Session.get", _get)
     with pytest.raises(requests.exceptions.HTTPError):
-        api.get_nbn_loc_details("LOC000000000001")
+        NBNApi().get_nbn_loc_details("LOCREFUSED")
+    assert len(calls) <= 4
+    assert clock.now - 1000 <= 120
+
+
+@pytest.mark.parametrize("ending", ["not found", "timeout"])
+def test_earlier_block_does_not_make_a_later_one_an_outage(clock, monkeypatch, ending):
+    """A block whose retry ended without a success must not leave its start time behind."""
+    replies = [403, ending, 403, 200]
+
+    def _get(self, url, **kwargs):
+        reply = replies.pop(0)
+        if reply == "timeout":
+            raise requests.exceptions.ReadTimeout("timed out")
+        return _response(404 if reply == "not found" else reply, DETAILS)
+
+    monkeypatch.setattr("nbn.requests.Session.get", _get)
+    with pytest.raises(requests.exceptions.RequestException):
+        NBNApi().get_nbn_loc_details("LOC000000000001")
+    clock.now += 3600
+    details = NBNApi().get_nbn_loc_details("LOC000000000002")  # waits out the new block
+    assert details["addressDetail"]["techType"] == "FTTN"
 
 
 def test_other_errors_are_not_retried(clock, monkeypatch):
