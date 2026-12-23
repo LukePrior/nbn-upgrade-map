@@ -1,6 +1,8 @@
 import difflib
 import logging
 import re
+import threading
+import time
 import urllib.parse
 
 import diskcache
@@ -89,6 +91,55 @@ def suggestion_rank(address: str, suggestion: str) -> tuple:
     return exact, same_locality, difflib.SequenceMatcher(None, address.lower(), suggestion.lower()).ratio()
 
 
+class RateLimiter:
+    """Paces requests to one NBN endpoint across all threads, and pauses them all while NBN is blocking us.
+
+    NBN answers 403 to everything on an endpoint once an IP address has used up its requests for a 5 minute window, and
+    lifts the block by itself when the window has passed (so a block can last up to about 5 minutes)."""
+
+    def __init__(self, per_second: float, pause: float = 30, max_block: float = 600):
+        self.interval = 1 / per_second
+        self.pause = pause  # seconds to stop sending requests for after a 403
+        self.max_block = max_block  # seconds of 403s after which it is treated as an outage, not a rate limit
+        self._lock = threading.Lock()
+        self._next_slot = 0.0
+        self._resume_at = 0.0
+        self._blocked_since = None
+        self._last_blocked = 0.0
+        self.answered_count = 0  # responses other than 403
+
+    def wait(self):
+        """Sleep until this thread may send a request."""
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                delay = max(self._next_slot, self._resume_at) - now
+                if delay <= 0:
+                    self._next_slot = now + self.interval
+                    return
+            time.sleep(delay)  # then check again: another thread may have taken the slot or been blocked meanwhile
+
+    def answered(self):
+        """Record a response other than 403 (even an error such as 404), i.e. NBN is not blocking us."""
+        with self._lock:
+            self._blocked_since = None
+            self.answered_count += 1
+
+    def blocked(self) -> bool:
+        """Record a 403 and pause all threads. Returns False if the block has lasted too long to keep waiting."""
+        with self._lock:
+            now = time.monotonic()
+            # a retry can end in a timeout rather than a response, so also forget a block that was not seen again
+            if self._blocked_since is None or now - self._last_blocked > self.pause * 4:
+                self._blocked_since = now
+                logging.warning("NBN API is refusing requests (403), pausing for %d seconds", self.pause)
+            self._last_blocked = now
+            if now - self._blocked_since >= self.max_block:
+                return False
+            self._resume_at = now + self.pause
+            return True
+
+
 class NBNApi:
     """Interacts with NBN's unofficial API."""
 
@@ -97,6 +148,13 @@ class NBNApi:
     HEADERS = {"referer": "https://www.nbnco.com.au/"}
     # (connect, read) seconds: without a timeout a stalled connection can hang a worker thread indefinitely
     TIMEOUT = (10, 30)
+    # Shared by all threads (each has its own NBNApi). The details limit measured in Dec 2026 is 4,500 requests per
+    # 5 minutes (15/second); 13/second is 3,900. The lookup limit has not been measured, so it uses the same pace.
+    LOOKUP_LIMITER = RateLimiter(per_second=13)
+    DETAIL_LIMITER = RateLimiter(per_second=13)
+    # Retries of a request refused while others were answered, i.e. NBN is refusing that address, not blocking us. More
+    # than one, as requests already in flight when a real block starts can still be answered.
+    MAX_REFUSED_RETRIES = 3
 
     def __init__(self):
         self.session = requests.Session()
@@ -111,10 +169,27 @@ class NBNApi:
         CACHE.close()
 
     def get_nbn_data_json(self, url) -> dict:
-        """Gets a JSON response from a URL."""
-        r = self.session.get(url, stream=True, headers=self.HEADERS, timeout=self.TIMEOUT)
-        r.raise_for_status()
-        return r.json()
+        """Gets a JSON response from a URL, waiting and trying again if NBN's rate limit (a 403) is hit."""
+        limiter = self.DETAIL_LIMITER if url.startswith(self.DETAIL_URL) else self.LOOKUP_LIMITER
+        refused_retries = 0
+        answered_count = None  # the limiter's count at this request's previous 403
+        while True:
+            limiter.wait()
+            r = self.session.get(url, headers=self.HEADERS, timeout=self.TIMEOUT)
+            try:
+                r.raise_for_status()
+            except requests.exceptions.HTTPError as err:
+                if err.response is None or err.response.status_code != 403:
+                    limiter.answered()
+                    raise
+                if answered_count is not None and limiter.answered_count != answered_count:
+                    refused_retries += 1
+                answered_count = limiter.answered_count
+                if refused_retries >= self.MAX_REFUSED_RETRIES or not limiter.blocked():
+                    raise
+                continue
+            limiter.answered()
+            return r.json()
 
     def get_nbn_loc_id(self, key: str, address: str, refresh: bool = False) -> str:
         """Return the NBN locID for the provided address, or None if there was an error.
