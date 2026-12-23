@@ -113,14 +113,11 @@ class RateLimiter:
         while True:
             with self._lock:
                 now = time.monotonic()
-                if now >= self._resume_at:
-                    slot = max(now, self._next_slot)
-                    self._next_slot = slot + self.interval
-                    delay = slot - now
-                    break
-                delay = self._resume_at - now
-            time.sleep(delay)
-        time.sleep(delay)
+                delay = max(self._next_slot, self._resume_at) - now
+                if delay <= 0:
+                    self._next_slot = now + self.interval
+                    return
+            time.sleep(delay)  # then check again: another thread may have taken the slot or been blocked meanwhile
 
     def answered(self):
         """Record a response other than 403 (even an error such as 404), i.e. NBN is not blocking us."""

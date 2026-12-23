@@ -50,6 +50,24 @@ def test_requests_are_paced(clock):
     assert clock.now - 1000 == pytest.approx(10)
 
 
+def test_block_during_pacing_sleep_postpones_request(clock, monkeypatch):
+    """A thread already waiting for its slot must also observe a pause that starts while it sleeps."""
+    limiter = RateLimiter(per_second=10, pause=30)
+    limiter.wait()
+    real_sleep = clock.sleep
+    slept = []
+
+    def _sleep(seconds):
+        if not slept:
+            limiter.blocked()  # another thread gets a 403 while this one sleeps
+        slept.append(seconds)
+        real_sleep(seconds)
+
+    monkeypatch.setattr(clock, "sleep", _sleep)
+    limiter.wait()
+    assert clock.now - 1000 >= 30
+
+
 def test_waits_out_a_block(clock, monkeypatch):
     """A suburb that hits the rate limit is completed once the block clears, with no failures."""
     calls = []
