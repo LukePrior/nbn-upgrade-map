@@ -1,4 +1,4 @@
-"""Tests for NBN's rate limit (Dec 2026: 403s after ~3,500 requests in 5 minutes abandoned Alkimos on every run)."""
+"""Tests for NBN's rate limit (Dec 2026: 403s after 4,500 requests in 5 minutes abandoned Alkimos on every run)."""
 
 import main
 import nbn

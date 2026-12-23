@@ -94,10 +94,10 @@ def suggestion_rank(address: str, suggestion: str) -> tuple:
 class RateLimiter:
     """Paces requests to one NBN endpoint across all threads, and pauses them all while NBN is blocking us.
 
-    NBN answers 403 to everything on an endpoint once an IP address has sent too many requests in the last few minutes,
-    and lifts the block by itself once the rate drops (Dec 2026: blocks lasted 5-90 seconds)."""
+    NBN answers 403 to everything on an endpoint once an IP address has used up its requests for a 5 minute window, and
+    lifts the block by itself when the window has passed (so a block can last up to about 5 minutes)."""
 
-    def __init__(self, per_second: float, pause: float = 30, max_block: float = 300):
+    def __init__(self, per_second: float, pause: float = 30, max_block: float = 600):
         self.interval = 1 / per_second
         self.pause = pause  # seconds to stop sending requests for after a 403
         self.max_block = max_block  # seconds of 403s after which it is treated as an outage, not a rate limit
@@ -146,11 +146,11 @@ class NBNApi:
     HEADERS = {"referer": "https://www.nbnco.com.au/"}
     # (connect, read) seconds: without a timeout a stalled connection can hang a worker thread indefinitely
     TIMEOUT = (10, 30)
-    # Shared by all threads (each has its own NBNApi). In Dec 2026 blocks began at roughly 3,500 details requests in 5
-    # minutes; 10/second is 3,000. The largest suburb (Melbourne, ~94k addresses) still fits in the workflow timeout.
-    LOOKUP_LIMITER = RateLimiter(per_second=10)
-    DETAIL_LIMITER = RateLimiter(per_second=10)
-    MAX_BLOCKED_TRIES = 10  # per request, in case NBN refuses one address while still answering others
+    # Shared by all threads (each has its own NBNApi). The details limit measured in Dec 2026 is 4,500 requests per
+    # 5 minutes (15/second); 13/second is 3,900. The lookup limit has not been measured, so it uses the same pace.
+    LOOKUP_LIMITER = RateLimiter(per_second=13)
+    DETAIL_LIMITER = RateLimiter(per_second=13)
+    MAX_BLOCKED_TRIES = 20  # per request, in case NBN refuses one address while still answering others
 
     def __init__(self):
         self.session = requests.Session()
