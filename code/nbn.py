@@ -1,6 +1,8 @@
 import difflib
 import logging
 import re
+import threading
+import time
 import urllib.parse
 
 import diskcache
@@ -89,6 +91,53 @@ def suggestion_rank(address: str, suggestion: str) -> tuple:
     return exact, same_locality, difflib.SequenceMatcher(None, address.lower(), suggestion.lower()).ratio()
 
 
+class RateLimiter:
+    """Paces requests to one NBN endpoint across all threads, and pauses them all while NBN is blocking us.
+
+    NBN answers 403 to everything on an endpoint once an IP address has sent too many requests in the last few minutes,
+    and lifts the block by itself once the rate drops (Dec 2026: blocks lasted 5-90 seconds)."""
+
+    def __init__(self, per_second: float, pause: float = 30, max_block: float = 300):
+        self.interval = 1 / per_second
+        self.pause = pause  # seconds to stop sending requests for after a 403
+        self.max_block = max_block  # seconds of 403s after which it is treated as an outage, not a rate limit
+        self._lock = threading.Lock()
+        self._next_slot = 0.0
+        self._resume_at = 0.0
+        self._blocked_since = None
+
+    def wait(self):
+        """Sleep until this thread may send a request."""
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                if now >= self._resume_at:
+                    slot = max(now, self._next_slot)
+                    self._next_slot = slot + self.interval
+                    delay = slot - now
+                    break
+                delay = self._resume_at - now
+            time.sleep(delay)
+        time.sleep(delay)
+
+    def succeeded(self):
+        """Record that a request was not blocked."""
+        with self._lock:
+            self._blocked_since = None
+
+    def blocked(self) -> bool:
+        """Record a 403 and pause all threads. Returns False if the block has lasted too long to keep waiting."""
+        with self._lock:
+            now = time.monotonic()
+            if self._blocked_since is None:
+                self._blocked_since = now
+                logging.warning("NBN API is refusing requests (403), pausing for %d seconds", self.pause)
+            if now - self._blocked_since >= self.max_block:
+                return False
+            self._resume_at = now + self.pause
+            return True
+
+
 class NBNApi:
     """Interacts with NBN's unofficial API."""
 
@@ -97,6 +146,11 @@ class NBNApi:
     HEADERS = {"referer": "https://www.nbnco.com.au/"}
     # (connect, read) seconds: without a timeout a stalled connection can hang a worker thread indefinitely
     TIMEOUT = (10, 30)
+    # Shared by all threads (each has its own NBNApi). In Dec 2026 blocks began at roughly 3,500 details requests in 5
+    # minutes; 10/second is 3,000. The largest suburb (Melbourne, ~94k addresses) still fits in the workflow timeout.
+    LOOKUP_LIMITER = RateLimiter(per_second=10)
+    DETAIL_LIMITER = RateLimiter(per_second=10)
+    MAX_BLOCKED_TRIES = 10  # per request, in case NBN refuses one address while still answering others
 
     def __init__(self):
         self.session = requests.Session()
@@ -111,10 +165,23 @@ class NBNApi:
         CACHE.close()
 
     def get_nbn_data_json(self, url) -> dict:
-        """Gets a JSON response from a URL."""
-        r = self.session.get(url, stream=True, headers=self.HEADERS, timeout=self.TIMEOUT)
-        r.raise_for_status()
-        return r.json()
+        """Gets a JSON response from a URL, waiting and trying again if NBN's rate limit (a 403) is hit."""
+        limiter = self.DETAIL_LIMITER if url.startswith(self.DETAIL_URL) else self.LOOKUP_LIMITER
+        tries = 0
+        while True:
+            limiter.wait()
+            r = self.session.get(url, headers=self.HEADERS, timeout=self.TIMEOUT)
+            tries += 1
+            try:
+                r.raise_for_status()
+            except requests.exceptions.HTTPError as err:
+                if err.response is None or err.response.status_code != 403:
+                    raise
+                if not limiter.blocked() or tries >= self.MAX_BLOCKED_TRIES:
+                    raise
+                continue
+            limiter.succeeded()
+            return r.json()
 
     def get_nbn_loc_id(self, key: str, address: str, refresh: bool = False) -> str:
         """Return the NBN locID for the provided address, or None if there was an error.
