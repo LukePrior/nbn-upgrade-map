@@ -41,5 +41,41 @@
 <body>
     <div id="map"></div>
     <script src="main.js"></script>
+
+    <!-- Shown until it's closed or followed, once per person. In the page because the service worker can serve an older main.js -->
+    <div id="beta" role="region" aria-label="New version" hidden>
+        <p><b>A new version of this map is nearly ready.</b> Try it and say what you think.</p>
+        <p>
+            <a id="beta-try" href="https://beta.nbn.lukeprior.com/?whatsnew=1">Try the new map</a>
+            <a href="https://github.com/LukePrior/nbn-upgrade-map/issues/485" target="_blank" rel="noopener">Give feedback</a>
+            <button type="button">Close</button>
+        </p>
+    </div>
+    <style>
+        #beta { position: fixed; z-index: 2000; left: 50%; top: 12px; transform: translateX(-50%); box-sizing: border-box; width: min(400px, calc(100vw - 24px)); padding: 14px 16px; background: #fff; color: #1b211f; border-radius: 10px; box-shadow: 0 2px 14px rgba(0, 0, 0, .3); font: 15px/1.4 system-ui, sans-serif; }
+        #beta[hidden] { display: none; }
+        @media (max-width: 800px) { #beta { top: auto; bottom: 56px; } } /* clear of the suburb picker */
+        #beta p { margin: 0; }
+        #beta p + p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 8px; }
+        #beta a, #beta button { padding: 8px 0; border: 0; background: none; color: #1b211f; font: inherit; text-decoration: underline; cursor: pointer; }
+        #beta #beta-try { padding: 8px 14px; border-radius: 8px; background: #1d7044; color: #fff; text-decoration: none; }
+    </style>
+    <script>
+        (function () {
+            var key = 'beta-notice', box = document.getElementById('beta');
+            function seen() {
+                try { localStorage.setItem(key, '1'); } catch (e) {}
+                box.hidden = true;
+            }
+            try { if (localStorage.getItem(key)) return; } catch (e) {}
+            box.hidden = false;
+            document.getElementById('beta-try').onclick = function () {
+                var at = new URLSearchParams(location.search), suburb = at.get('suburb'), state = at.get('state');
+                if (suburb && state) this.href = 'https://beta.nbn.lukeprior.com/?' + new URLSearchParams({ suburb: suburb, state: state, whatsnew: 1 });
+                seen();
+            }; // opens on the suburb being looked at
+            box.querySelectorAll('a[target], button').forEach(function (b) { b.addEventListener('click', seen); });
+        })();
+    </script>
 </body>
 </html>
