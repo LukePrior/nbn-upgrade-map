@@ -1,6 +1,6 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-21T18:12:44.966360",
+ "generated": "2026-12-24T09:41:27.672126",
  "suburb": "HARDEN",
  "features": [
   {
@@ -588,10 +588,9 @@
    "properties": {
     "name": "52 NEILL STREET HARDEN 2587",
     "locID": "LOC000099379056",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW704930774",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
     "target_eligibility_quarter": "NA"
    }
@@ -5419,10 +5418,9 @@
    "properties": {
     "name": "39 BOBBARA STREET HARDEN 2587",
     "locID": "LOC000029633770",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW704949121",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
     "target_eligibility_quarter": "NA"
    }
@@ -5620,7 +5618,7 @@
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANSW704949131",
-    "tech_change_status": "In Design",
+    "tech_change_status": "Planned",
     "program_type": "On-Demand N2P SDU/MDU Simple",
     "target_eligibility_quarter": "Jun 2029"
    }
@@ -7672,10 +7670,10 @@
    "properties": {
     "name": "19 EAST STREET HARDEN 2587",
     "locID": "LOC000190144797",
-    "tech": "WIRELESS",
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW704955060",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -9811,6 +9809,26 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     148.36406641,
+     -34.56252951
+    ]
+   },
+   "properties": {
+    "name": "LOT 2 EAST STREET HARDEN 2587",
+    "locID": "LOC000076464724",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW709332022",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      148.36644189,
      -34.55240819
     ]
@@ -10455,10 +10473,10 @@
    "properties": {
     "name": "2 BOUYEO ROAD HARDEN 2587",
     "locID": "LOC000121474223",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW712640851",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -11132,10 +11150,10 @@
    "properties": {
     "name": "1 GLOAMING ROAD HARDEN 2587",
     "locID": "LOC000102690745",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW712645743",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -13629,26 +13647,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.37262621,
-     -34.55565449
-    ]
-   },
-   "properties": {
-    "name": "66 ALBURY STREET HARDEN 2587",
-    "locID": "LOC100057089787",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GANSW717039236",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      148.37285056,
      -34.56246954
     ]
@@ -13848,8 +13846,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.37251517,
-     -34.55560966
+     148.37262724,
+     -34.5556546
     ]
    },
    "properties": {
@@ -14908,7 +14906,7 @@
    "properties": {
     "name": "363 BARWANG ROAD HARDEN 2587",
     "locID": "LOC000015529723",
-    "tech": "SATELLITE",
+    "tech": "WIRELESS",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717690776",
     "tech_change_status": "Not Planned"
@@ -14979,8 +14977,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.37415631,
-     -34.55060596
+     148.37727223,
+     -34.54636552
     ]
    },
    "properties": {
@@ -15316,9 +15314,10 @@
    "properties": {
     "name": "62 BLIND CREEK ROAD HARDEN 2587",
     "locID": "LOC000073786787",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717691782",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -15353,10 +15352,10 @@
    "properties": {
     "name": "24 BOUYEO ROAD HARDEN 2587",
     "locID": "LOC000121474223",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717692400",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -15429,10 +15428,10 @@
    "properties": {
     "name": "38 DOOLAN ROAD HARDEN 2587",
     "locID": "LOC000121447276",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717698371",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -15529,10 +15528,10 @@
    "properties": {
     "name": "90 EAST STREET HARDEN 2587",
     "locID": "LOC000121425708",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717698967",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -15609,10 +15608,10 @@
    "properties": {
     "name": "114 GLOAMING ROAD HARDEN 2587",
     "locID": "LOC000102690745",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717701401",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -15785,10 +15784,10 @@
    "properties": {
     "name": "177 JUGIONG ROAD HARDEN 2587",
     "locID": "LOC000121456388",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717705183",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -16199,10 +16198,10 @@
    "properties": {
     "name": "12 SIMMONDS ROAD HARDEN 2587",
     "locID": "LOC000121470860",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717718218",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -16219,10 +16218,10 @@
    "properties": {
     "name": "13 SIMMONDS ROAD HARDEN 2587",
     "locID": "LOC000121473972",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717718219",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -16259,10 +16258,10 @@
    "properties": {
     "name": "17 SIMMONDS ROAD HARDEN 2587",
     "locID": "LOC000121474070",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717718221",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -16279,10 +16278,10 @@
    "properties": {
     "name": "21 SIMMONDS ROAD HARDEN 2587",
     "locID": "LOC000121474172",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW717718222",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -18554,6 +18553,26 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     148.34712394,
+     -34.54805118
+    ]
+   },
+   "properties": {
+    "name": "365-369 ALBURY STREET HARDEN 2587",
+    "locID": "LOC000153058255",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW718348612",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      148.34812533,
      -34.54911473
     ]
@@ -20112,8 +20131,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.35283091,
-     -34.55036994
+     148.35288122,
+     -34.55037447
     ]
    },
    "properties": {
@@ -20712,8 +20731,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.3498702,
-     -34.54773083
+     148.35006799,
+     -34.54775594
     ]
    },
    "properties": {
@@ -21777,11 +21796,51 @@
     ]
    },
    "properties": {
+    "name": "5-7 WOOLRYCH STREET HARDEN 2587",
+    "locID": "LOC000121453555",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW718365172",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.35678381,
+     -34.54736298
+    ]
+   },
+   "properties": {
     "name": "5 WOOLRYCH STREET HARDEN 2587",
     "locID": "LOC000121453555",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANSW718365173",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.35678381,
+     -34.54736298
+    ]
+   },
+   "properties": {
+    "name": "7 WOOLRYCH STREET HARDEN 2587",
+    "locID": "LOC000121453555",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW718365174",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
     "target_eligibility_quarter": "Sep 2027"
@@ -23100,26 +23159,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     148.36215586,
-     -34.55725209
-    ]
-   },
-   "properties": {
-    "name": "LOT 2 SCOTT STREET HARDEN 2587",
-    "locID": "LOC000093479433",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
-    "gnaf_pid": "GANSW718779536",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      148.35401161,
      -34.57642173
     ]
@@ -23489,7 +23528,7 @@
     "gnaf_pid": "GANSW719260075",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2029"
+    "target_eligibility_quarter": "Mar 2029"
    }
   },
   {
@@ -23817,10 +23856,10 @@
    "properties": {
     "name": "149 EAST STREET HARDEN 2587",
     "locID": "LOC000190144797",
-    "tech": "WIRELESS",
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW720778329",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
     "target_eligibility_quarter": "NA"
    }
@@ -24277,6 +24316,120 @@
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
     "target_eligibility_quarter": "NA"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.34998785,
+     -34.54755352
+    ]
+   },
+   "properties": {
+    "name": "19 BATHURST STREET HARDEN 2587",
+    "locID": "LOC000176366207",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW721985995",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.36810196,
+     -34.56285805
+    ]
+   },
+   "properties": {
+    "name": "42 BOBBARA STREET HARDEN 2587",
+    "locID": "LOC000198266280",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANSW722029863"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.36982109,
+     -34.56354471
+    ]
+   },
+   "properties": {
+    "name": "24 BOBBARA STREET HARDEN 2587",
+    "locID": "LOC000198266298",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANSW722034663"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.35636762,
+     -34.55374739
+    ]
+   },
+   "properties": {
+    "name": "116 SWIFT STREET HARDEN 2587",
+    "locID": "LOC100016264038",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW722060884",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.35636762,
+     -34.55374739
+    ]
+   },
+   "properties": {
+    "name": "73 SWIFT STREET HARDEN 2587",
+    "locID": "LOC000176325978",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW722061634",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     148.35636762,
+     -34.55374739
+    ]
+   },
+   "properties": {
+    "name": "120 SWIFT STREET HARDEN 2587",
+    "locID": "LOC100016985955",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANSW722063398",
+    "tech_change_status": "Committed",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Sep 2027"
    }
   }
  ]
