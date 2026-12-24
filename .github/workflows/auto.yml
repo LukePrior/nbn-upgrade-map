@@ -22,7 +22,7 @@ jobs:
         shell: bash
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Docker
         run: |
@@ -60,7 +60,7 @@ jobs:
 
       - name: Push sitemap
         if: success()
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           event-type: static-deploy
 
