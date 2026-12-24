@@ -18,67 +18,139 @@ CACHE = diskcache.Cache("cache")
 LOT_WORDS = {"lot"}
 LEVEL_WORDS = {"l", "level", "lvl", "floor", "fl"}
 SUB_WORDS = {
-    "unit", "u", "apt", "apartment", "flat", "shop", "suite", "ste", "fcty", "factory", "hse", "house", "bldg",
-    "building", "ctge", "cottage", "villa", "townhouse", "th", "office", "room", "kiosk", "shed", "site", "warehouse",
+    "unit", "u", "apt", "apartment", "flat", "shop", "suite", "ste", "se", "fcty", "factory", "hse", "house", "bldg",
+    "building", "ctge", "cottage", "villa", "vlla", "townhouse", "tnhs", "th", "duplex", "dup", "studio", "stu",
+    "penthouse", "office", "room", "kiosk", "shed", "site", "warehouse", "tenancy", "tncy", "maisonette", "tower",
 }  # fmt: skip
-POSTCODE_RE = re.compile(r"\s+\d{4}$")  # the postcode at the end of a GNAF address
+# numbered separately from the units in the same building: "CARSPACE 59" is not "Unit 59"
+STORAGE_WORDS = {"carspace", "carpark", "parking", "garage", "store", "boatshed", "marine", "berth", "stall"}
+# G-NAF unit types that NBN usually calls "Unit"
+UNIT_ALIASES_RE = re.compile(r"^(VILLA|TOWNHOUSE|APARTMENT|FLAT|DUPLEX|PENTHOUSE)(?= \S+, )")
+LEVEL_RE = re.compile(r"\b(LEVEL|FLOOR|BASEMENT|GROUND|MEZZANINE)\b[^,]*, ")
+# The postcode at the end of a GNAF address. The DB has it as a number, so NT ones have 3 digits: 800 is 0800.
+POSTCODE_RE = re.compile(r"\s+(\d{3,4}|None)$")
+# the end of an NBN address: "..., Bertram, WA", "..., Berwick VIC 3806, Australia" or "... SAWTELL NSW 2452 Australia"
+NBN_ENDING_RE = re.compile(r"(,? (ACT|NSW|NT|OT|QLD|SA|TAS|VIC|WA))?( \d{4})?(,? Australia)?$", re.IGNORECASE)
+
+STREET_TYPES = {
+    "approach": "app", "avenue": "av", "boulevard": "bvd", "circle": "cir", "circuit": "cct", "close": "cl",
+    "court": "ct", "crescent": "cr", "drive": "dr", "esplanade": "esp", "grove": "gr", "highway": "hwy",
+    "lane": "lane", "loop": "loop", "parade": "pde", "place": "pl", "road": "rd", "square": "sq", "street": "st",
+    "terrace": "tce", "way": "way",
+}  # fmt: skip
+STREET_TYPE_WORDS = STREET_TYPES.keys() | set(STREET_TYPES.values())
+# first words of street names that are too common, or written in too many ways, to identify the street
+VAGUE_STREET_WORDS = {"the", "saint", "st", "mount", "mt"}
+
+# How well the NBN record stored for an address fits it (the "match" property in the results)
+MATCH_EXACT = "exact"  # same street number, unit and lot
+MATCH_BUILDING = "building"  # same street number, but the whole building or another unit in it
+MATCH_OTHER = "other"  # another property
 
 
 def address_numbers(text: str) -> dict[str, set[str]]:
-    """Return the numbers in an address, grouped as {"lot": ..., "sub": ..., "level": ..., "street": ...}."""
-    numbers = {"lot": set(), "sub": set(), "level": set(), "street": set()}
+    """Return the numbers in an address, as {"lot": ..., "sub": ..., "storage": ..., "level": ..., "street": ...}.
+
+    A street number range is kept as one item, such as "22-24"."""
+    numbers = {"lot": set(), "sub": set(), "storage": set(), "level": set(), "street": set()}
+    labels = {"lot": LOT_WORDS, "sub": SUB_WORDS, "storage": STORAGE_WORDS, "level": LEVEL_WORDS}
     for part in text.lower().split(","):  # a comma ends a label: "Canobolas Cottage, 463 Canobolas Rd"
-        previous = None
-        for token in re.findall(r"[a-z0-9]+", part):
-            if any(c.isdigit() for c in token):
-                if previous in LOT_WORDS:
-                    numbers["lot"].add(token)
-                elif previous in SUB_WORDS:
-                    numbers["sub"].add(token)
-                elif previous in LEVEL_WORDS:
-                    numbers["level"].add(token)
-                else:
-                    numbers["street"].add(token)
-            previous = token
+        kind = None
+        for token in re.findall(r"\d+[a-z]*-\d+[a-z]*|[a-z0-9]+", part):
+            is_number = any(c.isdigit() for c in token)
+            if kind and (is_number or (len(token) == 1 and kind != "level")):  # "Unit B 116 Smith St"
+                numbers[kind].add(token)
+            elif is_number:
+                numbers["street"].add(token)
+            kind = next((k for k, words in labels.items() if token in words), None)
     return numbers
 
 
-def street_name_word(address: str) -> str | None:
-    """Return the first word of the street name of a GNAF address ("23 LEAWARRA AVENUE BARRACK HEIGHTS" -> leawarra)."""
-    tokens = re.findall(r"[a-z0-9]+", address.lower())
-    last_number = max((i for i, t in enumerate(tokens) if any(c.isdigit() for c in t)), default=None)
-    if last_number is None or last_number + 1 >= len(tokens):
-        return None
-    return tokens[last_number + 1]
+def same_street_number(wanted: str, got: str) -> bool:
+    """Return True if two street numbers or ranges can be the same property: 22 and 22-24, or 11-15 and 13-15.
 
-
-def numbers_match(address: str, suggestion: str) -> bool:
-    """Return True if the NBN suggestion is plausibly the GNAF address: same street name and lot/unit/street numbers.
-
-    Street numbers must be present exactly (so "8" is not "81" and "23" is not "Lot 23 85"), but a range may cover
-    them ("22" matches "22-24"); a suggestion may carry numbers the address lacks ("Lot 394 24 Drummond Dr" for
-    "24 DRUMMOND DRIVE"). Level numbers are ignored: GNAF addresses don't have them."""
-    street = POSTCODE_RE.sub("", address)
-    wanted, got = address_numbers(street), address_numbers(suggestion)
-    if not (wanted["street"] <= got["street"] and wanted["lot"] <= got["lot"] and wanted["sub"] <= got["sub"]):
-        return False
-    name_word = street_name_word(street)
-    if name_word is None:
+    A number inside a range must be on the same side of the street (both odd or both even)."""
+    if wanted == got:
         return True
+    ends, other_ends = wanted.split("-"), got.split("-")
+    if set(ends) & set(other_ends):
+        return True
+    if len(ends) == len(other_ends):
+        return False
+    (number,), (low, high) = sorted((ends, other_ends), key=len)
+    if not (number.isdigit() and low.isdigit() and high.isdigit()):
+        return False
+    return int(low) <= int(number) <= int(high) and int(number) % 2 == int(low) % 2
+
+
+def street_words(address: str) -> list[str]:
+    """Return the words after the street number of a GNAF address without postcode: the street name, then the suburb."""
+    words = []
+    for token in re.findall(r"[a-z0-9]+", address.lower().replace("'", "")):
+        if any(c.isdigit() for c in token):
+            words = []
+        else:
+            words.append(token)
+    return words
+
+
+def same_street_name(address: str, nbn_street: str) -> bool:
+    """Return True if a GNAF address and an NBN one, both without postcode, have the same street name."""
+    words = street_words(address)
+    if not words or not any(c.isdigit() for c in address):
+        return True
+    # NBN's street name ends at the street type. The suburb after it must not count: "85 WENTWORTH STREET WENTWORTH" is
+    # not "85 Cadell St, Wentworth"
+    nbn_words = street_words(nbn_street)
+    type_index = next((i for i, w in enumerate(nbn_words) if i and w in STREET_TYPE_WORDS), len(nbn_words))
+    nbn_words = nbn_words[: type_index + 1]
+    name_word = words[0]
+    if len(words) > 1 and name_word in VAGUE_STREET_WORDS:
+        if words[1] in STREET_TYPES:  # "THE ESPLANADE"
+            return nbn_words[:2] in ([name_word, words[1]], [name_word, STREET_TYPES[words[1]]])
+        name_word = words[1]
     # tolerate GNAF/NBN spelling variants such as JENSENS/Jensen, MURPHY/Murphys and HUNTER/Huntersvale
     stem = name_word[:4] if len(name_word) >= 4 else name_word
     return any(
         word == name_word
         or (len(name_word) >= 4 and word.startswith(stem) and (word in name_word or name_word in word))
-        for word in re.findall(r"[a-z0-9]+", suggestion.lower())
+        for word in nbn_words
     )
 
 
-def suggestion_rank(address: str, suggestion: str) -> tuple:
-    """Sort key for suggestions that pass numbers_match: exact numbers, then same locality, then text similarity."""
+def match_quality(address: str, nbn_address: str) -> str | None:
+    """Compare a GNAF address with an NBN one: MATCH_EXACT, MATCH_BUILDING, MATCH_OTHER, or None if we can't tell.
+
+    An exact match may differ in wording ("VILLA 3" and "Unit 3"), give a range for one number ("22" and "22-24") and
+    carry a lot number that ours lacks ("Lot 394 24 Drummond Dr" for "24 DRUMMOND DRIVE"). The level of a unit is
+    ignored, as NBN leaves most of them out, but "LEVEL 9, 4 MARTIN PLACE" is not "L 8 4 Martin Pl"."""
     street = POSTCODE_RE.sub("", address)
-    wanted, got = address_numbers(street), address_numbers(suggestion)
+    nbn_street = NBN_ENDING_RE.sub("", nbn_address)
+    wanted, got = address_numbers(street), address_numbers(nbn_street)
+    if not same_street_name(street, nbn_street):
+        return MATCH_OTHER
+    if not all(any(same_street_number(w, g) for g in got["street"]) for w in wanted["street"]):
+        return MATCH_OTHER
+    if not wanted["lot"] <= got["lot"]:
+        # "LOT 5 CLEMENTS ROAD" may well be "249 Clements Rd"
+        return MATCH_OTHER if got["lot"] or wanted["street"] else None
+    if wanted["sub"] != got["sub"] or wanted["storage"] != got["storage"]:
+        return MATCH_BUILDING if wanted["street"] else MATCH_OTHER
+    if not wanted["sub"] and wanted["level"] != got["level"]:
+        return MATCH_BUILDING
+    return MATCH_EXACT
+
+
+def suggestion_rank(address: str, suggestion: str) -> tuple:
+    """Sort key for suggestions that match: same street type, exact numbers, unit type, locality, then similarity."""
+    street = POSTCODE_RE.sub("", address)
+    wanted, got = address_numbers(street), address_numbers(NBN_ENDING_RE.sub("", suggestion))
     exact = all(wanted[k] == got[k] for k in ("lot", "sub", "street"))
+    words = set(re.findall(r"[a-z]+", suggestion.lower()))
+    street_type = next((w for w in street_words(street)[1:] if w in STREET_TYPES), None)
+    same_type = street_type is None or street_type in words or STREET_TYPES[street_type] in words
+    # "Unit 3" and "Shop 3" can both exist in one building
+    is_shop = [bool(w & {"shop", "suite", "se", "office", "kiosk"}) for w in (set(street.lower().split()), words)]
     # NBN suggestions look like "<street address>, <Locality>, <STATE>" or "..., <Locality> <STATE> <pc>, Australia"
     parts = [p.strip() for p in suggestion.split(",")]
     locality = (
@@ -87,8 +159,22 @@ def suggestion_rank(address: str, suggestion: str) -> tuple:
         else parts[1] if len(parts) > 1 else ""
     )
     locality = re.sub(r"\s+[A-Z]{2,3}\s+\d{4}$", "", locality).lower()
-    same_locality = bool(locality) and f" {locality} " in f" {street.lower()} "
-    return exact, same_locality, difflib.SequenceMatcher(None, address.lower(), suggestion.lower()).ratio()
+    same_locality = bool(locality) and f" {locality}|" in f" {street.lower()}|"
+    ratio = difflib.SequenceMatcher(None, address.lower(), suggestion.lower()).ratio()
+    return same_type, exact, is_shop[0] == is_shop[1], same_locality, ratio
+
+
+def lookup_queries(address: str) -> list[str]:
+    """Return the texts to search NBN for, in order: later ones are only needed if nothing matched the earlier ones."""
+    postcode = POSTCODE_RE.search(address)
+    street = POSTCODE_RE.sub("", address)
+    ending = f" {postcode[1].zfill(4)}" if postcode and postcode[1] != "None" else ""
+    without_level = LEVEL_RE.sub("", street)  # NBN's search finds nothing for "UNIT 1204, LEVEL 12, 560 ..."
+    as_unit = UNIT_ALIASES_RE.sub("UNIT", without_level)
+    queries = [street + ending, without_level + ending, as_unit + ending]
+    if "," in as_unit:
+        queries.append(as_unit.replace(",", ""))  # finds a few units that the others don't
+    return list(dict.fromkeys(queries))
 
 
 class RateLimiter:
@@ -197,20 +283,21 @@ class NBNApi:
         With refresh=True the cached locID is ignored and looked up again (NBN sometimes retires a locID)."""
         if key in CACHE and not refresh:
             return CACHE[key]
-        result = self.get_nbn_data_json(self.LOOKUP_URL + urllib.parse.quote(address))
-        suggestions = result.get("suggestions", [])
-        suggestions = [s for s in suggestions if "id" in s and s["id"].startswith("LOC")]
-        # NBN's autocomplete returns nearby properties too (e.g. "LOT 41 WIDE BAY HIGHWAY KINBOMBI" gives only
-        # "Lot 893 4150 Wide Bay Hwy, Cinnabar"), so only accept a suggestion whose numbers match the address
-        suggestions = [s for s in suggestions if numbers_match(address, s["formattedAddress"])]
-        suggestions = sorted(suggestions, key=lambda s: suggestion_rank(address, s["formattedAddress"]), reverse=True)
-        if suggestions:
-            loc_id = suggestions[0]["id"]
-            CACHE[key] = loc_id  # cache indefinitely
-            return loc_id
-        else:
-            # In future use the NBN Nearby API with lat/long to get suggestions.
-            logging.warning("No valid suggestions for %s", address)
+        for query in lookup_queries(address):
+            result = self.get_nbn_data_json(self.LOOKUP_URL + urllib.parse.quote(query))
+            # NBN's autocomplete returns nearby properties too (e.g. "LOT 41 WIDE BAY HIGHWAY KINBOMBI" gives only
+            # "Lot 893 4150 Wide Bay Hwy, Cinnabar"), so only accept a suggestion that is the same property
+            suggestions = [
+                s
+                for s in result.get("suggestions", [])
+                if s.get("id", "").startswith("LOC") and match_quality(address, s["formattedAddress"]) == MATCH_EXACT
+            ]
+            if suggestions:
+                loc_id = max(suggestions, key=lambda s: suggestion_rank(address, s["formattedAddress"]))["id"]
+                CACHE[key] = loc_id  # cache indefinitely
+                return loc_id
+        # In future use the NBN Nearby API with lat/long to get suggestions.
+        logging.warning("No valid suggestions for %s", address)
 
     def get_nbn_loc_details(self, place_id: str) -> dict:
         """Return the NBN details for the provided id, or None if there was an error."""

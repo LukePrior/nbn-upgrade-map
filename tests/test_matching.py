@@ -1,7 +1,7 @@
 """Tests for choosing NBN autocomplete suggestions (Dec 2026: lots were matched to other lots, even other suburbs)."""
 
 import pytest
-from nbn import numbers_match, suggestion_rank
+from nbn import CACHE, NBNApi, lookup_queries, match_quality, suggestion_rank
 
 
 @pytest.mark.parametrize(
@@ -15,10 +15,20 @@ from nbn import numbers_match, suggestion_rank
         ("463 CANOBOLAS ROAD CANOBOLAS 2800", "Canobolas Cottage, 463 Canobolas Rd, Canobolas, NSW"),
         ("UNIT 9, 36 DURINGAN STREET CURRUMBIN 4223", "Little Cove, Unit 9 L 2 36 Duringan St, Currumbin, QLD"),
         ("59 JENSENS ROAD SLADEVALE 4370", "59 Jensen Rd, Sladevale, QLD"),
+        ("6 GARRKKAR STREET LYONS 810", "6 GARRKKAR ST LYONS NT 0810 Australia"),
+        ("VILLA 14, 4 WEMBLEY ROAD COOLUM BEACH 4573", "Unit 14 4 Wembley Rd, Coolum Beach, QLD"),
+        ("VILLA 15, 18 HEFRON STREET ROCKINGHAM 6168", "Vlla 15 18 Hefron St, Rockingham, WA"),
+        ("UNIT 3, 40 HI-TECH DRIVE TOORMINA 2452", "SHOP 3 40 HI-TECH DR TOORMINA NSW 2452 Australia"),
+        ("2-4 LOW STREET EUMUNDI 4562", "2 Low St, Eumundi, QLD"),
+        ("33 MATTHEWS STREET PUNCHBOWL 2196", "25-33 Matthews St, Punchbowl, NSW"),
+        ("UNIT 1308, LEVEL 13, 285 LA TROBE STREET MELBOURNE 3000", "Unit 1308 L 13 285 La Trobe St, Melbourne, VIC"),
+        ("47 SAINT AUGUSTINES DRIVE AUGUSTINE HEIGHTS 4300", "47 St Augustines Dr, Augustine Heights, QLD"),
+        ("12 THE ESPLANADE COTTESLOE 6011", "12 The Esp, Cottesloe, WA"),
+        ("5 O'DEA AVENUE ZETLAND 2017", "5 Odea Av, Zetland, NSW"),
     ],
 )
 def test_matching_suggestions_accepted(address, suggestion):
-    assert numbers_match(address, suggestion)
+    assert match_quality(address, suggestion) == "exact"
 
 
 @pytest.mark.parametrize(
@@ -31,10 +41,21 @@ def test_matching_suggestions_accepted(address, suggestion):
         ("23 LEAWARRA AVENUE BARRACK HEIGHTS 2528", "Lot 23 85 Leawarra Av, Barrack Heights, NSW"),
         ("160 COMMISSIONERS FLAT ROAD COMMISSIONERS FLAT 4514", "Hse 1 160 Storrs Rd, Peachester, QLD"),
         ("49 RED ROAD GEMBROOK 3783", "49a Red Rd, Gembrook, VIC"),
+        ("19 ARTHUR STREET MARRICKVILLE 2204", "UNIT 19 3 ANN ST MARRICKVILLE NSW 2204 Australia"),
+        ("4 DARREL AVENUE GOONELLABAH 2480", "Unit 1 4 Darrel Av, Goonellabah, NSW"),  # we have no unit number
+        ("UNIT 13, 13 AMOS STREET COOMA 2630", "13 Amos St, Cooma, NSW"),
+        ("UNIT 4, 118 THORNTON STREET WELLINGTON 2820", "Unit B 116-118 Thornton St, Wellington, NSW"),
+        ("CARSPACE 59, 41 WILLIAM STREET DOUBLE BAY 2028", "Unit 59 41 William St, Double Bay, NSW"),
+        ("23 LOW STREET EUMUNDI 4562", "22-24 Low St, Eumundi, QLD"),  # across the street
+        ("85 WENTWORTH STREET WENTWORTH 2648", "Lot 1 85 Cadell St, Wentworth, NSW"),
+        ("85 WENTWORTH STREET WENTWORTH 2648", "LOT 19 85 BEVERLEY ST WENTWORTH NSW 2648 Australia"),
+        ("LEVEL 9, 4-10 MARTIN PLACE SYDNEY 2000", "L 8 4-10 Martin Pl, Sydney, NSW"),
+        ("218 YORK STREET ALBANY 6330", "Lot 30 L 1 218 York St, Albany, WA"),
+        ("12 THE ESPLANADE COTTESLOE 6011", "12 The Strand, Cottesloe, WA"),
     ],
 )
 def test_other_properties_rejected(address, suggestion):
-    assert not numbers_match(address, suggestion)
+    assert match_quality(address, suggestion) != "exact"
 
 
 def test_exact_unit_ranked_first():
@@ -47,3 +68,61 @@ def test_same_locality_ranked_first():
     address = "69450 WARREGO HIGHWAY SOMMARIVA 4470"
     suggestions = ["69450 Warrego Hwy, Charleville, QLD", "Lesdale, 69450 Warrego Hwy, Sommariva, QLD"]
     assert max(suggestions, key=lambda s: suggestion_rank(address, s)) == suggestions[1]
+
+
+@pytest.mark.parametrize(
+    "address,nbn_address,expected",
+    [
+        ("UNIT 5, 154 FERN STREET GERRINGONG 2534", "UNIT 3 154 FERN ST GERRINGONG NSW 2534 Australia", "building"),
+        ("UNIT 13, 13 AMOS STREET COOMA 2630", "13 AMOS ST COOMA NSW 2630 Australia", "building"),
+        (
+            "UNIT 4802, LEVEL 48, 260 CITY ROAD SOUTHBANK 3006",
+            "UNIT 260 173 CITY RD SOUTHBANK VIC 3006 Australia",
+            "other",
+        ),
+        ("LOT 2 ROSEHILL ROAD TINANA 4650", "LOT 1 29 ROSEHILL RD TINANA QLD 4650 Australia", "other"),
+        ("LOT 5 CLEMENTS ROAD WOODSTOCK 2793", "249 CLEMENTS RD WOODSTOCK NSW 2793 Australia", None),
+    ],
+)
+def test_match_quality(address, nbn_address, expected):
+    assert match_quality(address, nbn_address) == expected
+
+
+def test_same_unit_type_and_street_type_ranked_first():
+    address = "SHOP 3, 40 HILL STREET ORANGE 2800"
+    suggestions = ["Shop 3 40 Hill St, Orange, NSW", "Unit 3 40 Hill St, Orange, NSW", "Shop 3 40 Hill Rd, Orange, NSW"]
+    assert max(suggestions, key=lambda s: suggestion_rank(address, s)) == suggestions[0]
+
+
+@pytest.mark.parametrize(
+    "address,queries",
+    [
+        ("6 GARRKKAR STREET LYONS 810", ["6 GARRKKAR STREET LYONS 0810"]),
+        (
+            "APARTMENT 35, FLOOR 2, 4 DELHI STREET WEST PERTH 6005",
+            [
+                "APARTMENT 35, FLOOR 2, 4 DELHI STREET WEST PERTH 6005",
+                "APARTMENT 35, 4 DELHI STREET WEST PERTH 6005",
+                "UNIT 35, 4 DELHI STREET WEST PERTH 6005",
+                "UNIT 35 4 DELHI STREET WEST PERTH",
+            ],
+        ),
+    ],
+)
+def test_lookup_queries(address, queries):
+    assert lookup_queries(address) == queries
+
+
+def test_later_queries_are_only_sent_if_needed(monkeypatch):
+    sent = []
+
+    def _get(self, url):
+        sent.append(url)
+        found = [{"id": "LOC000000000001", "formattedAddress": "Unit 35 4 Delhi St, West Perth, WA"}]
+        return {"suggestions": found if "FLOOR" not in url else []}
+
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_data_json", _get)
+    CACHE.clear()
+    assert NBNApi().get_nbn_loc_id("X", "UNIT 35, FLOOR 2, 4 DELHI STREET WEST PERTH 6005") == "LOC000000000001"
+    assert len(sent) == 2
+    CACHE.clear()

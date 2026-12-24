@@ -7,8 +7,12 @@ from data import Address, AddressList
 from utils import read_json_file, write_json_file
 
 
-def format_addresses(addresses: AddressList, suburb: str, generated: datetime = None) -> dict:
-    """Convert the list of addresses (with upgrade+tech fields) into a GeoJSON FeatureCollection."""
+def format_addresses(
+    addresses: AddressList, suburb: str, generated: datetime = None, matches_rechecked: str = None
+) -> dict:
+    """Convert the list of addresses (with upgrade+tech fields) into a GeoJSON FeatureCollection.
+
+    matches_rechecked is the date of the suburb's one-off recheck of doubtful matches, if it has had one."""
 
     def make_feature(address: Address) -> dict:
         """Given an Address, return a GeoJSON Feature."""
@@ -29,6 +33,8 @@ def format_addresses(addresses: AddressList, suburb: str, generated: datetime = 
             feature["properties"]["program_type"] = address.program_type
         if address.target_eligibility_quarter:
             feature["properties"]["target_eligibility_quarter"] = address.target_eligibility_quarter
+        if address.match:
+            feature["properties"]["match"] = address.match
         return feature
 
     features = [
@@ -43,6 +49,7 @@ def format_addresses(addresses: AddressList, suburb: str, generated: datetime = 
         "type": "FeatureCollection",
         "generated": generated.isoformat(),
         "suburb": suburb,
+        **({"matches_rechecked": matches_rechecked} if matches_rechecked else {}),
         "features": sorted(features, key=lambda x: x["properties"]["gnaf_pid"]),
     }
 
@@ -52,13 +59,15 @@ def get_geojson_filename(suburb: str, state: str) -> str:
     return f"results/{state.upper()}/{suburb.lower().replace(' ', '-')}.geojson"
 
 
-def write_geojson_file(suburb: str, state: str, addresses: AddressList, generated: datetime = None):
+def write_geojson_file(
+    suburb: str, state: str, addresses: AddressList, generated: datetime = None, matches_rechecked: str = None
+):
     """Write the GeoJSON FeatureCollection to a file."""
     filename = get_geojson_filename(suburb, state)
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     logging.info("Writing results to %s", filename)
     write_json_file(
-        filename, format_addresses(addresses, suburb, generated), indent=1
+        filename, format_addresses(addresses, suburb, generated, matches_rechecked), indent=1
     )  # indent=1 is to minimise size increase
 
 
@@ -82,6 +91,7 @@ def feature_to_address(f: dict) -> Address:
         tech_change_status=f["properties"].get("tech_change_status"),
         program_type=f["properties"].get("program_type"),
         target_eligibility_quarter=f["properties"].get("target_eligibility_quarter"),
+        match=f["properties"].get("match"),
     )
 
 

@@ -30,6 +30,7 @@ class Address:
     tech_change_status: str = None
     program_type: str = None
     target_eligibility_quarter: str = None
+    match: str = None  # how well the NBN record fits this address: see nbn.match_quality(). None if not known
 
 
 AddressList = list[Address]

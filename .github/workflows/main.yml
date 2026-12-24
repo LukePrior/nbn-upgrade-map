@@ -12,6 +12,10 @@ on:
         type: boolean
         default: false
         description: 'Write the results even if many existing addresses would be removed'
+      recheck_matches:
+        type: boolean
+        default: false
+        description: 'Look up addresses again if their NBN record is not an exact match (once per suburb)'
 
 jobs:
   suburb-check:
@@ -37,7 +41,7 @@ jobs:
 
       - name: Run program
         run: |
-          python code/main.py --suburb "${{ github.event.inputs.suburb }}" --state "${{ github.event.inputs.state }}" -i ${{ inputs.allow_loss && '--allow-loss' || '' }}
+          python code/main.py --suburb "${{ github.event.inputs.suburb }}" --state "${{ github.event.inputs.state }}" -i ${{ inputs.allow_loss && '--allow-loss' || '' }} ${{ inputs.recheck_matches && '--recheck-matches' || '' }}
 
       - name: Commit changes
         uses: EndBug/add-and-commit@v9
