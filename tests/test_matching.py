@@ -149,6 +149,12 @@ def test_later_queries_are_only_sent_if_needed(monkeypatch):
         ("LOT 3 GREENVIEW ROAD WONDAI 4606", "Lot 3 203 Greenview Rd, Wondai, QLD", 1926, "other"),
         ("LOT 3 GREENVIEW ROAD WONDAI 4606", "Lot 3 203 Greenview Rd, Wondai, QLD", 40, "exact"),
         ("LOT 502 STEGGLES ROAD UCOLTA 5422", "135 Steggles Rd, Terowie, SA", 40, "other"),
+        # a road rarely has two lots with the same high number
+        ("LOT 86 WARRIGAL ROAD HELIDON 4344", "LOT 86 WARRIGAL RD HELIDON QLD 4344 Australia", 346, "exact"),
+        ("LOT 86 WARRIGAL ROAD HELIDON 4344", "LOT 86 WARRIGAL RD HELIDON QLD 4344 Australia", 1100, "other"),
+        # another suburb, but the same postcode
+        ("155 FLAGSTONE ROAD HELIDON 4344", "LOT 5 155 FLAGSTONE RD CARPENDALE QLD 4344 Australia", 817, "exact"),
+        ("155 FLAGSTONE ROAD HELIDON 4344", "LOT 5 155 FLAGSTONE RD CARPENDALE QLD 4350 Australia", 817, "other"),
     ],
 )
 def test_distance(address, nbn_address, distance, quality):
