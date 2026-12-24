@@ -28,6 +28,7 @@ jobs:
     env:
       BUCKET: nbn-map-data
       SITE: ${{ vars.SITE_CHECK || 'https://nbn.lukeprior.com' }} # the Worker's own address, where each update is checked
+      PICTURES_AT: ${{ vars.PICTURES_AT }} # the beta's address while the old site is still at the real one; delete the variable at the switch
       FORCE: ${{ inputs.force && '1' || '' }}
     steps:
       - uses: actions/checkout@v5
