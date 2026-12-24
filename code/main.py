@@ -2,7 +2,6 @@
 """Main script for fetching NBN data for a suburb from the NBN API and writing to a GeoJSON file."""
 
 import argparse
-import itertools
 import logging
 import os
 import sys
@@ -11,7 +10,7 @@ from collections import Counter
 from collections.abc import Generator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
-from threading import Lock
+from threading import Lock, local
 
 import geojson
 import requests
@@ -180,42 +179,38 @@ def get_all_addresses(
     db_addresses: AddressList, max_threads: int = 10, get_status: bool = True, progress_bar: bool = False
 ) -> AddressList:
     """Fetch all addresses for suburb+state from the DB and then fetch the upgrade+tech details for each address."""
-    # return list of Address
-    chunk_size = 200
-    sub_chunk_size = chunk_size // 10
+    # Addresses are handed to threads one at a time. That costs microseconds against ~0.5s per NBN request, and keeps
+    # every thread busy: with batches of 200, the 61% of suburbs with up to 200 addresses ran on a single thread.
+    log_interval = 200
     addresses_completed = 0
     lock = Lock()
     failures = FailureTracker()
+    thread_data = local()
 
-    def process_chunk(addresses_chunk: AddressList):
-        """Process a chunk of DB addresses, augmenting them with NBN data."""
-        nbn = NBNApi()
+    def init_thread():
+        """Give each thread its own NBNApi for the whole suburb, so that its connection to NBN is reused."""
+        thread_data.nbn = NBNApi()
 
-        results = []
-        sub_chunks = (addresses_chunk[i : i + sub_chunk_size] for i in range(0, len(addresses_chunk), sub_chunk_size))
-        for sub_chunk in sub_chunks:
-            if failures.too_many_failures():
-                break  # the API is failing: stop sending requests, the suburb will be abandoned below
-            results.extend(get_address(nbn, address, get_status, failures) for address in sub_chunk)
-            with lock:
-                nonlocal addresses_completed
-                addresses_completed += len(sub_chunk)
-                if progress_bar:
-                    print_progress_bar(
-                        addresses_completed, len(db_addresses), prefix="Progress:", suffix="Complete", length=50
-                    )
-
-        if not progress_bar:
-            logging.info("Completed %d requests", addresses_completed)
-
-        return results
+    def process_address(address: Address) -> Address:
+        """Augment a DB address with NBN data."""
+        if failures.too_many_failures():
+            return address  # the API is failing: stop sending requests, the suburb will be abandoned below
+        address = get_address(thread_data.nbn, address, get_status, failures)
+        with lock:
+            nonlocal addresses_completed
+            addresses_completed += 1
+            if progress_bar:
+                print_progress_bar(
+                    addresses_completed, len(db_addresses), prefix="Progress:", suffix="Complete", length=50
+                )
+            elif addresses_completed % log_interval == 0 or addresses_completed == len(db_addresses):
+                logging.info("Completed %d requests", addresses_completed)
+        return address
 
     logging.info("Submitting %d requests to add NBNco data...", len(db_addresses))
-    with ThreadPoolExecutor(max_workers=max_threads, thread_name_prefix="nbn") as executor:
-        chunks = (db_addresses[i : i + chunk_size] for i in range(0, len(db_addresses), chunk_size))
-        chunk_results = executor.map(process_chunk, chunks)
+    with ThreadPoolExecutor(max_workers=max_threads, thread_name_prefix="nbn", initializer=init_thread) as executor:
+        addresses = list(executor.map(process_address, db_addresses))  # in the same order as db_addresses
 
-    addresses = list(itertools.chain.from_iterable(chunk_results))
     if failures.too_many_failures():
         raise NBNApiUnavailableError(
             f"{failures.failures} of {failures.attempts} NBN API lookups failed (see warnings above for the cause)"
