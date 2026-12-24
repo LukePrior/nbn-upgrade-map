@@ -50,6 +50,7 @@ MATCH_BUILDING = "building"  # same street number, but the whole building or ano
 MATCH_OTHER = "other"  # another property
 # Set by main.py when NBN has no record of the address itself. These have no locID.
 MATCH_ENTRY = "building-entry"  # the address is a building whose units are listed separately, so it is not a home
+MATCH_NEARBY = "nearby"  # it shows what all of the nearest homes have
 MATCH_UNKNOWN = "unknown"  # nothing is known about this address
 
 # How far (in metres) NBN's position for a property can be from ours. In 296 matches checked by hand in Dec 2026, 95%
@@ -57,8 +58,13 @@ MATCH_UNKNOWN = "unknown"  # nothing is known about this address
 MAX_DISTANCE = 5000
 # If NBN puts it in another suburb: the same street name and number can exist in both
 MAX_DISTANCE_OTHER_SUBURB = 500
+# ... but with the same postcode it is usually one property on the boundary (155 Flagstone Creek Rd, Helidon)
+MAX_DISTANCE_SAME_POSTCODE = 1500
 # "LOT 3 GREENVIEW ROAD" with no street number: a road can have several lots 3 (NBN's two are 1,706m and 1,926m away)
 MAX_DISTANCE_LOT = 300
+# Most roads have a lot 2, but few have two lots 86, and those are rural blocks whose position can be anywhere on them
+MAX_DISTANCE_HIGH_LOT = 1000
+MIN_HIGH_LOT = 10
 # NBN's search returns at most this many suggestions
 MAX_SUGGESTIONS = 5
 # After this many units of a building were not found, and fewer were, the others are only searched for once each. NBN
@@ -151,12 +157,18 @@ def get_distance(position: tuple[float, float] | None, nbn_record: dict) -> floa
     return math.hypot(nbn_record["latitude"] - latitude, east) * 111195
 
 
-def is_too_far(street: str, nbn_street: str, distance: float) -> bool:
-    """Return True if two addresses (without postcode) that read the same are too far apart to be one property."""
-    if not address_numbers(street)["street"]:
-        return distance > MAX_DISTANCE_LOT
-    same_suburb = street_words(street)[-1:] == street_words(nbn_street)[-1:]
-    return distance > (MAX_DISTANCE if same_suburb else MAX_DISTANCE_OTHER_SUBURB)
+def is_too_far(address: str, nbn_address: str, distance: float) -> bool:
+    """Return True if a GNAF address and an NBN one that read the same are too far apart to be one property."""
+    street, nbn_street = POSTCODE_RE.sub("", address), NBN_ENDING_RE.sub("", nbn_address)
+    numbers = address_numbers(street)
+    if not numbers["street"]:
+        lots = [int(re.match(r"\d+", lot)[0]) for lot in numbers["lot"] if lot[0].isdigit()]
+        return distance > (MAX_DISTANCE_HIGH_LOT if lots and min(lots) >= MIN_HIGH_LOT else MAX_DISTANCE_LOT)
+    if street_words(street)[-1:] == street_words(nbn_street)[-1:]:
+        return distance > MAX_DISTANCE
+    postcode, nbn_postcode = POSTCODE_RE.search(address), re.search(r" (\d{4})(,? Australia)?$", nbn_address, re.I)
+    same_postcode = postcode and nbn_postcode and postcode[1].zfill(4) == nbn_postcode[1]
+    return distance > (MAX_DISTANCE_SAME_POSTCODE if same_postcode else MAX_DISTANCE_OTHER_SUBURB)
 
 
 def match_quality(address: str, nbn_address: str, distance: float = None) -> str:
@@ -173,7 +185,7 @@ def match_quality(address: str, nbn_address: str, distance: float = None) -> str
         return MATCH_OTHER
     if not all(any(same_street_number(w, g) for g in got["street"]) for w in wanted["street"]):
         return MATCH_OTHER
-    if distance is not None and is_too_far(street, nbn_street, distance):
+    if distance is not None and is_too_far(address, nbn_address, distance):
         return MATCH_OTHER
     if not wanted["lot"] <= got["lot"]:
         # "LOT 5 CLEMENTS ROAD" could be "249 Clements Rd", but nothing shows that it is

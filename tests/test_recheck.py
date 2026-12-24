@@ -159,3 +159,57 @@ def test_generated_date_can_still_be_read_quickly():
     _process(recheck_matches=True)
     generated = geojson.get_geojson_file_generated("results/ACT/acton.geojson")
     assert generated.date() == datetime.now().date()
+
+
+def _street(techs: list[str], quarters: list[str] = None) -> list[Address]:
+    """Return homes 10m apart, each with its own record, and one address that nothing is known about."""
+    homes = [_address(str(i), f"P{i}", f"LOC{i}", tech) for i, tech in enumerate(techs, 1)]
+    for i, home in enumerate(homes):
+        home.match, home.latitude = "exact", -35.0 + i * 0.0001
+        home.target_eligibility_quarter = quarters[i] if quarters else None
+    missing = _address("99", "P99")
+    missing.match, missing.tech, missing.upgrade = "unknown", "NULL", "NULL_NA"
+    return [*homes, missing]
+
+
+@pytest.mark.parametrize(
+    "techs,tech,match",
+    [
+        (["FTTP"] * 12, "FTTP", "nearby"),
+        (["FTTP"] * 11, "NULL", "unknown"),  # too few
+        (["FTTP"] * 11 + ["HFC"], "NULL", "unknown"),  # they don't agree
+        (["FTTP"] * 12 + ["HFC"], "FTTP", "nearby"),  # only the nearest 12 count
+        (["NULL"] * 12, "NULL", "unknown"),
+    ],
+)
+def test_nearby(techs, tech, match):
+    addresses = _street(techs)
+    main.fill_from_nearby(addresses)
+    assert (addresses[-1].tech, addresses[-1].match, addresses[-1].loc_id) == (tech, match, None)
+    main.fill_from_nearby(addresses)  # the next run gives the same answer
+    assert (addresses[-1].tech, addresses[-1].match) == (tech, match)
+    addresses[0].tech = "FTTN"  # and follows the homes around it when they change
+    main.fill_from_nearby(addresses)
+    assert (addresses[-1].tech, addresses[-1].match) == ("NULL", "unknown")
+
+
+def test_nearby_target_date_only_if_all_the_same():
+    addresses = _street(["FTTN"] * 12, ["Jun 2029"] * 12)
+    main.fill_from_nearby(addresses)
+    assert addresses[-1].target_eligibility_quarter == "Jun 2029"
+    addresses = _street(["FTTN"] * 12, ["Jun 2029"] * 11 + ["Sep 2029"])
+    main.fill_from_nearby(addresses)
+    assert (addresses[-1].tech, addresses[-1].target_eligibility_quarter) == ("FTTN", None)
+
+
+def test_nearby_ignores_shared_records_and_one_building_has_one_vote():
+    addresses = _street(["FTTP"] * 12)
+    for address in addresses[:2]:
+        address.loc_id = "LOC1"
+    main.fill_from_nearby(addresses)
+    assert addresses[-1].match == "unknown"
+    addresses = _street(["FTTP"] * 12)
+    for address in addresses[:-1]:
+        address.latitude = -35.0
+    main.fill_from_nearby(addresses)
+    assert addresses[-1].match == "unknown"
