@@ -1,11 +1,13 @@
 """Tests for the match quality in the results, and the one-off recheck of doubtful matches (--recheck-matches)."""
 
 import copy
-from datetime import datetime
+import re
+from datetime import datetime, timedelta
 
 import geojson
 import main
 import pytest
+import requests
 import suburbs
 from data import Address, Suburb
 from diskcache import Cache
@@ -15,6 +17,13 @@ NBN = {
     "LOC1": ("UNIT 1 5 FAKE ST ACTON ACT 2601 Australia", "FTTP"),
     "LOC2": ("UNIT 2 5 FAKE ST ACTON ACT 2601 Australia", "FTTB"),
     "LOC9": ("9 FAKE ST ACTON ACT 2601 Australia", "FTTP"),
+    # all the units found in this building have the same answer
+    "LOC71": ("UNIT 1 7 FAKE ST ACTON ACT 2601 Australia", "HFC"),
+    "LOC72": ("UNIT 2 7 FAKE ST ACTON ACT 2601 Australia", "HFC"),
+    # NBN has a record for the shop in front of these units
+    "LOC80": ("8 FAKE ST ACTON ACT 2601 Australia", "FTTC"),
+    "LOC81": ("UNIT 1 8 FAKE ST ACTON ACT 2601 Australia", "HFC"),
+    "LOC82": ("UNIT 2 8 FAKE ST ACTON ACT 2601 Australia", "HFC"),
 }
 
 
@@ -28,6 +37,14 @@ STORED = [
     _address("UNIT 2, 5", "P2", "LOC1"),  # wrong: this is unit 1
     _address("UNIT 3, 5", "P3", "LOC1"),  # wrong, but NBN has no unit 3
     _address("9", "P9", "LOC9"),
+    _address("7", "P70", "LOC71", "HFC"),  # the building itself, not a home
+    _address("UNIT 1, 7", "P71", "LOC71", "HFC"),
+    _address("UNIT 2, 7", "P72", "LOC72", "HFC"),
+    _address("UNIT 3, 7", "P73", "LOC9", "FTTP"),  # another property. NBN has no unit 3
+    _address("8", "P80", "LOC80", "FTTC"),
+    _address("UNIT 1, 8", "P81", "LOC81", "HFC"),
+    _address("UNIT 2, 8", "P82", "LOC82", "HFC"),
+    _address("LOT 4", "P4", "LOC1"),  # another property, and nothing is known about this one
 ]
 
 
@@ -50,7 +67,9 @@ def requests_sent(monkeypatch, tmp_path):
         if url.startswith(self.DETAIL_URL):
             address, tech = NBN[url.split("/")[-1]]
             return {"addressDetail": {"formattedAddress": address, "techType": tech, "altReasonCode": "NULL_NA"}}
-        return {"suggestions": [{"id": loc_id, "formattedAddress": address} for loc_id, (address, _) in NBN.items()]}
+        number = re.search(r"(\d+)%20FAKE", url)
+        found = [(k, a) for k, (a, _) in NBN.items() if number and f"{number[1]} FAKE" in a]
+        return {"suggestions": [{"id": loc_id, "formattedAddress": address} for loc_id, address in found]}
 
     monkeypatch.setattr("nbn.NBNApi.get_nbn_data_json", _get)
     (tmp_path / "results").mkdir()
@@ -67,28 +86,73 @@ def _process(**kwargs) -> dict[str, tuple]:
 
 def test_normal_run_does_not_recheck(requests_sent):
     assert _process()["P2"] == ("LOC1", "FTTP", None)
-    assert requests_sent == []  # all FTTP
+    assert not any("autocomplete" in url for url in requests_sent)
 
 
-def test_recheck_corrects_shared_loc_ids(requests_sent):
-    results = _process(recheck_matches=True)
-    assert results == {
-        "P1": ("LOC1", "FTTP", "exact"),
-        "P2": ("LOC2", "FTTB", "exact"),  # corrected, although it was stored as FTTP
-        "P3": ("LOC1", "FTTP", "building"),  # nothing better: kept, and marked
-        "P9": ("LOC9", "FTTP", None),  # not shared: still not checked
-    }
+RECHECKED = {
+    "P1": ("LOC1", "FTTP", "exact"),
+    "P2": ("LOC2", "FTTB", "exact"),  # corrected, although it was stored as FTTP
+    "P3": (None, "NULL", "unknown"),  # units 1 and 2 have different answers
+    "P9": ("LOC9", "FTTP", "exact"),
+    "P70": (None, "HFC", "building-entry"),
+    "P71": ("LOC71", "HFC", "exact"),
+    "P72": ("LOC72", "HFC", "exact"),
+    "P73": (None, "HFC", "building"),  # as units 1 and 2 agree
+    "P80": ("LOC80", "FTTC", "exact"),  # it has its own record, so it is not only a building
+    "P81": ("LOC81", "HFC", "exact"),
+    "P82": ("LOC82", "HFC", "exact"),
+    "P4": (None, "NULL", "unknown"),
+}
 
 
-def test_recheck_happens_once(requests_sent):
+def test_recheck_never_keeps_another_propertys_record(requests_sent):
+    assert _process(recheck_matches=True) == RECHECKED
+    searches = [url for url in requests_sent if "autocomplete" in url]
+    # one for each building with a doubtful unit, and one for the lot
+    assert len(searches) == len(set(searches)) == 3
+
+
+def test_unknown_address_has_no_other_fields():
+    stored = copy.deepcopy(STORED)
+    stored[-1].tech_change_status = "Eligible to Order"
+    stored[-1].target_eligibility_quarter = "Jun 2027"
+    geojson.write_geojson_file("ACTON", "ACT", stored)
+    _process(recheck_matches=True)
+    features = geojson.read_geojson_file("ACTON", "ACT")["features"]
+    properties = next(f["properties"] for f in features if f["properties"]["gnaf_pid"] == "P4")
+    del properties["name"], properties["gnaf_pid"]
+    assert properties == {"locID": None, "tech": "NULL", "upgrade": "NULL_NA", "match": "unknown"}
+
+
+@pytest.mark.parametrize("recheck_matches", [True, False])
+def test_recheck_happens_once_and_is_kept(requests_sent, recheck_matches):
     _process(recheck_matches=True)
     rechecked = geojson.read_geojson_file("ACTON", "ACT")["matches_rechecked"]
     assert rechecked == datetime.now().date().isoformat()
     requests_sent.clear()
-    results = _process(recheck_matches=True)
+    assert _process(recheck_matches=recheck_matches) == RECHECKED
     assert not any("autocomplete" in url for url in requests_sent)
-    assert results["P3"] == ("LOC1", "FTTP", "building")  # the mark is kept
     assert geojson.read_geojson_file("ACTON", "ACT")["matches_rechecked"] == rechecked
+
+
+def test_recheck_is_repeated_after_180_days(requests_sent):
+    _process(recheck_matches=True)
+    results = geojson.read_geojson_file("ACTON", "ACT")
+    results["matches_rechecked"] = (datetime.now() - timedelta(days=181)).date().isoformat()
+    geojson.write_json_file("results/ACT/acton.geojson", results)
+    requests_sent.clear()
+    assert _process(recheck_matches=True) == RECHECKED
+    assert any("autocomplete" in url for url in requests_sent)
+
+
+def test_failed_request_during_recheck_keeps_previous_data(monkeypatch):
+    """An address must not be marked as unknown because of a network error."""
+
+    def _search(self, query):
+        raise requests.exceptions.ConnectionError("reset")
+
+    monkeypatch.setattr("nbn.NBNApi.search", _search)
+    assert _process(recheck_matches=True)["P4"] == ("LOC1", "FTTP", None)
 
 
 def test_generated_date_can_still_be_read_quickly():

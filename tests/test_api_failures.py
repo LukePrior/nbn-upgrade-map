@@ -64,7 +64,7 @@ def test_widespread_failure_aborts_suburb(monkeypatch):
 
 
 def test_isolated_failures_do_not_abort(monkeypatch):
-    def _get_loc_id(self, key, address):
+    def _get_loc_id(self, key, address, **kwargs):
         if address.startswith("0 "):
             raise requests.exceptions.ConnectionError("reset")
         return None  # no NBN location found: not an API failure
@@ -109,8 +109,8 @@ def test_retired_loc_id_is_looked_up_again(monkeypatch):
 
     lookups = []
 
-    def _loc_id(self, key, address, refresh=False):
-        lookups.append(refresh)
+    def _loc_id(self, key, address, **kwargs):
+        lookups.append(kwargs["refresh"])
         return "LOC000000000NEW"
 
     monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_details", _details)
@@ -129,7 +129,7 @@ def test_not_found_does_not_abort_suburb(monkeypatch):
         raise _http_error(404)
 
     monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_details", _details)
-    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, refresh=False: "LOC000000000001")
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, **kwargs: "LOC000000000001")
     previous = copy.copy(_address(1))
     previous.loc_id, previous.tech, previous.upgrade = "LOC000000000001", "FTTN", "FTTP_SA"
     main.GNAF_PID_TO_PREVIOUS_ADDRESS[previous.gnaf_pid] = previous
@@ -146,7 +146,7 @@ def test_server_errors_still_abort_suburb(monkeypatch):
         raise _http_error(503)
 
     monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_details", _details)
-    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, refresh=False: "LOC000000000001")
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, **kwargs: "LOC000000000001")
 
     with pytest.raises(main.NBNApiUnavailableError):
         main.get_all_addresses([_address(n) for n in range(100)], max_threads=2)

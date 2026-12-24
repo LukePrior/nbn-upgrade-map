@@ -1,7 +1,18 @@
 """Tests for choosing NBN autocomplete suggestions (Dec 2026: lots were matched to other lots, even other suburbs)."""
 
 import pytest
-from nbn import CACHE, NBNApi, lookup_queries, match_quality, suggestion_rank
+from nbn import (
+    CACHE,
+    Building,
+    NBNApi,
+    address_numbers,
+    choose_suggestion,
+    get_distance,
+    lookup_queries,
+    match_quality,
+    split_unit,
+    suggestion_rank,
+)
 
 
 @pytest.mark.parametrize(
@@ -25,6 +36,7 @@ from nbn import CACHE, NBNApi, lookup_queries, match_quality, suggestion_rank
         ("47 SAINT AUGUSTINES DRIVE AUGUSTINE HEIGHTS 4300", "47 St Augustines Dr, Augustine Heights, QLD"),
         ("12 THE ESPLANADE COTTESLOE 6011", "12 The Esp, Cottesloe, WA"),
         ("5 O'DEA AVENUE ZETLAND 2017", "5 Odea Av, Zetland, NSW"),
+        ("125 EMU BAY ROAD DELORAINE 7304", "TIERVIEW COTTAGE 125 EMU BAY RD DELORAINE TAS 7304 Australia"),
     ],
 )
 def test_matching_suggestions_accepted(address, suggestion):
@@ -81,7 +93,7 @@ def test_same_locality_ranked_first():
             "other",
         ),
         ("LOT 2 ROSEHILL ROAD TINANA 4650", "LOT 1 29 ROSEHILL RD TINANA QLD 4650 Australia", "other"),
-        ("LOT 5 CLEMENTS ROAD WOODSTOCK 2793", "249 CLEMENTS RD WOODSTOCK NSW 2793 Australia", None),
+        ("LOT 5 CLEMENTS ROAD WOODSTOCK 2793", "249 CLEMENTS RD WOODSTOCK NSW 2793 Australia", "other"),
     ],
 )
 def test_match_quality(address, nbn_address, expected):
@@ -101,9 +113,8 @@ def test_same_unit_type_and_street_type_ranked_first():
         (
             "APARTMENT 35, FLOOR 2, 4 DELHI STREET WEST PERTH 6005",
             [
-                "APARTMENT 35, FLOOR 2, 4 DELHI STREET WEST PERTH 6005",
-                "APARTMENT 35, 4 DELHI STREET WEST PERTH 6005",
                 "UNIT 35, 4 DELHI STREET WEST PERTH 6005",
+                "APARTMENT 35, 4 DELHI STREET WEST PERTH 6005",
                 "UNIT 35 4 DELHI STREET WEST PERTH",
             ],
         ),
@@ -119,10 +130,79 @@ def test_later_queries_are_only_sent_if_needed(monkeypatch):
     def _get(self, url):
         sent.append(url)
         found = [{"id": "LOC000000000001", "formattedAddress": "Unit 35 4 Delhi St, West Perth, WA"}]
-        return {"suggestions": found if "FLOOR" not in url else []}
+        return {"suggestions": found if "APARTMENT" in url else []}
 
     monkeypatch.setattr("nbn.NBNApi.get_nbn_data_json", _get)
     CACHE.clear()
-    assert NBNApi().get_nbn_loc_id("X", "UNIT 35, FLOOR 2, 4 DELHI STREET WEST PERTH 6005") == "LOC000000000001"
+    assert NBNApi().get_nbn_loc_id("X", "APARTMENT 35, FLOOR 2, 4 DELHI STREET WEST PERTH 6005") == "LOC000000000001"
     assert len(sent) == 2
     CACHE.clear()
+
+
+@pytest.mark.parametrize(
+    "address,nbn_address,distance,quality",
+    [
+        ("1210 DAPPO ROAD NARROMINE 2821", "Lagoona, Lot 234 1210 Dappo Rd, Narromine, NSW", 2026, "exact"),  # a farm
+        ("10 HIGH STREET MOONTA 5558", "10 High St, Moonta, SA", 20000, "other"),
+        ("10 HIGH STREET MOONTA 5558", "10 High St, Kadina, SA", 100, "exact"),  # on the suburb boundary
+        ("10 HIGH STREET MOONTA 5558", "10 High St, Kadina, SA", 2000, "other"),
+        ("LOT 3 GREENVIEW ROAD WONDAI 4606", "Lot 3 203 Greenview Rd, Wondai, QLD", 1926, "other"),
+        ("LOT 3 GREENVIEW ROAD WONDAI 4606", "Lot 3 203 Greenview Rd, Wondai, QLD", 40, "exact"),
+        ("LOT 502 STEGGLES ROAD UCOLTA 5422", "135 Steggles Rd, Terowie, SA", 40, "other"),
+    ],
+)
+def test_distance(address, nbn_address, distance, quality):
+    assert match_quality(address, nbn_address, distance) == quality
+
+
+def test_nearer_suggestion_is_chosen():
+    near = {"id": "LOC1", "formattedAddress": "Lot 3 203 Greenview Rd, Wondai, QLD", "latitude": -26, "longitude": 151}
+    far = {**near, "id": "LOC2", "latitude": -26.002}
+    assert round(get_distance((-26, 151), far)) == 222
+    assert choose_suggestion("LOT 3 GREENVIEW ROAD WONDAI 4606", (-26, 151), [far, near]) == near
+
+
+def test_named_building_without_number():
+    assert address_numbers("Rose Cottage Smith Rd")["street"] == set()
+    assert address_numbers("Unit B Smith Rd")["sub"] == {"b"}
+
+
+def test_split_unit():
+    assert split_unit("UNIT 4, LEVEL 2, 31 SMITH STREET") == ("UNIT 4, LEVEL 2", "31 SMITH STREET")
+    assert split_unit("31 SMITH STREET") == (None, "31 SMITH STREET")
+
+
+class FakeSearch:
+    """Answers searches from a dict of query -> addresses, and records them."""
+
+    def __init__(self, monkeypatch, answers: dict[str, list[str]]):
+        self.sent = []
+
+        def _search(api, query):
+            self.sent.append(query)
+            return [{"id": f"LOC-{a}", "formattedAddress": f"{a} Rd, Coburg, VIC"} for a in answers.get(query, [])]
+
+        monkeypatch.setattr("nbn.NBNApi.search", _search)
+
+
+def test_one_search_answers_a_small_building(monkeypatch):
+    fake = FakeSearch(monkeypatch, {"4 LOW ROAD COBURG 3058": ["Unit 1 4 Low", "Unit 2 4 Low"]})
+    building = Building("4 LOW ROAD COBURG 3058", (-37, 144), units=3)
+    found = [
+        NBNApi().find_suggestion(f"UNIT {n}, 4 LOW ROAD COBURG 3058", (-37, 144), building) for n in ("1", "2", "3")
+    ]
+    assert [f and f["id"] for f in found] == ["LOC-Unit 1 4 Low", "LOC-Unit 2 4 Low", None]
+    assert fake.sent == ["4 LOW ROAD COBURG 3058"]
+
+
+@pytest.mark.parametrize("ours,nbns", [("446", "444-446"), ("18-22", "18")])
+def test_unit_is_searched_with_nbns_street_number(monkeypatch, ours, nbns):
+    units = [f"Unit {n} {nbns} Low" for n in range(10, 15)]
+    fake = FakeSearch(
+        monkeypatch,
+        {f"{ours} LOW ROAD COBURG 3058": units, f"UNIT 7, {nbns} LOW ROAD COBURG 3058": [f"Unit 7 {nbns} Low"]},
+    )
+    building = Building(f"{ours} LOW ROAD COBURG 3058", (-37, 144), units=20)
+    found = NBNApi().find_suggestion(f"UNIT 7, {ours} LOW ROAD COBURG 3058", (-37, 144), building)
+    assert found["id"] == f"LOC-Unit 7 {nbns} Low"
+    assert len(fake.sent) == 3

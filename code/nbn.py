@@ -1,9 +1,11 @@
 import difflib
 import logging
+import math
 import re
 import threading
 import time
 import urllib.parse
+from collections import Counter
 
 import diskcache
 import requests
@@ -46,6 +48,19 @@ VAGUE_STREET_WORDS = {"the", "saint", "st", "mount", "mt"}
 MATCH_EXACT = "exact"  # same street number, unit and lot
 MATCH_BUILDING = "building"  # same street number, but the whole building or another unit in it
 MATCH_OTHER = "other"  # another property
+# Set by main.py when NBN has no record of the address itself. These have no locID.
+MATCH_ENTRY = "building-entry"  # the address is a building whose units are listed separately, so it is not a home
+MATCH_UNKNOWN = "unknown"  # nothing is known about this address
+
+# How far (in metres) NBN's position for a property can be from ours. In 296 matches checked by hand in Dec 2026, 95%
+# were within 110m and the furthest was 2,026m (a farm). Every match further than that was another property.
+MAX_DISTANCE = 5000
+# If NBN puts it in another suburb: the same street name and number can exist in both
+MAX_DISTANCE_OTHER_SUBURB = 500
+# "LOT 3 GREENVIEW ROAD" with no street number: a road can have several lots 3 (NBN's two are 1,706m and 1,926m away)
+MAX_DISTANCE_LOT = 300
+# NBN's search returns at most this many suggestions
+MAX_SUGGESTIONS = 5
 
 
 def address_numbers(text: str) -> dict[str, set[str]]:
@@ -54,15 +69,21 @@ def address_numbers(text: str) -> dict[str, set[str]]:
     A street number range is kept as one item, such as "22-24"."""
     numbers = {"lot": set(), "sub": set(), "storage": set(), "level": set(), "street": set()}
     labels = {"lot": LOT_WORDS, "sub": SUB_WORDS, "storage": STORAGE_WORDS, "level": LEVEL_WORDS}
+    last_sub = None
     for part in text.lower().split(","):  # a comma ends a label: "Canobolas Cottage, 463 Canobolas Rd"
         kind = None
         for token in re.findall(r"\d+[a-z]*-\d+[a-z]*|[a-z0-9]+", part):
             is_number = any(c.isdigit() for c in token)
             if kind and (is_number or (len(token) == 1 and kind != "level")):  # "Unit B 116 Smith St"
                 numbers[kind].add(token)
+                if kind == "sub" and is_number:
+                    last_sub = token
             elif is_number:
                 numbers["street"].add(token)
             kind = next((k for k, words in labels.items() if token in words), None)
+    if last_sub and not numbers["street"] and not numbers["lot"]:
+        numbers["sub"].remove(last_sub)  # NBN's "TIERVIEW COTTAGE 125 EMU BAY RD" is at number 125
+        numbers["street"].add(last_sub)
     return numbers
 
 
@@ -118,12 +139,30 @@ def same_street_name(address: str, nbn_street: str) -> bool:
     )
 
 
-def match_quality(address: str, nbn_address: str) -> str | None:
-    """Compare a GNAF address with an NBN one: MATCH_EXACT, MATCH_BUILDING, MATCH_OTHER, or None if we can't tell.
+def get_distance(position: tuple[float, float] | None, nbn_record: dict) -> float | None:
+    """Return the metres between a (latitude, longitude) and an NBN suggestion or addressDetail, or None if unknown."""
+    if not position or not nbn_record.get("latitude") or not nbn_record.get("longitude"):
+        return None
+    latitude, longitude = position
+    east = (nbn_record["longitude"] - longitude) * math.cos(math.radians(latitude))
+    return math.hypot(nbn_record["latitude"] - latitude, east) * 111195
+
+
+def is_too_far(street: str, nbn_street: str, distance: float) -> bool:
+    """Return True if two addresses (without postcode) that read the same are too far apart to be one property."""
+    if not address_numbers(street)["street"]:
+        return distance > MAX_DISTANCE_LOT
+    same_suburb = street_words(street)[-1:] == street_words(nbn_street)[-1:]
+    return distance > (MAX_DISTANCE if same_suburb else MAX_DISTANCE_OTHER_SUBURB)
+
+
+def match_quality(address: str, nbn_address: str, distance: float = None) -> str:
+    """Compare a GNAF address with an NBN one: MATCH_EXACT, MATCH_BUILDING or MATCH_OTHER.
 
     An exact match may differ in wording ("VILLA 3" and "Unit 3"), give a range for one number ("22" and "22-24") and
     carry a lot number that ours lacks ("Lot 394 24 Drummond Dr" for "24 DRUMMOND DRIVE"). The level of a unit is
-    ignored, as NBN leaves most of them out, but "LEVEL 9, 4 MARTIN PLACE" is not "L 8 4 Martin Pl"."""
+    ignored, as NBN leaves most of them out, but "LEVEL 9, 4 MARTIN PLACE" is not "L 8 4 Martin Pl".
+    distance is the metres between the two, if known."""
     street = POSTCODE_RE.sub("", address)
     nbn_street = NBN_ENDING_RE.sub("", nbn_address)
     wanted, got = address_numbers(street), address_numbers(nbn_street)
@@ -131,9 +170,11 @@ def match_quality(address: str, nbn_address: str) -> str | None:
         return MATCH_OTHER
     if not all(any(same_street_number(w, g) for g in got["street"]) for w in wanted["street"]):
         return MATCH_OTHER
+    if distance is not None and is_too_far(street, nbn_street, distance):
+        return MATCH_OTHER
     if not wanted["lot"] <= got["lot"]:
-        # "LOT 5 CLEMENTS ROAD" may well be "249 Clements Rd"
-        return MATCH_OTHER if got["lot"] or wanted["street"] else None
+        # "LOT 5 CLEMENTS ROAD" could be "249 Clements Rd", but nothing shows that it is
+        return MATCH_OTHER
     if wanted["sub"] != got["sub"] or wanted["storage"] != got["storage"]:
         return MATCH_BUILDING if wanted["street"] else MATCH_OTHER
     if not wanted["sub"] and wanted["level"] != got["level"]:
@@ -141,8 +182,8 @@ def match_quality(address: str, nbn_address: str) -> str | None:
     return MATCH_EXACT
 
 
-def suggestion_rank(address: str, suggestion: str) -> tuple:
-    """Sort key for suggestions that match: same street type, exact numbers, unit type, locality, then similarity."""
+def suggestion_rank(address: str, suggestion: str, distance: float = None) -> tuple:
+    """Sort key for suggestions that match: street type, exact numbers, unit type, locality, distance, similarity."""
     street = POSTCODE_RE.sub("", address)
     wanted, got = address_numbers(street), address_numbers(NBN_ENDING_RE.sub("", suggestion))
     exact = all(wanted[k] == got[k] for k in ("lot", "sub", "street"))
@@ -161,7 +202,23 @@ def suggestion_rank(address: str, suggestion: str) -> tuple:
     locality = re.sub(r"\s+[A-Z]{2,3}\s+\d{4}$", "", locality).lower()
     same_locality = bool(locality) and f" {locality}|" in f" {street.lower()}|"
     ratio = difflib.SequenceMatcher(None, address.lower(), suggestion.lower()).ratio()
-    return same_type, exact, is_shop[0] == is_shop[1], same_locality, ratio
+    return same_type, exact, is_shop[0] == is_shop[1], same_locality, -round((distance or 0) / 100), ratio
+
+
+def choose_suggestion(
+    address: str, position: tuple[float, float] | None, suggestions: list[dict], same_unit_type: bool = False
+) -> dict | None:
+    """Return the suggestion that is the same property as the address, or None.
+
+    With same_unit_type=True, "Shop 3" is not accepted for "UNIT 3"."""
+    matches = []
+    for suggestion in suggestions:
+        distance = get_distance(position, suggestion)
+        if match_quality(address, suggestion["formattedAddress"], distance) == MATCH_EXACT:
+            rank = suggestion_rank(address, suggestion["formattedAddress"], distance)
+            if rank[2] or not same_unit_type:
+                matches.append((rank, suggestion))
+    return max(matches, key=lambda m: m[0])[1] if matches else None
 
 
 def lookup_queries(address: str) -> list[str]:
@@ -170,11 +227,66 @@ def lookup_queries(address: str) -> list[str]:
     street = POSTCODE_RE.sub("", address)
     ending = f" {postcode[1].zfill(4)}" if postcode and postcode[1] != "None" else ""
     without_level = LEVEL_RE.sub("", street)  # NBN's search finds nothing for "UNIT 1204, LEVEL 12, 560 ..."
+    if "," not in without_level:
+        return [street + ending]
     as_unit = UNIT_ALIASES_RE.sub("UNIT", without_level)
-    queries = [street + ending, without_level + ending, as_unit + ending]
-    if "," in as_unit:
-        queries.append(as_unit.replace(",", ""))  # finds a few units that the others don't
+    # "UNIT" first, as NBN rarely finds "FLAT 5, ..." or "VILLA 5, ...". The last one finds a few that the others don't.
+    queries = [as_unit + ending, without_level + ending, as_unit.replace(",", "")]
     return list(dict.fromkeys(queries))
+
+
+def split_unit(address: str) -> tuple[str | None, str]:
+    """Split a GNAF address into unit (or None) and building: "UNIT 4, 31 SMITH ST" -> "UNIT 4", "31 SMITH ST"."""
+    unit, comma, building = address.rpartition(", ")
+    return (unit, building) if comma and building[:1].isdigit() else (None, address)
+
+
+class Building:
+    """A street number, and the NBN records found there so far. Shared by the threads."""
+
+    def __init__(self, name: str, position: tuple[float, float], units: int = 0):
+        self.name = name  # such as "31 SMITH STREET SUBURB 2000"
+        self.query = lookup_queries(name)[0]
+        self.position = position  # (latitude, longitude) of any unit
+        self.units = units  # how many units GNAF lists
+        self.lock = threading.Lock()  # held during the search for the building
+        self.searched = False
+        self.complete = False  # True if suggestions has all of NBN's records for this building
+        self.suggestions: dict[str, dict] = {}  # by locID
+        self.details: dict[str, dict] = {}  # by locID: the NBN details of some of the suggestions
+
+    def add(self, records: list[dict]):
+        """Remember the suggestions that are in this building."""
+        for record in records:
+            quality = match_quality(self.name, record["formattedAddress"], get_distance(self.position, record))
+            if quality in (MATCH_EXACT, MATCH_BUILDING):
+                self.suggestions[record["id"]] = record
+
+    def add_details(self, loc_id: str, details: dict):
+        """Remember an NBN record, if it is in this building."""
+        self.add([{**details["addressDetail"], "id": loc_id}])
+        if loc_id in self.suggestions:
+            self.details[loc_id] = details
+
+    def get_suggestions(self) -> list[dict]:
+        """Return a copy of the suggestions, as other threads may be adding to them."""
+        return list(self.suggestions.copy().values())
+
+    def get_own_record(self) -> dict | None:
+        """Return NBN's record for the whole building (or the house or shop at the front), if one has been found."""
+        return choose_suggestion(self.name, self.position, self.get_suggestions())
+
+    def renumber(self, query: str) -> list[str]:
+        """Return the query with the street number as NBN writes it, if it differs: 444-446 or 18, for 446 or 18-22."""
+        number, street = self.name.split(" ", 1)
+        numbers = Counter(
+            n
+            for s in self.get_suggestions()
+            for n in address_numbers(NBN_ENDING_RE.sub("", s["formattedAddress"]))["street"]
+            if n != number.lower() and same_street_number(number.lower(), n)
+        )
+        start = f"{number} {street.split()[0]}"
+        return [query.replace(start, f"{n.upper()} {street.split()[0]}") for n, _ in numbers.most_common(1)]
 
 
 class RateLimiter:
@@ -277,26 +389,68 @@ class NBNApi:
             limiter.answered()
             return r.json()
 
-    def get_nbn_loc_id(self, key: str, address: str, refresh: bool = False) -> str:
-        """Return the NBN locID for the provided address, or None if there was an error.
+    def search(self, query: str) -> list[dict]:
+        """Return NBN's suggestions for the text. Those without an NBN locID (they come from Google) are left out."""
+        result = self.get_nbn_data_json(self.LOOKUP_URL + urllib.parse.quote(query))
+        return [s for s in result.get("suggestions", []) if s.get("id", "").startswith("LOC")]
 
-        With refresh=True the cached locID is ignored and looked up again (NBN sometimes retires a locID)."""
-        if key in CACHE and not refresh:
-            return CACHE[key]
-        for query in lookup_queries(address):
-            result = self.get_nbn_data_json(self.LOOKUP_URL + urllib.parse.quote(query))
+    def search_building(self, building: Building):
+        """Search for the building itself, once: for a small building, NBN answers with all of its units."""
+        with building.lock:
+            if not building.searched:
+                suggestions = self.search(building.query)
+                building.add(suggestions)
+                building.complete = 0 < len(building.suggestions) and len(suggestions) < MAX_SUGGESTIONS
+                building.searched = True
+
+    def find_suggestion(
+        self, address: str, position: tuple[float, float] | None, building: Building | None
+    ) -> dict | None:
+        """Search for the address, with as few requests as possible, and return the matching suggestion or None."""
+        if building and building.units <= MAX_SUGGESTIONS:
+            self.search_building(building)
+        queries = lookup_queries(address)
+        for query in queries:  # more are added below
+            if building:
+                # another unit's search may have returned this one too
+                found = building.get_suggestions()
+                if match := choose_suggestion(address, position, found, same_unit_type=not building.complete):
+                    return match
+                if building.complete:
+                    return None  # NBN listed every unit it has, and this isn't one of them
+                if building.searched and query == building.query:
+                    continue  # the address is the building itself
+            suggestions = self.search(query)
             # NBN's autocomplete returns nearby properties too (e.g. "LOT 41 WIDE BAY HIGHWAY KINBOMBI" gives only
             # "Lot 893 4150 Wide Bay Hwy, Cinnabar"), so only accept a suggestion that is the same property
-            suggestions = [
-                s
-                for s in result.get("suggestions", [])
-                if s.get("id", "").startswith("LOC") and match_quality(address, s["formattedAddress"]) == MATCH_EXACT
-            ]
-            if suggestions:
-                loc_id = max(suggestions, key=lambda s: suggestion_rank(address, s["formattedAddress"]))["id"]
-                CACHE[key] = loc_id  # cache indefinitely
-                return loc_id
-        # In future use the NBN Nearby API with lat/long to get suggestions.
+            if match := choose_suggestion(address, position, suggestions):
+                return match
+            if building:
+                building.add(suggestions)
+                if query == queries[0]:
+                    self.search_building(building)
+                    queries[1:1] = building.renumber(query)
+        return choose_suggestion(address, position, building.get_suggestions()) if building else None
+
+    def get_nbn_loc_id(
+        self,
+        key: str,
+        address: str,
+        refresh: bool = False,
+        position: tuple[float, float] = None,
+        building: Building = None,
+    ) -> str:
+        """Return the NBN locID for the provided address, or None if NBN doesn't list it.
+
+        With refresh=True the cached locID is ignored and looked up again (NBN sometimes retires a locID).
+        position is the (latitude, longitude) of the address. building is the one that a unit is in: it is shared by all
+        of its units, so that they can use each other's searches."""
+        if key in CACHE and not refresh:
+            return CACHE[key]
+        # NBN also has places/v1/nearby?lat=&lng=, but it returned nothing for all 32 positions tried in Dec 2026
+        if suggestion := self.find_suggestion(address, position, building):
+            CACHE[key] = suggestion["id"]  # cache indefinitely
+            return suggestion["id"]
         logging.warning("No valid suggestions for %s", address)
 
     def get_nbn_loc_details(self, place_id: str) -> dict:
