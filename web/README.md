@@ -3,7 +3,7 @@
 An [Astro](https://astro.build) site with a page for every suburb and region, and one map that they all share. Cloudflare serves the pages as plain files; a small Worker handles old links, address search and parts of data files.
 
 | Folder                                   | What's in it                                                                                                   |
-| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+|------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | `src/pages`, `src/components`, `src/lib` | the written pages, made when the site is built                                                                 |
 | `src/engine`                             | the map: downloads suburbs, draws the dots, knows the past. No interface. `format.js` describes the data files |
 | `src/map`                                | the interface around it: the panel, search, filters, history                                                   |
