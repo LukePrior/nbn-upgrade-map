@@ -6,7 +6,7 @@ import logging
 import os
 import sys
 import traceback
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Generator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -17,7 +17,19 @@ import requests
 from data import Address, AddressList
 from db import AddressDB, add_db_arguments, connect_to_db
 from geojson import write_geojson_file
-from nbn import NBNApi
+from nbn import (
+    MATCH_BUILDING,
+    MATCH_ENTRY,
+    MATCH_EXACT,
+    MATCH_UNKNOWN,
+    MAX_SUGGESTIONS,
+    STORAGE_WORDS,
+    Building,
+    NBNApi,
+    get_distance,
+    match_quality,
+    split_unit,
+)
 from suburbs import (
     defer_suburb,
     read_all_suburbs,
@@ -33,6 +45,21 @@ GNAF_PID_TO_FTTP_ADDRESS: dict[str, Address] = {}
 # gnaf_pid -> Address from the previous results, used as a fallback when the NBN API lookup for an address fails
 GNAF_PID_TO_PREVIOUS_ADDRESS: dict[str, Address] = {}
 MAX_LOC_CACHE_AGE_DAYS = 180
+# The buildings in this suburb, by name: "31 SMITH STREET SUBURB 2000" has "UNIT 4, 31 SMITH STREET SUBURB 2000" in it
+BUILDINGS: dict[str, Building] = {}
+# True if the suburb has had its matches rechecked, or this is the recheck: NBN's record for an address is then only
+# published if it is an exact match
+CHECK_MATCHES = False
+# True during the recheck: addresses that were found to have no record of their own are searched for again
+RECHECK_MATCHES = False
+MAX_RECHECK_AGE_DAYS = 180
+
+# A unit that NBN doesn't list gets the answer of the other units in the building if at least this many are known, and
+# they all agree. In the Dec 2026 results a unit had the same answer as the only other unit known in 82% of cases, as
+# two others that agreed in 96%, three to five in 99%, and six or more in 99.9%.
+MIN_AGREEING_UNITS = 2
+# the answers for an address: these are what the map shows
+NBN_FIELDS = ("tech", "upgrade", "tech_change_status", "target_eligibility_quarter")
 
 # If NBN API lookups for a suburb fail at more than this rate (once there are at least MIN_FAILURES_TO_ABORT failures)
 # then the API is treated as unavailable: the suburb is abandoned without writing results, rather than overwriting good
@@ -87,6 +114,55 @@ def copy_nbn_fields(source: Address, target: Address):
     target.tech_change_status = source.tech_change_status
     target.program_type = source.program_type
     target.target_eligibility_quarter = source.target_eligibility_quarter
+    target.match = source.match
+
+
+def set_nbn_details(address: Address, details: dict):
+    """Fill in the NBN-derived fields of an Address from the NBN details of its locID."""
+    address_detail = details["addressDetail"]
+    # altReasonCode is sometimes missing (Dec 2026); a KeyError here used to drop the address from the results
+    if address_detail.get("altReasonCode") in CT_UPGRADE_MAP:
+        address.tech = CT_UPGRADE_MAP[address_detail["altReasonCode"]]
+        address.upgrade = address_detail["techType"]
+    else:
+        address.tech = address_detail["techType"]
+        address.upgrade = address_detail.get("altReasonCode", "UNKNOWN")
+    address.tech_change_status = address_detail.get("techChangeStatus")
+    address.program_type = address_detail.get("programType")
+    address.target_eligibility_quarter = address_detail.get("targetEligibilityQuarter")
+    address.match = get_match(address, details)
+
+
+def get_match(address: Address, details: dict) -> str | None:
+    """Return how well the NBN details fit the address, or None if NBN gave no address."""
+    record = details["addressDetail"]
+    nbn_address = record.get("formattedAddress")
+    distance = get_distance((address.latitude, address.longitude), record)
+    return match_quality(address.name, nbn_address, distance) if nbn_address else None
+
+
+def set_no_record(address: Address):
+    """Mark that NBN has no record of this address itself, so that it doesn't show another property's."""
+    address.loc_id = address.tech = address.upgrade = address.program_type = None
+    address.tech_change_status = address.target_eligibility_quarter = None
+    address.match = MATCH_ENTRY if is_building_entry(address) else MATCH_UNKNOWN
+
+
+def is_building_entry(address: Address) -> bool:
+    """Return True if the address is a building with two or more units that are listed separately."""
+    return address.name in BUILDINGS and BUILDINGS[address.name].units > 1
+
+
+def get_buildings(addresses: AddressList) -> dict[str, Building]:
+    """Return the buildings that have units, by name."""
+    buildings = {}
+    for address in addresses:
+        unit, name = split_unit(address.name)
+        if unit:
+            if name not in buildings:
+                buildings[name] = Building(name, (address.latitude, address.longitude), units=0)
+            buildings[name].units += unit.split()[0].lower() not in STORAGE_WORDS
+    return buildings
 
 
 # map the 'upgrade' value ending with _CT to a new 'tech' status
@@ -143,9 +219,36 @@ def get_address(nbn: NBNApi, address: Address, get_status=True, failures: Failur
         # Return the cached FTTP address data (FTTP tech won't change)
         copy_nbn_fields(cached_fttp_address, address)
         return address
+    previous_address = GNAF_PID_TO_PREVIOUS_ADDRESS.get(address.gnaf_pid)
+    if (
+        CHECK_MATCHES
+        and not RECHECK_MATCHES
+        and previous_address
+        and previous_address.match in (MATCH_BUILDING, MATCH_ENTRY, MATCH_UNKNOWN)
+        and not previous_address.loc_id
+    ):
+        copy_nbn_fields(previous_address, address)  # there was no record of it at the recheck: don't search every time
+        return address
+
+    def get_building() -> Building:
+        name = split_unit(address.name)[1]
+        return BUILDINGS.setdefault(name, Building(name, (address.latitude, address.longitude)))
+
+    def find_loc_id(refresh: bool = False) -> str | None:
+        if CHECK_MATCHES and is_building_entry(address):
+            return None  # not a home: NBN's record for the whole building is used if a unit's search returns it
+        return nbn.get_nbn_loc_id(
+            address.gnaf_pid,
+            address.name,
+            refresh=refresh,
+            position=(address.latitude, address.longitude),
+            building=get_building(),
+        )
+
     failed = False
+    match = None
     try:
-        address.loc_id = GNAF_PID_TO_LOC.get(address.gnaf_pid) or nbn.get_nbn_loc_id(address.gnaf_pid, address.name)
+        address.loc_id = GNAF_PID_TO_LOC.get(address.gnaf_pid) or find_loc_id()
         if address.loc_id and get_status:
             try:
                 status = nbn.get_nbn_loc_details(address.loc_id)
@@ -155,22 +258,23 @@ def get_address(nbn: NBNApi, address: Address, get_status=True, failures: Failur
                 # NBN has retired this locID (Dec 2026: LOC000108064420 started returning 404, and the suburb was
                 # abandoned on every run because the 404s were counted as API failures). Look the address up again.
                 old_loc_id = address.loc_id
-                address.loc_id = nbn.get_nbn_loc_id(address.gnaf_pid, address.name, refresh=True)
+                address.loc_id = find_loc_id(refresh=True)
                 if not address.loc_id or address.loc_id == old_loc_id:
                     raise
                 logging.info("%s moved from %s to %s", address.name, old_loc_id, address.loc_id)
                 status = nbn.get_nbn_loc_details(address.loc_id)
-            address_detail = status["addressDetail"]
-            # altReasonCode is sometimes missing (Dec 2026); a KeyError here used to drop the address from the results
-            if address_detail.get("altReasonCode") in CT_UPGRADE_MAP:
-                address.tech = CT_UPGRADE_MAP[address_detail["altReasonCode"]]
-                address.upgrade = address_detail["techType"]
-            else:
-                address.tech = address_detail["techType"]
-                address.upgrade = address_detail.get("altReasonCode", "UNKNOWN")
-            address.tech_change_status = address_detail.get("techChangeStatus")
-            address.program_type = address_detail.get("programType")
-            address.target_eligibility_quarter = address_detail.get("targetEligibilityQuarter")
+            if CHECK_MATCHES and get_match(address, status) not in (MATCH_EXACT, None):
+                get_building().add_details(address.loc_id, status)  # it may be another unit in the building
+                old_loc_id = address.loc_id
+                address.loc_id = find_loc_id(refresh=True)
+                logging.info("%s rematched from %s to %s", address.name, old_loc_id, address.loc_id)
+                status = nbn.get_nbn_loc_details(address.loc_id) if address.loc_id else None
+                match = MATCH_EXACT  # the text of the suggestion matched, even if that of the details doesn't
+        if address.loc_id and get_status:
+            set_nbn_details(address, status)
+            address.match = match or address.match
+        elif CHECK_MATCHES and previous_address:
+            set_no_record(address)
     except requests.exceptions.RequestException as err:
         # 404 means NBN does not know this location: an answer about the address, not an API outage, so it must not
         # count towards abandoning the suburb.
@@ -184,8 +288,8 @@ def get_address(nbn: NBNApi, address: Address, get_status=True, failures: Failur
 
     # An address with no tech/upgrade is left out of the results file, i.e. it would be deleted. Whether the lookup
     # failed or NBN's search simply found nothing for this address, keep what we knew before.
-    if not (address.tech and address.upgrade):
-        if previous_address := GNAF_PID_TO_PREVIOUS_ADDRESS.get(address.gnaf_pid):
+    if not (address.tech and address.upgrade) and address.match not in (MATCH_ENTRY, MATCH_UNKNOWN):
+        if previous_address:
             copy_nbn_fields(previous_address, address)
 
     if failures is not None:
@@ -238,6 +342,70 @@ def get_all_addresses(
     return addresses
 
 
+def get_building_answer(nbn: NBNApi, building: Building, units: AddressList) -> tuple[Address | None, int]:
+    """Return the answer that all of the units found in a building share, or None, and how many were found.
+
+    units are the addresses in the building that have their own NBN record."""
+    known = {address.loc_id: address for address in units}
+    own_record = building.get_own_record()
+    records = {loc_id: details for loc_id, details in building.details.items() if loc_id not in known}
+    if len(known) + len(records) < MIN_AGREEING_UNITS:
+        # NBN's units can have other numbers than ours, so use those that its search returned
+        loc_ids = [loc_id for loc_id in building.suggestions if loc_id not in known][:MAX_SUGGESTIONS]
+        records = {loc_id: nbn.get_nbn_loc_details(loc_id) for loc_id in loc_ids}
+    for loc_id, details in records.items():
+        known[loc_id] = Address(building.name, None, building.position[1], building.position[0], loc_id)
+        set_nbn_details(known[loc_id], details)
+    answers = {tuple(getattr(address, field) for field in NBN_FIELDS) for address in known.values()}
+    # NBN may have a single record for the whole building, such as a retirement village
+    is_whole_building = building.complete and own_record and len(known) == 1
+    if (
+        len(answers) == 1
+        and ("NULL" not in next(iter(answers)))
+        and (len(known) >= MIN_AGREEING_UNITS or is_whole_building)
+    ):
+        return next(iter(known.values())), len(known)
+    return None, len(known)
+
+
+def fill_from_buildings(nbn: NBNApi, addresses: AddressList):
+    """Give the addresses that have no NBN record of their own the answer for their building, or mark it as unknown."""
+    missing, units = defaultdict(list), defaultdict(list)
+    for address in addresses:
+        name = split_unit(address.name)[1]
+        if not address.loc_id and address.match in (MATCH_BUILDING, MATCH_ENTRY, MATCH_UNKNOWN):
+            missing[name].append(address)
+        elif name != address.name and address.loc_id and address.tech and address.match in (MATCH_EXACT, None):
+            units[name].append(address)
+
+    for name, building_addresses in missing.items():
+        answer, known_count = None, 0
+        if building := BUILDINGS.get(name):
+            try:
+                if own_record := building.get_own_record():
+                    for address in building_addresses:
+                        if address.name == name:
+                            address.loc_id = own_record["id"]
+                            set_nbn_details(address, nbn.get_nbn_loc_details(address.loc_id))
+                answer, known_count = get_building_answer(nbn, building, units[name])
+            except (requests.exceptions.RequestException, ValueError) as err:
+                logging.warning("Error fetching NBN data for %s: %s", name, err)
+                for address in building_addresses:  # keep what we had, so that the next run tries again
+                    if previous_address := GNAF_PID_TO_PREVIOUS_ADDRESS.get(address.gnaf_pid):
+                        copy_nbn_fields(previous_address, address)
+                continue
+        for address in building_addresses:
+            if address.loc_id or (address.tech and known_count < MIN_AGREEING_UNITS):
+                continue  # it has its own record after all, or nothing new is known since the recheck
+            set_no_record(address)
+            address.tech, address.upgrade = "NULL", "NULL_NA"
+            if answer:
+                for field in NBN_FIELDS:
+                    setattr(address, field, getattr(answer, field))
+                if address.match == MATCH_UNKNOWN:
+                    address.match = MATCH_BUILDING
+
+
 def remove_duplicate_addresses(addresses: AddressList) -> AddressList:
     """remove duplicates (same address + same locID: ignore gnaf_pid)"""
     unique_addresses = set()
@@ -268,6 +436,11 @@ def find_excessive_loss(previous: AddressList, db_addresses: AddressList, addres
     return None
 
 
+def find_shared_loc_ids(addresses: AddressList) -> set[str]:
+    """Return the locIDs that are stored for more than one address, i.e. are wrong for at least some of them."""
+    return {loc_id for loc_id, count in Counter(a.loc_id for a in addresses).items() if loc_id and count > 1}
+
+
 def process_suburb(
     db: AddressDB,
     state: str,
@@ -275,10 +448,12 @@ def process_suburb(
     max_threads: int = 10,
     progress_bar: bool = False,
     allow_loss: bool = False,
+    recheck_matches: bool = False,
 ):
     """Query the DB for addresses, augment them with upgrade+tech details, and write the results to a file.
 
-    With allow_loss=True the results are written even if many existing addresses would be removed."""
+    With allow_loss=True the results are written even if many existing addresses would be removed.
+    With recheck_matches=True, addresses with a doubtful match are looked up again, unless that was done recently."""
     # get addresses from DB
     logging.info("Fetching all addresses for %s, %s", suburb.title(), state)
     db_addresses = db.get_addresses(suburb, state)
@@ -287,24 +462,46 @@ def process_suburb(
 
     # if the output file exists already then use it to cache locid lookup
     global GNAF_PID_TO_LOC, GNAF_PID_TO_FTTP_ADDRESS, GNAF_PID_TO_PREVIOUS_ADDRESS
+    global BUILDINGS, CHECK_MATCHES, RECHECK_MATCHES
     GNAF_PID_TO_LOC, GNAF_PID_TO_FTTP_ADDRESS, GNAF_PID_TO_PREVIOUS_ADDRESS = {}, {}, {}
+    BUILDINGS = get_buildings(db_addresses)
+    CHECK_MATCHES = RECHECK_MATCHES = False
+    matches_rechecked = None  # the date
     previous_addresses = []
     if results := geojson.read_geojson_file(suburb, state):
         logging.info("Loaded %d addresses from output file", len(results["features"]))
         # however old the file is, its data is better than losing an address
         previous_addresses = [geojson.feature_to_address(feature) for feature in results["features"]]
         GNAF_PID_TO_PREVIOUS_ADDRESS = {address.gnaf_pid: address for address in previous_addresses}
+        # units with a locID of their own show that NBN lists the units of that building
+        shared = find_shared_loc_ids(previous_addresses)
+        for address in previous_addresses:
+            if (building := BUILDINGS.get(split_unit(address.name)[1])) and address.loc_id not in shared:
+                building.found += bool(address.loc_id) and address.name != building.name
+        matches_rechecked = results.get("matches_rechecked")
+        CHECK_MATCHES = recheck_matches or bool(matches_rechecked)
+        RECHECK_MATCHES = recheck_matches and (
+            not matches_rechecked
+            or (datetime.now() - datetime.fromisoformat(matches_rechecked)).days >= MAX_RECHECK_AGE_DAYS
+        )
         file_generated = datetime.fromisoformat(results["generated"])
         if (datetime.now() - file_generated).days < MAX_LOC_CACHE_AGE_DAYS:
             GNAF_PID_TO_LOC = {address.gnaf_pid: address.loc_id for address in previous_addresses}
-            # Cache FTTP addresses since they won't change
+            # Cache FTTP addresses since they won't change (but in a recheck, the record may be another address's)
             GNAF_PID_TO_FTTP_ADDRESS = {
-                address.gnaf_pid: address for address in previous_addresses if address.tech == "FTTP"
+                address.gnaf_pid: address
+                for address in previous_addresses
+                if address.tech == "FTTP"
+                and not (
+                    RECHECK_MATCHES and (address.loc_id in shared or not address.loc_id or is_building_entry(address))
+                )
             }
             if GNAF_PID_TO_FTTP_ADDRESS:
                 logging.info("Cached %d FTTP addresses (will skip rechecking)", len(GNAF_PID_TO_FTTP_ADDRESS))
     # get NBN data for addresses
     addresses = get_all_addresses(db_addresses, max_threads, progress_bar=progress_bar)
+    if CHECK_MATCHES:
+        fill_from_buildings(NBNApi(), addresses)
     addresses = remove_duplicate_addresses(addresses)
 
     # emit some tallies
@@ -317,6 +514,7 @@ def process_suburb(
     ]
     loc_tally = Counter(types)
     logging.info("Location ID types: %s", dict(loc_tally))
+    logging.info("Match quality: %s", dict(Counter(address.match for address in addresses)))
 
     if problem := find_excessive_loss(previous_addresses, db_addresses, addresses):
         if not allow_loss:
@@ -327,7 +525,9 @@ def process_suburb(
             return
         logging.warning("Writing results for %s, %s anyway: %s", suburb.title(), state, problem)
 
-    write_geojson_file(suburb, state, addresses)
+    if RECHECK_MATCHES:
+        matches_rechecked = datetime.now().date().isoformat()
+    write_geojson_file(suburb, state, addresses, matches_rechecked=matches_rechecked)
     update_suburb_in_all_suburbs(suburb, state)
 
 
@@ -353,6 +553,11 @@ def main():
         help="Write the results even if many existing addresses would be removed (only with --suburb and --state)",
         action="store_true",
     )
+    parser.add_argument(
+        "--recheck-matches",
+        help="Look up addresses again if their NBN record is not an exact match (at most every 180 days per suburb)",
+        action="store_true",
+    )
     add_db_arguments(parser)
     args = parser.parse_args()
     if args.allow_loss and not (args.suburb and args.state):
@@ -371,7 +576,15 @@ def main():
             elapsed_seconds = timedelta(seconds=round((datetime.now() - start_time).total_seconds()))
             logging.info("Time elapsed: %s/%s", elapsed_seconds, runtime)
         try:
-            process_suburb(db, state, suburb, args.threads, progress_bar=args.progress, allow_loss=args.allow_loss)
+            process_suburb(
+                db,
+                state,
+                suburb,
+                args.threads,
+                progress_bar=args.progress,
+                allow_loss=args.allow_loss,
+                recheck_matches=args.recheck_matches,
+            )
         except NBNApiUnavailableError as err:
             # leave this suburb's existing results untouched and stop: the next run will retry it (it is still the
             # oldest), and suburbs already completed in this run are kept (they are written as they finish)

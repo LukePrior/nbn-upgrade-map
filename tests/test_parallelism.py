@@ -22,7 +22,7 @@ def test_small_suburb_uses_all_threads(monkeypatch):
     """The barrier only opens once 5 lookups are in progress at the same time."""
     barrier = threading.Barrier(5)
 
-    def _get_loc_id(self, key, address, refresh=False):
+    def _get_loc_id(self, key, address, **kwargs):
         barrier.wait(timeout=5)
 
     monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", _get_loc_id)
@@ -33,7 +33,7 @@ def test_small_suburb_uses_all_threads(monkeypatch):
 def test_order_is_kept_and_connections_are_reused(monkeypatch):
     apis = set()
 
-    def _get_loc_id(self, key, address, refresh=False):
+    def _get_loc_id(self, key, address, **kwargs):
         apis.add(self)
 
     monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", _get_loc_id)

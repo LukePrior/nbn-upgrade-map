@@ -61,7 +61,7 @@ def _find_nothing(monkeypatch):
         response.status_code = 404
         raise requests.exceptions.HTTPError("404", response=response)
 
-    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, refresh=False: None)
+    monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_id", lambda self, key, address, **kwargs: None)
     monkeypatch.setattr("nbn.NBNApi.get_nbn_loc_details", _details)
 
 

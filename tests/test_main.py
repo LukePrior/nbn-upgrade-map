@@ -30,8 +30,8 @@ def test_get_address(monkeypatch):
     address = Address(
         name="1 BLUEGUM RISE ANSTEAD 4070",
         gnaf_pid="GAQLD425035994",
-        longitude=-27.56300033,
-        latitude=152.85904758,
+        longitude=152.85904758,
+        latitude=-27.56300033,
     )
     out_address = main.get_address(nbn, copy.copy(address), get_status=False)
     assert out_address.name == address.name
@@ -122,8 +122,8 @@ def test_nbn_to_data(monkeypatch):
     address = Address(
         name="1 BLUEGUM RISE ANSTEAD 4070",
         gnaf_pid="GAQLD425035994",
-        longitude=-27.56300033,
-        latitude=152.85904758,
+        longitude=152.85904758,
+        latitude=-27.56300033,
     )
     out_address = main.get_address(nbn, copy.copy(address), get_status=True)
     assert out_address.loc_id == "LOC000126303452"
@@ -201,8 +201,8 @@ def test_non_fttp_address_still_fetched(monkeypatch):
     address = Address(
         name="1 BLUEGUM RISE ANSTEAD 4070",
         gnaf_pid="GAQLD425035994",
-        longitude=-27.56300033,
-        latitude=152.85904758,
+        longitude=152.85904758,
+        latitude=-27.56300033,
     )
 
     # Track if API was called
