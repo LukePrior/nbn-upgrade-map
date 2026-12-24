@@ -596,10 +596,24 @@ if (BETA) {
   $("maker").append(h("a", { href: FEEDBACK, target: "_blank", rel: "noopener" }, "Give feedback"));
   $("maker").classList.add("beta");
 }
+/** Cloudflare's visitor count: no cookies, and nothing about who it was. The beta has a count of its own. */
+function countVisit() {
+  const token = {
+    "nbn.lukeprior.com": "cb6a683ac0064d8cb52c86c282f40775",
+    "beta.nbn.lukeprior.com": "6b4188cb61154e35bac1e94273e981bf",
+  }[location.hostname];
+  if (!token) return;
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.dataset.cfBeacon = JSON.stringify({ token });
+  document.head.append(s);
+}
 let did = false;
 async function later() {
   if (did) return;
   did = true;
+  countVisit();
   if (await window.nbnReturning) (await import("./whatsnew.js")).bar(app);
   else
     try {

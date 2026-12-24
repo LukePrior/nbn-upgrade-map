@@ -264,6 +264,7 @@ test("closing a card goes back to what opened it", async () => {
   await p.keyboard.press("Enter");
   await until(() => p.evaluate(() => document.activeElement.innerText), /All streets/);
   await p.waitForSelector("#report .cell");
+  await sleep(500); // the street's list takes the focus when it opens
   await p.focus("#report .cell");
   await p.keyboard.press("Enter");
   await p.waitForSelector("#pop:not([hidden]) h1");
@@ -427,6 +428,7 @@ test("Escape goes back to what opened the card", async () => {
   await p.waitForSelector("#report .item");
   await p.click("#report .item");
   await p.waitForSelector("#report .cell");
+  await sleep(500); // the street's list takes the focus when it opens
   await p.focus("#report .cell");
   await p.keyboard.press("Enter");
   await p.waitForSelector("#pop:not([hidden]) h1");
