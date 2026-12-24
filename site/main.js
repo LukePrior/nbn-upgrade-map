@@ -35,10 +35,6 @@ if (urlParams.has("commit")) {
     default_commit = default_commit == "main" ? "latest" : default_commit;
 }
 
-if (window.matchMedia('(display-mode: standalone)').matches) {
-    gtag('event', 'PWA');
-}
-
 function updateSiteDetails(suburb, state) {
     formattedSuburb = suburb.replace("-", " ").replace(/(^\w|\s\w)/g, m => m.toUpperCase());
     newTitle = "NBN Technology Map - " + formattedSuburb;
@@ -488,8 +484,6 @@ function loadSuburb(state_file, commit, first_load=false) {
             addControlWithHTML('date-selector', dropdownHTML)
             $('.commit-selector').select2();
         });
-
-        gtag('event', 'suburb_load', { 'suburb': default_suburb, 'state': default_state, 'commit': commit });
     });
 }
 
