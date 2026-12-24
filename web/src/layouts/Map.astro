@@ -1,0 +1,100 @@
+---
+// The whole site is this one page: a map with a panel. Every address opens it on a different place, with that place's
+// name, figures and a written summary already in the HTML.
+import maplibre from "maplibre-gl/dist/maplibre-gl.js?url";
+import maplibreCss from "maplibre-gl/dist/maplibre-gl.css?url";
+import { css, start } from "../lib/inline.ts";
+import { byRow, share, sum } from "../lib/facts.js";
+import { pct } from "../lib/words.js";
+import { versions } from "../lib/data.ts";
+import { PICTURES, ROW_COLOURS, SITE } from "../lib/site.ts";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string; // "/nsw/marrickville/"
+  heading: string;
+  small?: string;
+  counts: number[]; // addresses by status, in KINDS order
+  /** What the page is about, for the scripts: a suburb (and the file it shares) or a region (and the box around it). */
+  place?: { key: string; pack?: string } | { area: string; box: number[] } | { missing: true };
+}
+const { title, description, path, heading, small, counts, place } = Astro.props;
+const total = sum(counts);
+const shareText = pct(share(counts));
+const bar = byRow(counts)
+  .map((n: number, i: number) => ({ width: ((100 * n) / total).toFixed(2), colour: ROW_COLOURS[i], n }))
+  .filter((c: { n: number }) => c.n);
+const url = SITE + path;
+// start.js is written straight into the page: it has to run before anything else arrives. FIRST_URL is filled in after the build (see astro.config.mjs).
+const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(place && "key" in place && { pv: versions.packs[place.pack ?? place.key] }) })};${start}`;
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NBN map" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={PICTURES + (path === "/" ? "/australia" : path.slice(0, -1)) + ".jpg"} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Fibre map of ${heading}: ${shareText} have or can order fibre`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="author" content="Luke Prior" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <script is:inline set:html={early} />
+    <link rel="preconnect" href="https://tiles.basemaps.cartocdn.com" crossorigin />
+    <meta name="nbn-preload" />
+    <style is:inline set:html={css}></style>
+    <link rel="stylesheet" href={maplibreCss} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={maplibreCss} /></noscript>
+  </head>
+  <body>
+<header id="search" role="search">
+  <div id="box"><input id="q" type="search" placeholder="Search address, suburb or region" aria-label="Search for an address, street, suburb or region" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"><button id="clear" class="btn icon" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="locate" class="btn icon" aria-label="Show where I am" title="Show where I am"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div>
+  <div id="results" role="listbox" aria-label="Search results" hidden></div>
+</header>
+<div id="cap"></div>
+<aside id="panel" class="peek" aria-label="What the map shows">
+  <button id="grab" aria-expanded="false" aria-controls="scroll"><span class="vh">Show more</span></button>
+  <div id="scroll">
+    <div id="place">
+      <div class="top"><h1 id="name" tabindex="-1">{heading}{small && <Fragment>{" "}<small>{small}</small></Fragment>}</h1><button id="share" class="btn icon" aria-label="Share this page" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7h14v-7"/></svg></button></div>
+      <p class="lead" id="lead"><b>{shareText}</b> <span>have or can order fibre</span><button class="link small" id="unlight" hidden>Clear</button></p>
+      <div class="bar" id="bar" aria-hidden="true">{bar.map((c: { width: string; colour: string }) => <i style={`width:${c.width}%;background:${c.colour}`} />)}</div>
+    </div>
+    <div id="card" class="view" hidden></div>
+    <div id="explore">
+      <div id="tabs" role="tablist" aria-label="Ways to look at these addresses"></div>
+      <div id="tab" role="tabpanel"><div id="ramp"></div><div id="rows"></div><div id="report"><slot /></div></div>
+    </div>
+    <noscript><p>The map needs JavaScript. You can check one address on <a href="https://www.nbnco.com.au/check-address">NBN Co's own site</a>.</p></noscript>
+  </div>
+</aside>
+<main id="map" aria-label="Map"><div id="canvas"></div><div id="veil" role="status"><p id="veiltext" class="soft">Loading the map</p></div><div id="maker"><a href="https://lukeprior.com">Made by Luke Prior</a><a href="/about/" data-open="about">About</a></div><div id="tip" hidden></div><div id="pop" class="view" role="dialog" aria-label="Address" hidden></div></main>
+<div id="toast" role="alert" hidden></div>
+<p id="live" class="vh" role="status"></p>
+<script is:inline>
+      setTimeout(() => {
+        const t = document.getElementById("veiltext");
+        if (t.textContent === "Loading the map")
+          t.textContent = "The map didn't load. Check your connection and reload the page.";
+      }, 15000);
+    </script>
+    <script is:inline src={maplibre} defer></script>
+    <script src="../map/app.js"></script>
+  </body>
+</html>

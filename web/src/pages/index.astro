@@ -1,0 +1,22 @@
+---
+import Map from "../layouts/Map.astro";
+import { areas, suburbs, sums, withPage } from "../lib/data.ts";
+import { share, sum } from "../lib/facts.js";
+import { countsOf, nameOf } from "../lib/regions.ts";
+import { fmt, pct } from "../lib/words.js";
+const total = `${(sum(sums.all) / 1e6).toFixed(1)} million`;
+const states = areas.filter((a) => a.level === "state").sort((a, b) => b.total - a.total);
+const islands = withPage.filter((s) => s.state === "OT"); // in no state, so no other page links to them
+---
+
+<Map
+  title="NBN rollout map of Australia: fibre upgrades by address"
+  description={`Search your address or suburb to see if it has full fibre (FTTP), can order an upgrade or has a target date. Free, independent NBN rollout map of ${total} addresses.`}
+  path="/"
+  heading="Australia"
+  counts={sums.all}
+>
+  <p>{fmt(suburbs.length)} suburbs and {total} addresses, checked with NBN every few weeks.</p>
+  <p>{states.map((a, i) => <Fragment>{i ? ", " : ""}<a href={a.path}>{nameOf(a)}</a> {pct(share(countsOf(a.list)))}</Fragment>)}.</p>
+  {islands.length > 0 && <p>Outside the states: {islands.map((s, i) => <Fragment>{i ? ", " : ""}<a href={`/${s.key.toLowerCase()}/`}>{s.name}</a></Fragment>)}.</p>}
+</Map>

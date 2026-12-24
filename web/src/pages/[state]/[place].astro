@@ -1,0 +1,19 @@
+---
+// /nsw/marrickville/ and /nsw/sydney-inner-west/. allAreas() gives a region another address when a suburb has the same name.
+import RegionPage from "../../components/Region.astro";
+import SuburbPage from "../../components/Suburb.astro";
+import { areas, withPage, type Area, type Suburb } from "../../lib/data.ts";
+export const getStaticPaths = () => [
+  ...withPage.map((suburb) => {
+    const [state, place] = suburb.key.toLowerCase().split("/");
+    return { params: { state, place }, props: { suburb } as { suburb?: Suburb; area?: Area } };
+  }),
+  ...areas.filter((a) => a.level !== "state").map((area) => {
+    const [, state, place] = area.path.split("/");
+    return { params: { state, place }, props: { area } as { suburb?: Suburb; area?: Area } };
+  }),
+];
+const { suburb, area } = Astro.props;
+---
+
+{suburb ? <SuburbPage suburb={suburb} /> : <RegionPage area={area!} />}

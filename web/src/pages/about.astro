@@ -1,0 +1,32 @@
+---
+import About from "../components/About.astro";
+import { css } from "../lib/inline.ts";
+import { SITE } from "../lib/site.ts";
+const title = "About the NBN map: what the colours mean and where the data comes from";
+const description = "How to read the NBN rollout map: what each colour means, how to order a fibre upgrade, the types of NBN connection, how accurate the data is and who made it.";
+---
+
+<!doctype html>
+<html lang="en-AU" class="read">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${SITE}/about/`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${SITE}/about/`} />
+    <meta property="og:image" content={`${SITE}/og.png`} />
+    <meta name="author" content="Luke Prior" />
+    <style is:inline set:html={css}></style>
+  </head>
+  <body>
+    <main>
+      <a class="btn" href="/">Open the map</a>
+      <h1>About this map</h1>
+      <article class="about"><About /></article>
+      <a class="btn main" href="/">Open the map</a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+---
+import RegionPage from "../../components/Region.astro";
+import { areas } from "../../lib/data.ts";
+export const getStaticPaths = () =>
+  areas.filter((a) => a.level === "state").map((area) => ({ params: { state: area.state.toLowerCase() }, props: { area } }));
+---
+
+<RegionPage area={Astro.props.area} />
