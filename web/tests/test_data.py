@@ -1,4 +1,5 @@
 """The data builder's trickier parts:  python -m pytest web/tests/test_data.py"""
+
 import json
 import os
 import sys
@@ -79,7 +80,11 @@ def test_two_places_with_one_name():
 
 def test_buildings_are_not_homes(tmp_path):
     (tmp_path / "NSW").mkdir()
-    d = file("2026-01-01", home("A", "5 A ST X 2000", match="building-entry"), home("B", "UNIT 1, 5 A ST X 2000", match="nearby"))
+    d = file(
+        "2026-01-01",
+        home("A", "5 A ST X 2000", match="building-entry"),
+        home("B", "UNIT 1, 5 A ST X 2000", match="nearby"),
+    )
     (tmp_path / "NSW" / "x.geojson").write_text(json.dumps(d))
     suburbs.start(str(tmp_path), str(tmp_path))
     [(row, _)] = suburbs.one(("NSW", "X", "x"))

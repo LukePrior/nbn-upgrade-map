@@ -1,6 +1,19 @@
-"""What each NBN record means on the map. The site's order of statuses is KINDS in src/core.js, and of technologies TECH in src/engine/format.js."""
+"""What each NBN record means on the map. The site's order of statuses is KINDS in src/core.js, and of technologies
+TECH in src/engine/format.js."""
 
-KINDS = ["fibre", "ready", "building", "planned", "apartment", "hfc", "fttc", "fttn", "wireless", "satellite", "unknown"]
+KINDS = [
+    "fibre",
+    "ready",
+    "building",
+    "planned",
+    "apartment",
+    "hfc",
+    "fttc",
+    "fttn",
+    "wireless",
+    "satellite",
+    "unknown",
+]
 TECHS = ["FTTP", "HFC", "FTTC", "FTTN", "FTTB", "WIRELESS", "SATELLITE", "NULL"]
 BASE = {"HFC": 5, "FTTC": 6, "FTTN": 7, "FTTB": 7, "WIRELESS": 8, "SATELLITE": 9}
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -29,7 +42,8 @@ def kind(p):
 
 
 def classic(tech, up, st, quarter, generated):
-    """The colour the old map gave it (getDotType in its main.js). The files still carry it, so old history can be read the same way."""
+    """The colour the old map gave it (getDotType in its main.js). The files still carry it, so old history can be
+    read the same way."""
     base = dict(FTTC=6, FTTB=7, FTTN=7, HFC=5, WIRELESS=8, SATELLITE=8)
     if tech == "FTTP":
         return 0

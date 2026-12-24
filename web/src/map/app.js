@@ -8,7 +8,8 @@ import { setupFilters } from "./filters.js";
 import { setupSearch, tidy, closest } from "./search.js";
 const calm = matchMedia("(prefers-reduced-motion: reduce)"),
   Q = new URLSearchParams(location.search),
-  SITE = "https://nbn.lukeprior.com/";
+  SITE = "https://nbn.lukeprior.com/",
+  FEEDBACK = "https://github.com/LukePrior/nbn-upgrade-map/issues"; // linked on the beta address only
 
 // ---- messages ----
 let toastTimer = 0;
@@ -557,6 +558,8 @@ $("share").onclick = async () => {
 if (nbnPage.missing) toast("That page doesn't exist. Search for an address or suburb, or move the map.");
 if (win === "about") app.window(win, false);
 else if (win) win = null;
+if (location.hostname.startsWith("beta."))
+  $("maker").append(h("a", { href: FEEDBACK, target: "_blank", rel: "noopener" }, "Give feedback"));
 let did = false;
 async function later() {
   if (did) return;

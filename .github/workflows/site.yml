@@ -24,7 +24,7 @@ jobs:
     # Nothing happens until the repository variable PUBLISH_SITE is set to true
     if: ${{ vars.PUBLISH_SITE == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180 # the very first run uploads 16,000 files, about 70 minutes at Cloudflare's rate limit
+    timeout-minutes: 60
     env:
       BUCKET: nbn-map-data
       SITE: ${{ vars.SITE_CHECK || 'https://nbn.lukeprior.com' }} # the Worker's own address, where each update is checked

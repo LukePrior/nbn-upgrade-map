@@ -2,8 +2,10 @@
 //   WRANGLER   the config file (wrangler.jsonc)     BUCKET  the R2 bucket     SITE  where to check that it works     DRY=1  only say what would happen
 // New data files go up first, then the pages that ask for them, then the state. If any step fails the old site stays as it was, and running it again is safe.
 import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { AwsClient } from "aws4fetch";
 
 const [STATE, DATA] = process.argv.slice(2).map((p) => path.resolve(p)),
   {
@@ -26,7 +28,7 @@ async function keepTrying(what, command, times = 8) {
       throw new Error(
         `${what} failed ${times} times: ${(r.stderr || r.stdout || String(r.error || r.signal)).slice(-600)}`,
       );
-    await sleep(60); // Cloudflare takes about 1,200 files in 5 minutes, then says no for a while
+    await sleep(60); // Wrangler may send about 1,200 files in 5 minutes, then is refused for a while
   }
 }
 
@@ -60,17 +62,66 @@ if (was.packs && groups > 800 && !process.env.FORCE)
     "Far more suburbs changed than a day of checks can. If that's right, run it again with FORCE=1.",
   );
 
-for (let i = 0; i < fresh.length; i += 500) {
-  const list = `${DATA}/upload.json`;
-  fs.writeFileSync(
-    list,
-    JSON.stringify(fresh.slice(i, i + 500).map((n) => ({ key: "v3/" + n, file: `${STORE}/${n}` }))),
+const { CLOUDFLARE_API_TOKEN: TOKEN, CLOUDFLARE_ACCOUNT_ID: ACCOUNT } = process.env;
+if (DRY) console.log("would upload", fresh.length, "files");
+else if (TOKEN && ACCOUNT) await uploadFast();
+else await uploadSlowly();
+
+/** Through R2's S3 address, which has no limit on files per minute. Its key is made from the token: the token's ID, and a hash of it. */
+async function uploadFast() {
+  const said = await (
+    await fetch("https://api.cloudflare.com/client/v4/user/tokens/verify", {
+      headers: { authorization: `Bearer ${TOKEN}` },
+    })
+  ).json();
+  if (!said.result?.id) throw new Error("Cloudflare doesn't accept the token");
+  const r2 = new AwsClient({
+      accessKeyId: said.result.id,
+      secretAccessKey: createHash("sha256").update(TOKEN).digest("hex"),
+      service: "s3",
+      region: "auto",
+      retries: 0,
+    }),
+    left = [...fresh];
+  let done = 0;
+  const put = async (name) => {
+    const body = fs.readFileSync(`${STORE}/${name}`);
+    for (let i = 1; ; i++) {
+      const problem = await r2
+        .fetch(`https://${ACCOUNT}.r2.cloudflarestorage.com/${BUCKET}/v3/${name}`, {
+          method: "PUT",
+          body,
+          signal: AbortSignal.timeout(60000),
+        })
+        .then(async (r) => (r.ok ? "" : `${r.status} ${(await r.text()).slice(0, 300)}`))
+        .catch((e) => e.message);
+      if (!problem) break;
+      if (i === 8 || /^40[013]/.test(problem)) throw new Error(`${name} didn't upload: ${problem}`);
+      await sleep(2 ** i);
+    }
+    if (++done % 1000 === 0) console.log(done, "uploaded");
+  };
+  await Promise.all(
+    Array.from({ length: 24 }, async () => {
+      while (left.length) await put(left.shift());
+    }),
   );
-  await keepTrying(
-    `upload files ${i + 1} to ${Math.min(i + 500, fresh.length)}`,
-    wrangler("r2", "bulk", "put", BUCKET, "--remote", "-f", list, "--concurrency", "8"),
-    15,
-  );
+  console.log("uploaded", done, "files");
+}
+/** With your own Wrangler login, from a computer without a token. A refused list starts again from its first file, so the lists are short. */
+async function uploadSlowly() {
+  for (let i = 0; i < fresh.length; i += 100) {
+    const list = `${DATA}/upload.json`;
+    fs.writeFileSync(
+      list,
+      JSON.stringify(fresh.slice(i, i + 100).map((n) => ({ key: "v3/" + n, file: `${STORE}/${n}` }))),
+    );
+    await keepTrying(
+      `upload files ${i + 1} to ${Math.min(i + 100, fresh.length)} of ${fresh.length}`,
+      wrangler("r2", "bulk", "put", BUCKET, "--remote", "-f", list, "--concurrency", "8"),
+      15,
+    );
+  }
 }
 await keepTrying("publish the pages", wrangler("deploy", "-c", WRANGLER), 5);
 

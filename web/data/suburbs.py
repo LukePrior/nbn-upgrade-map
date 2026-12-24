@@ -1,9 +1,13 @@
-"""Step 2. Reads every suburb's results and writes what the next steps need: <data>/s/<STATE>/<suburb>.json, suburbs.json and plans.json.
+"""Step 2. Reads every suburb's results and writes what the next steps need: <data>/s/<STATE>/<suburb>.json,
+suburbs.json and plans.json.
     python3 suburbs.py <results folder> <data folder> [workers]
 
-One results file can hold two real places: NSW has two Summer Hills, 160 km apart. They get a file each: the biggest keeps the name's key
-("NSW/summer-hill"), the others have their postcode added ("NSW/summer-hill-2421"). Parts of a name are one place unless they are 30 km or
+One results file can hold two real places: NSW has two Summer Hills, 160 km apart. They get a file each: the biggest
+keeps the name's key
+("NSW/summer-hill"), the others have their postcode added ("NSW/summer-hill-2421"). Parts of a name are one place
+unless they are 30 km or
 more apart AND have different postcodes."""
+
 import collections
 import json
 import math
@@ -152,13 +156,15 @@ if __name__ == "__main__":
         named = json.load(f)
     jobs = [(st, s["name"], s["name"].lower().replace(" ", "-")) for st, l in named.items() for s in l]
     with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 4, start, (results, data)) as pool:
-        found = [x for l in pool.imap(one, jobs, 20) for x in l]
+        found = [x for some in pool.imap(one, jobs, 20) for x in some]
     keys = [f"{r[1]}/{r[2]}" for r, _ in found]
     twice = [k for k, n in collections.Counter(keys).items() if n > 1]
     if twice:
         raise SystemExit(f"Two places would share a file: {twice[:5]}")
     with open(f"{data}/suburbs.json", "w", encoding="utf-8") as f:
         json.dump([r for r, _ in found], f, separators=(",", ":"))
-    with open(f"{data}/plans.json", "w", encoding="utf-8") as f:  # the commonest target date of the homes with fibre coming
+    with open(
+        f"{data}/plans.json", "w", encoding="utf-8"
+    ) as f:  # the commonest target date of the homes with fibre coming
         json.dump({k: p for k, (_, p) in zip(keys, found) if p}, f, separators=(",", ":"))
     print(len(keys), "suburbs,", sum(sum(r[7]) for r, _ in found), "addresses")
