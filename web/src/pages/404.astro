@@ -1,0 +1,8 @@
+---
+import Map from "../layouts/Map.astro";
+import { sums } from "../lib/data.ts";
+---
+
+<Map title="Page not found: NBN map" description="That page doesn't exist. Search for an address or suburb on the NBN map." path="/" heading="Australia" counts={sums.all} place={{ missing: true }}>
+  <p>That page doesn't exist. Search for an address or suburb, or move the map.</p>
+</Map>

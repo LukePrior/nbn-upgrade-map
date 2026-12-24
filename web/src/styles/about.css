@@ -1,0 +1,88 @@
+/* About's words: used by the window over the map (added to map.css) and by the /about/ page */
+.about h2 {
+  margin: 28px 0 8px;
+}
+.about p,
+.about ul,
+.about dl {
+  max-width: 64ch;
+  margin: 8px 0 0;
+}
+.about .intro {
+  font-size: 17px;
+}
+.about ul {
+  padding-left: 18px;
+}
+.about li + li {
+  margin-top: 7px;
+}
+.about dt {
+  font-weight: 650;
+}
+.about dd {
+  margin: 0;
+}
+.about .means {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+}
+.about .means > * {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.about .means dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: center;
+  gap: 4px 9px;
+  padding-right: 16px;
+}
+.about .sws {
+  display: inline-flex;
+  align-self: center;
+  gap: 3px;
+}
+.about .sws + * {
+  flex-basis: 100%;
+}
+.about .types {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 18px;
+}
+.about .credits {
+  margin-top: 26px;
+}
+@media (max-width: 560px) {
+  .about .means {
+    display: block;
+  }
+  .about .means dt {
+    padding-bottom: 2px;
+  }
+  .about .means dd {
+    border: 0;
+    padding-top: 0;
+  }
+}
+/* The page itself. The map's own page never scrolls; this one does. */
+html.read,
+html.read body {
+  height: auto;
+  overflow: visible;
+  background: var(--paper);
+}
+.read main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+.read h1 {
+  margin: 22px 0 10px;
+  font-size: 28px;
+}
+.read main > .btn.main {
+  margin-top: 28px;
+}

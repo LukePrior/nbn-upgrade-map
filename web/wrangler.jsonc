@@ -1,0 +1,20 @@
+{
+  // The real site. Its address, nbn.lukeprior.com, is a route in front of the old Pages site: delete the route and the old site is back.
+  "name": "nbn-map-site",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  // Its own address, kept out of search engines. Every update is checked there, so that works before the switch and after going back to the old site.
+  "workers_dev": true,
+  "preview_urls": false,
+  // The route isn't listed here on purpose: it's added and removed in Cloudflare's dashboard, so that publishing can't bring it back after it was deleted.
+  "r2_buckets": [{ "binding": "DATA", "bucket_name": "nbn-map-data" }],
+  "ratelimits": [{ "name": "SEARCHES", "namespace_id": "4802", "simple": { "limit": 60, "period": 60 } }],
+  "triggers": { "crons": ["40 17 * * *"] }, // deletes old data files, see `scheduled` in the Worker
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    // Old links arrive at "/" with a query, so the home page goes through the Worker. Everything else is a plain file first, and only comes to the Worker if there is no such file.
+    "run_worker_first": ["/", "/api/*", "/robots.txt"]
+  }
+}

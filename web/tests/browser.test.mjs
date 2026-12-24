@@ -1,0 +1,437 @@
+// The map in a real browser. Start a preview first (npm run preview), then:  SITE=http://127.0.0.1:8600 node --test --test-force-exit tests/browser.test.mjs
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import puppeteer from "puppeteer-core";
+
+const SITE = process.env.SITE || "http://127.0.0.1:8600";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let browser;
+before(async () => {
+  browser = await puppeteer.launch({
+    executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    args: (process.env.CHROME_ARGS || "--use-angle=metal --enable-gpu --ignore-gpu-blocklist").split(" "),
+  });
+});
+after(async () => {
+  await Promise.race([browser?.close(), sleep(3000)]); // Chrome sometimes never answers
+  browser?.process()?.kill("SIGKILL");
+});
+
+/** A fresh visitor's page. `slow` delays matching requests: {pattern, ms}. */
+async function visit(path, { width = 1280, height = 800, slow } = {}) {
+  const context = await browser.createBrowserContext(),
+    page = await context.newPage();
+  page.errors = [];
+  page.slow = slow;
+  page.on("pageerror", (e) => page.errors.push(e.message));
+  await page.setViewport({ width, height, isMobile: width < 800, hasTouch: width < 800 });
+  if (slow) {
+    await page.setRequestInterception(true);
+    page.on("request", (r) =>
+      page.slow?.pattern.test(r.url())
+        ? setTimeout(() => r.continue().catch(() => {}), page.slow.ms)
+        : r.continue(),
+    );
+  }
+  await page.goto(SITE + path, { waitUntil: "domcontentloaded" });
+  return page;
+}
+const text = (page, q) =>
+  page.evaluate((q) => document.querySelector(q)?.innerText.replace(/\s+/g, " ").trim() || "", q);
+/** Waits until `read` gives something `ok` accepts, and says what it last gave if it never does. */
+async function until(read, ok, ms = 12000) {
+  const end = Date.now() + ms;
+  let last;
+  do {
+    last = await read();
+    if (ok instanceof RegExp ? ok.test(last) : ok(last)) return last;
+    await sleep(100);
+  } while (Date.now() < end);
+  assert.fail(`still ${JSON.stringify(last)}, wanted ${ok}`);
+}
+const name = (page, ok, ms) => until(() => text(page, "#name"), ok, ms);
+const tab = (page, label) =>
+  page.evaluate(
+    (l) => [...document.querySelectorAll("#tabs button")].find((b) => b.innerText.trim() === l).click(),
+    label,
+  );
+const find = async (page, words) => {
+  await page.click("#q", { clickCount: 3 });
+  await page.type("#q", words);
+  await page.waitForSelector("#results [role=option]");
+  await page.click("#results [role=option]");
+};
+const row = (page, label) =>
+  page.evaluate(
+    (l) => [...document.querySelectorAll("#rows button")].find((b) => b.innerText.includes(l))?.click(),
+    label,
+  );
+
+test("a suburb page opens on its suburb, with the same headline on every tab", async () => {
+  const p = await visit("/act/kambah/");
+  await name(p, /^Kambah ACT/);
+  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  const lead = await text(p, "#lead");
+  assert.match(lead, /^\d+% have or can order fibre$/);
+  for (const t of ["Streets", "History", "Overview"]) {
+    await tab(p, t);
+    await sleep(700);
+    assert.equal(await text(p, "#lead"), lead, t);
+  }
+  await until(() => text(p, "#report"), /Part of Australian Capital Territory/);
+  assert.deepEqual(p.errors, []);
+});
+
+test("names with an apostrophe", async () => {
+  const p = await visit("/act/o'connor/");
+  await name(p, /^O'Connor ACT/);
+  assert.match(decodeURIComponent(new URL(p.url()).pathname), /^\/act\/o'connor\/$/);
+  await p.goto(SITE + "/?suburb=o%27connor&state=act&commit=latest");
+  await name(p, /^O'Connor ACT/);
+});
+
+test("Australia's figures are for all of it on any screen", async () => {
+  const seen = [];
+  for (const [width, height] of [
+    [320, 568],
+    [844, 390],
+    [1280, 800],
+  ]) {
+    const p = await visit("/", { width, height });
+    await p.waitForFunction(() => document.querySelector("#rows").children.length > 4);
+    await sleep(500);
+    seen.push([await text(p, "#lead"), await text(p, "#rows b")].join());
+  }
+  assert.equal(new Set(seen).size, 1, seen.join(" / "));
+});
+
+test("a region adds up its suburbs, says what it is part of, and links up to Australia", async () => {
+  const p = await visit("/nsw/sydney-inner-west/");
+  await name(p, /Inner West/);
+  const names = [];
+  for (let i = 0; i < 6; i++) {
+    const link = await p.waitForSelector("#report .checked button", { timeout: 4000 }).catch(() => null);
+    if (!link) break;
+    const next = await link.evaluate((b) => b.innerText);
+    await link.click();
+    await name(p, (n) => n === next);
+    names.push(next);
+  }
+  assert.deepEqual(names, ["Greater Sydney", "New South Wales", "Australia"]);
+});
+
+test("clicking a suburb's shape opens it", async () => {
+  const p = await visit("/");
+  await p.waitForFunction(() => document.querySelector("#rows").children.length > 4);
+  await p.evaluate(() => engine.map.jumpTo({ center: [151.15, -33.9], zoom: 10.3 }));
+  await sleep(1500);
+  await p.mouse.click(800, 400);
+  await name(p, / NSW \d{4}$/);
+});
+
+test("search: names, postcodes, spelling", async () => {
+  const p = await visit("/");
+  await p.waitForFunction(() => window.engine?.map);
+  for (const [words, want] of [
+    ["summer hill 2421", /^Summer Hill NSW 2421/],
+    ["Summer Hill, 2130", /^Summer Hill NSW 2130/],
+    ["mt druitt", /^Mount Druitt NSW/],
+    ["saint kilda", /^St Kilda VIC/],
+    ["o’connor act", /^O'Connor ACT/],
+    ["marickville", /^Marrickville NSW/],
+  ]) {
+    await p.click("#q", { clickCount: 3 });
+    await p.type("#q", words);
+    await until(() => text(p, "#results [role=option]"), want);
+    await p.keyboard.press("Escape");
+  }
+});
+
+test("a slow address doesn't pull you back from where you went next", async () => {
+  const p = await visit("/", { slow: { pattern: /\/data\/v3\/b\//, ms: 3000 } });
+  await p.waitForFunction(() => window.engine?.map);
+  await p.evaluate(
+    () =>
+      void engine.goTo({
+        address: "19 Arthur Street, Marrickville, NSW",
+        suburb: "Marrickville",
+        state: "NSW",
+      }),
+  );
+  await sleep(900);
+  await find(p, "newtown");
+  await name(p, /^Newtown NSW/);
+  await sleep(4500);
+  assert.match(await text(p, "#name"), /^Newtown NSW/);
+  assert.equal(await p.evaluate(() => engine.here()?.key), "NSW/newtown");
+});
+
+test("Back to a past date shows History, not old figures as today's", async () => {
+  const p = await visit("/nsw/marrickville/?date=2023-09-15");
+  await until(
+    () => p.evaluate(() => document.querySelector("#tabs [aria-selected=true]")?.innerText.trim()),
+    /History/,
+  );
+  await tab(p, "Overview");
+  await sleep(500);
+  assert.doesNotMatch(p.url(), /date=/);
+  await p.goBack().catch(() => {});
+  await sleep(1500);
+  if (/date=/.test(p.url())) assert.equal(await text(p, "#tabs [aria-selected=true]"), "History");
+});
+
+test("Back to a filtered suburb brings back the suburb and the filter, however slow", async () => {
+  const p = await visit("/nsw/marrickville/", { slow: { pattern: /nothing/, ms: 0 } });
+  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  await sleep(500);
+  await row(p, "Has fibre");
+  await until(() => p.url(), /only-status=fibre/);
+  await find(p, "bondi nsw");
+  await name(p, /^Bondi NSW/);
+  await p.reload();
+  await name(p, /^Bondi NSW/);
+  p.slow = { pattern: /\/data\/v3\/m\//, ms: 1500 };
+  await p.evaluate(() => history.back());
+  await name(p, /^Marrickville NSW/, 20000);
+  await until(() => p.url(), /only-status=fibre/);
+  await until(() => text(p, "#lead"), /Has fibre/);
+});
+
+test("leaving a filtered suburb doesn't take the filter out of its address", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=fibre", { slow: { pattern: /nothing/, ms: 0 } });
+  await until(() => text(p, "#lead"), /Has fibre/);
+  await p.evaluate(() => {
+    window.saved = [];
+    const replace = history.replaceState;
+    history.replaceState = function (state, title, url) {
+      saved.push(url);
+      return replace.apply(this, arguments);
+    };
+  });
+  p.slow = { pattern: /\/data\/v3\/m\//, ms: 1500 };
+  await find(p, "broome wa");
+  await sleep(300);
+  await p.evaluate(() => engine.map.fire("moveend")); // the map can settle, and save its address, while the next suburb is loading
+  await name(p, /^Broome WA/);
+  await until(() => p.url(), /\/wa\/broome\/$/);
+  const lost = (await p.evaluate(() => saved)).filter(
+    (u) => /marrickville/.test(u) && !/only-status/.test(u),
+  );
+  assert.deepEqual(lost, []);
+  await p.evaluate(() => history.back());
+  await until(() => text(p, "#lead"), /Has fibre/);
+});
+
+test("a region's page doesn't pull the map back once it has been moved", async () => {
+  const p = await visit("/nsw/sydney-inner-west/", { slow: { pattern: /areas\.\w+\.json/, ms: 4000 } });
+  await p.waitForFunction(() => window.engine?.map?.loaded());
+  await p.mouse.move(900, 400);
+  await p.mouse.down();
+  await p.mouse.move(600, 300, { steps: 8 });
+  await p.mouse.up();
+  await sleep(1200);
+  const before = await p.evaluate(() => engine.map.getCenter().lng);
+  await sleep(5000);
+  assert.ok(Math.abs((await p.evaluate(() => engine.map.getCenter().lng)) - before) < 0.01);
+});
+
+test("a page that doesn't exist says so", async () => {
+  const p = await visit("/nsw/nowhere-at-all/");
+  await until(() => text(p, "#toast"), /doesn't exist/);
+  await sleep(1500);
+  assert.match(await text(p, "#toast"), /doesn't exist/);
+});
+
+test("What's new can be opened from About", async () => {
+  const p = await visit("/");
+  await p.waitForFunction(() => window.engine?.map);
+  await p.click("#maker [data-open=about]");
+  await p.waitForSelector("dialog[open] [data-open=news]");
+  await p.evaluate(() => document.querySelector("dialog[open] [data-open=news]").click());
+  await until(
+    () => p.evaluate(() => [...document.querySelectorAll("dialog[open]")].at(-1)?.innerText || ""),
+    /Search for your address/,
+  );
+  assert.deepEqual(p.errors, []);
+});
+
+test("closing a card goes back to what opened it", async () => {
+  const p = await visit("/nsw/marrickville/");
+  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  await tab(p, "Streets");
+  await p.waitForSelector("#report .item");
+  await p.focus("#report .item");
+  await p.keyboard.press("Enter");
+  await until(() => p.evaluate(() => document.activeElement.innerText), /All streets/);
+  await p.waitForSelector("#report .cell");
+  await p.focus("#report .cell");
+  await p.keyboard.press("Enter");
+  await p.waitForSelector("#pop:not([hidden]) h1");
+  await sleep(800);
+  await p.click("#pop [aria-label=Close]");
+  await sleep(500);
+  assert.match(await p.evaluate(() => document.activeElement.className), /cell/);
+});
+
+test("a data file without the suburb gives an error, not a frozen tab", async () => {
+  const p = await visit("/", { slow: { pattern: /nothing/, ms: 0 } });
+  await p.waitForFunction(
+    () =>
+      window.engine?.map &&
+      performance.getEntriesByType("resource").some((r) => /index\.\w+\.bin/.test(r.name) && r.responseEnd),
+  );
+  const other = await p.evaluate(() =>
+    fetch(performance.getEntriesByType("resource").find((r) => /index\.\w+\.bin/.test(r.name)).name).then(
+      (r) => r.status,
+    ),
+  );
+  assert.equal(other, 200);
+  const wrong = await p.evaluate(async () => {
+    const { list } = await (async () => ({ list: await engine.national() }))();
+    const s = list.find((x) => x.key === "NSW/marrickville");
+    return `/data/v3/m/${s.pack}.${s.version}.bin`;
+  });
+  const bytes = Buffer.from(await (await fetch(SITE + wrong)).arrayBuffer());
+  p.removeAllListeners("request");
+  p.on("request", (r) =>
+    /\/m\/NSW\/ariah-park\.|\/m\/NSW\/[^/]*\.\w+\.bin/.test(r.url())
+      ? r.respond({ status: 200, contentType: "application/octet-stream", body: bytes })
+      : r.continue(),
+  );
+  await find(p, "ariah park");
+  await until(() => text(p, "#toast"), /don't have that suburb|Couldn't|didn't/);
+  assert.equal(await p.evaluate(() => 1 + 1), 2);
+});
+
+test("streets come back after the graphics are lost", async () => {
+  const p = await visit("/nsw/marrickville/");
+  await p.waitForFunction(() => window.engine?.map?.loaded());
+  await sleep(1000);
+  const streets = () =>
+    p.evaluate(() => engine.map.queryRenderedFeatures().filter((f) => f.layer.id !== "areas").length);
+  assert.ok((await streets()) > 50);
+  await p.evaluate(async () => {
+    const gl =
+        document.querySelector("canvas").getContext("webgl2") ||
+        document.querySelector("canvas").getContext("webgl"),
+      x = gl.getExtension("WEBGL_lose_context");
+    x.loseContext();
+    await new Promise((r) => setTimeout(r, 500));
+    x.restoreContext();
+  });
+  await until(streets, (n) => n > 50);
+  await until(
+    () => p.evaluate(() => engine.map.areTilesLoaded()),
+    (x) => x,
+  );
+  await sleep(800);
+  await p.screenshot({ path: process.env.SHOTS ? process.env.SHOTS + "/restored.png" : undefined });
+  assert.deepEqual(p.errors, []);
+});
+
+test("a suburb file that never arrives ends in a message with a way out", async () => {
+  const p = await visit("/nsw/marrickville/", {
+    slow: { pattern: /\/data\/v3\/m\/NSW\/marrickville/, ms: 60000 },
+  });
+  await until(
+    () => p.evaluate(() => document.body.innerText),
+    /Couldn't load|Check your connection|Try again/,
+    28000,
+  );
+});
+
+test("a link to a suburb without a page opens it, with no error on the way", async () => {
+  for (const [link, want] of [
+    ["/?suburb=yuna&state=WA", /^Yuna WA/],
+    ["/?suburb=summer-hill-2421&state=nsw", /^Summer Hill NSW 2421/],
+  ]) {
+    const p = await visit(link);
+    await p.evaluate(() => {
+      window.said = [];
+      new MutationObserver(() => window.said.push(document.querySelector("#toast").innerText)).observe(
+        document.querySelector("#toast"),
+        { childList: true, subtree: true, attributes: true },
+      );
+    });
+    await name(p, want);
+    await sleep(700);
+    assert.deepEqual(await p.evaluate(() => window.said.filter(Boolean)), []);
+  }
+});
+
+test("a region or Australia isn't taken over by what was still loading", async () => {
+  const slow = { pattern: /\/data\/v3\/(b|m)\/NSW\/(marrickville|newtown)/, ms: 3000 };
+  for (const start of [
+    () => void engine.open("NSW/newtown"),
+    () =>
+      void engine.goTo({
+        address: "19 Arthur Street, Marrickville, NSW",
+        suburb: "Marrickville",
+        state: "NSW",
+      }),
+  ]) {
+    const p = await visit("/", { slow });
+    await p.waitForFunction(() => document.querySelector("#rows").children.length > 4);
+    await p.evaluate(start);
+    await sleep(500);
+    await find(p, "greater sydney");
+    await name(p, /^Greater Sydney/);
+    await sleep(1000);
+    const zoom = await p.evaluate(() => engine.map.getZoom());
+    await sleep(3500);
+    assert.ok(Math.abs((await p.evaluate(() => engine.map.getZoom())) - zoom) < 0.1);
+    assert.match(await text(p, "#name"), /^Greater Sydney/);
+  }
+});
+
+test("a link to a past date that was left behind doesn't change what's shown next", async () => {
+  const p = await visit("/nsw/marrickville/?date=2023-09-15", {
+    slow: { pattern: /\/data\/v3\/m\/NSW\/marrickville/, ms: 4000 },
+  });
+  await p.waitForFunction(() => window.engine?.map);
+  await find(p, "newtown nsw");
+  await name(p, /^Newtown NSW/);
+  await sleep(5000);
+  assert.equal(await p.evaluate(() => engine.date ?? null), null);
+  assert.match(await text(p, "#name"), /^Newtown NSW/);
+});
+
+test("on a phone, choosing a street shows all of it above the panel", async () => {
+  for (const [width, height] of [
+    [390, 844],
+    [320, 568],
+  ]) {
+    const p = await visit("/nsw/marrickville/", { width, height });
+    await p.waitForFunction(() => document.querySelector("#rows").children.length);
+    await tab(p, "Streets");
+    await p.waitForSelector("#report .item");
+    await p.click("#report .item");
+    await sleep(1800);
+    const [seen, all] = await p.evaluate(async () => {
+      const top = document.querySelector("#panel").getBoundingClientRect().top,
+        l = (await engine.details("NSW/marrickville")).addresses.filter((a) => a.street === "Illawarra Road"),
+        shown = l.filter((a) => {
+          const q = engine.map.project([a.lon, a.lat]);
+          return q.y > 60 && q.y < top && q.x > 0 && q.x < innerWidth;
+        });
+      return [shown.length, l.length];
+    });
+    assert.ok(all > 100 && seen > 0.95 * all, `${seen} of ${all} at ${width}`);
+  }
+});
+
+test("Escape goes back to what opened the card", async () => {
+  const p = await visit("/nsw/marrickville/");
+  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  await tab(p, "Streets");
+  await p.waitForSelector("#report .item");
+  await p.click("#report .item");
+  await p.waitForSelector("#report .cell");
+  await p.focus("#report .cell");
+  await p.keyboard.press("Enter");
+  await p.waitForSelector("#pop:not([hidden]) h1");
+  await sleep(700);
+  await p.keyboard.press("Escape");
+  await sleep(500);
+  assert.match(await p.evaluate(() => document.activeElement.className), /cell/);
+});

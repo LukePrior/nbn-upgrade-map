@@ -1,0 +1,42 @@
+name: Site code
+on:
+  push:
+    branches: ["main"]
+    paths: ["web/**", ".github/workflows/web.yml"]
+  pull_request:
+    branches: ["main"]
+    paths: ["web/**", ".github/workflows/web.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !results
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: npm ci
+      - run: npx prettier --check src scripts worker data tests
+      - run: npm run check
+      - run: node --test tests/worker.test.mjs
+      - name: Data builder
+        run: |
+          pip install -r data/requirements.txt pytest
+          python -m pytest -q tests/test_data.py

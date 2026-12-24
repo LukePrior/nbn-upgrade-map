@@ -1,0 +1,34 @@
+---
+import Map from "../layouts/Map.astro";
+import { areasOf, facts, suburbs, sums, type Suburb } from "../lib/data.ts";
+import { MIN_PAGE, placeOf, share } from "../lib/facts.js";
+import { date, description, fmt, lead, pct, street, summary, title } from "../lib/words.js";
+interface Props { suburb: Suburb }
+const { suburb: s } = Astro.props;
+const f = { name: s.name, st: s.state, postcode: s.postcode, date: s.date, counts: s.counts, ...facts[s.key], ...placeOf(suburbs, sums, s) };
+const link = (k: string, total: number) => (total >= MIN_PAGE ? `/${k.toLowerCase()}/` : `/?suburb=${k.split("/")[1]}&state=${k.split("/")[0]}`);
+const within = areasOf(s);
+const twins = suburbs.filter((x) => x.name === s.name && x.state === s.state && x !== s); // two Summer Hills in NSW
+---
+
+<Map
+  title={title(f)}
+  description={description(f)}
+  path={`/${s.key.toLowerCase()}/`}
+  heading={s.name}
+  small={`${s.state} ${s.postcode}`}
+  counts={s.counts}
+  place={{ key: s.key, ...(s.pack !== s.key && { pack: s.pack }) }}
+>
+  <p>{lead(s.name, s.counts)}</p>
+  {summary(f).map((p: string) => <p>{p}</p>)}
+  <p class="soft small">Checked with NBN on {date(s.date)}.</p>
+  {twins.length > 0 && <p>Not the one you're after? There's also {twins.map((x, i) => <Fragment>{i ? " and " : ""}<a href={link(x.key, x.total)}>{x.name} {x.state} {x.postcode}</a></Fragment>)}.</p>}
+  <div class="spare">
+    <h3>Biggest streets</h3>
+    <p>{f.streets.map((x) => `${street(x.name)} (${fmt(x.total)} addresses, ${pct((x.rows[0] + x.rows[1]) / x.total)} have or can order fibre)`).join(", ")}.</p>
+    <h3>Suburbs nearby</h3>
+    <p>{f.near.map((n: Suburb, i: number) => <Fragment>{i ? ", " : ""}<a href={link(n.key, n.total)}>{n.name}</a> {pct(share(n.counts))}</Fragment>)}.</p>
+    {within.length > 0 && <Fragment><h3>Part of</h3><p>{within.map((a, i) => <Fragment>{i ? ", " : ""}<a href={a.path}>{a.name}</a></Fragment>)}.</p></Fragment>}
+  </div>
+</Map>

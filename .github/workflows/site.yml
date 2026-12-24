@@ -1,0 +1,64 @@
+name: Update the site
+# Rebuilds the map from the latest results and publishes it. About every six hours, or by hand. See web/README.md.
+on:
+  schedule:
+    - cron: '35 1,7,13,19 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Publish even if far more changed than usual
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    # Nothing happens until the repository variable PUBLISH_SITE is set to true
+    if: ${{ vars.PUBLISH_SITE == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BUCKET: nbn-map-data
+      SITE: ${{ vars.SITE_CHECK || 'https://nbn.lukeprior.com' }} # the Worker's own address, where each update is checked
+      PICTURES_AT: ${{ vars.PICTURES_AT }} # the beta's address while the old site is still at the real one; delete the variable at the switch
+      FORCE: ${{ inputs.force && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install
+        working-directory: web
+        run: |
+          npm ci
+          pip install -r data/requirements.txt
+      - name: Fetch the saved history
+        working-directory: web
+        env: # only the steps that need it, not the ones that run other people's packages
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_SITE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/state"
+          npx wrangler r2 object get "$BUCKET/state/state.tar" --remote --file "$RUNNER_TEMP/state.tar"
+          tar -xf "$RUNNER_TEMP/state.tar" -C "$RUNNER_TEMP/state"
+      - name: Build
+        run: web/data/update.sh . "$RUNNER_TEMP/state" "$RUNNER_TEMP/data"
+      - name: Test
+        working-directory: web
+        run: node --test tests/worker.test.mjs
+      - name: Publish
+        working-directory: web
+        env: # only the steps that need it, not the ones that run other people's packages
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_SITE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node data/publish.mjs "$RUNNER_TEMP/state" "$RUNNER_TEMP/data"

@@ -1,0 +1,38 @@
+---
+import Map from "../layouts/Map.astro";
+import { areas, areasOf, sums, zones, type Area } from "../lib/data.ts";
+import { MIN_PAGE, share } from "../lib/facts.js";
+import { box, nameOf, summary } from "../lib/regions.ts";
+import { fmt, pct } from "../lib/words.js";
+interface Props { area: Area }
+const { area: a } = Astro.props;
+const { counts, total, paragraphs } = summary(a, sums.all, sums.states[a.state].counts);
+const name = nameOf(a), where = a.level === "state" ? name : `${a.name}, ${a.state}`;
+// Links down: a state or city lists its regions, a region its local areas, and a local area its suburbs.
+const column = { state: 3, city: 2, region: 1, area: 0 }[a.level];
+const within = (inside: "region" | "area") => areas.filter((x) => x.level === inside && x !== a && zones.areas.some((r, k) => r[column] === a.id && (inside === "region" ? r[1] === x.id : k === x.id)));
+const regions = a.level === "state" || a.level === "city" ? within("region") : [];
+const parts = regions.length || a.level === "area" ? regions : within("area"); // the ACT is one region, so its local areas come next
+const suburbs = a.list.filter((s) => s.total >= MIN_PAGE).sort((x, y) => y.total - x.total);
+// Every suburb is linked from somewhere: the biggest here, the rest on their local area's page, or here too if that has no page
+const covered = new Set(parts.flatMap((x) => x.list.map((s) => s.key)));
+const shown = parts.length ? suburbs.filter((s, i) => i < 12 || !covered.has(s.key)) : suburbs;
+const wider = areasOf(a.list[0]).filter((x) => ["area", "region", "city", "state"].indexOf(x.level) > ["area", "region", "city", "state"].indexOf(a.level));
+---
+
+<Map
+  title={`${where} NBN map: fibre rollout by suburb`}
+  description={`${pct(share(counts))} of ${fmt(total)} addresses in ${where} have NBN fibre or can order it. Compare ${fmt(a.list.length)} suburbs, see what's coming and how it has changed since 2023.`}
+  path={a.path}
+  heading={name}
+  counts={counts}
+  place={{ area: a.path, box: box(a.list) }}
+>
+  {paragraphs.map((p) => <p>{p}</p>)}
+  <div class="spare">
+    {parts.length > 0 && <Fragment><h3>{regions.length ? "Regions" : "Local areas"}</h3><p>{parts.map((x, i) => <Fragment>{i ? ", " : ""}<a href={x.path}>{x.name}</a></Fragment>)}.</p></Fragment>}
+    <h3>{parts.length ? "Biggest suburbs" : "Suburbs"}</h3>
+    <p>{shown.map((s, i) => <Fragment>{i ? ", " : ""}<a href={`/${s.key.toLowerCase()}/`}>{s.name}</a> {pct(share(s.counts))}</Fragment>)}.</p>
+    {wider.length > 0 && <Fragment><h3>Part of</h3><p>{wider.map((x, i) => <Fragment>{i ? ", " : ""}<a href={x.path}>{nameOf(x)}</a></Fragment>)}.</p></Fragment>}
+  </div>
+</Map>

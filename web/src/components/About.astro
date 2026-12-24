@@ -1,0 +1,71 @@
+---
+// The words of About. /about/ shows them as a page, and the About button shows the same ones in a window over the map.
+import { MODES, STATUS } from "../engine/modes.js";
+import { suburbs, sums } from "../lib/data.ts";
+import { sum } from "../lib/facts.js";
+import { fmt } from "../lib/words.js";
+
+const REPO = "https://github.com/LukePrior/nbn-upgrade-map";
+const NBN = "https://www.nbnco.com.au";
+const [fibre, ready, coming, building, , unknown] = STATUS.rows;
+const tint = Object.fromEntries(MODES.fibre.rows.map((r: { id: string; colour: string }) => [r.id, r.colour]));
+const million = (sum(sums.all) / 1e6).toFixed(1);
+const dot = (r: { colour: string; outline?: string | null }) => `background:${r.colour};border-color:${r.outline || r.colour}`;
+---
+
+<p class="intro">
+  See which homes in Australia have full fibre, which can order it, and which are still waiting. It covers {million} million addresses in {fmt(suburbs.length)} suburbs. It's free and independent, and isn't run by NBN Co.
+</p>
+
+<h2>What the colours mean</h2>
+<dl class="means">
+  <dt><span class="sw" style={dot(fibre)}></span>Has fibre</dt>
+  <dd>Full fibre (FTTP) runs all the way to the home.</dd>
+  <dt><span class="sw" style={dot(ready)}></span>Can order fibre now</dt>
+  <dd>NBN will take an order for a fibre upgrade. You ask an internet provider, not NBN, and need to choose <a href={`${NBN}/residential/upgrades/more-fibre`}>a plan that qualifies</a>. Ask about any costs first.</dd>
+  <dt><span class="sw" style={dot(coming)}></span>Fibre coming</dt>
+  <dd>NBN is building fibre here or plans to. There's nothing to order yet. Tap a home for its target date, if NBN has given one.</dd>
+  <dt><span class="sw" style={dot(building)}></span>Building can apply</dt>
+  <dd>The whole building upgrades together, so one resident can't order it alone. The owners corporation or building owner <a href={`${NBN}/residential/upgrades/multi-dwelling-full-fibre-upgrade`}>applies to NBN</a>.</dd>
+  <dt><span class="sws">{["hfc", "fttc", "fttn", "wireless", "satellite"].map((id) => <span class="sw" style={`background:${tint[id]};border-color:${tint[id]}`} />)}</span>No fibre planned yet</dt>
+  <dd>NBN doesn't list a fibre upgrade. The colour shows how the home connects today: cable, curb, node or building, fixed wireless, or satellite.</dd>
+  <dt><span class="sw" style={dot(unknown)}></span>We don't know</dt>
+  <dd>NBN has no clear record for this address.</dd>
+</dl>
+<p>A bigger dot means more homes at that spot, such as a block of flats. Zoomed out, suburbs are shaded by the share that has fibre or can order it.</p>
+
+<h2>Types of connection</h2>
+<dl class="types">
+  <dt>FTTP</dt><dd>Fibre all the way to the home. The fastest and most reliable.</dd>
+  <dt>HFC</dt><dd>Fibre to the area, then the cable once used for pay TV.</dd>
+  <dt>FTTC</dt><dd>Fibre to the street outside, then a short copper line.</dd>
+  <dt>FTTB</dt><dd>Fibre to the building, then its own wiring to each unit.</dd>
+  <dt>FTTN</dt><dd>Fibre to a street cabinet, then copper. Speed depends on how far away the cabinet is.</dd>
+  <dt>Fixed wireless</dt><dd>A radio link from a nearby NBN tower.</dd>
+  <dt>Satellite</dt><dd>NBN's Sky Muster satellites, for remote places.</dd>
+</dl>
+
+<h2>How far to trust it</h2>
+<ul>
+  <li><b>It can be a few weeks old.</b> Addresses are checked with NBN's public lookup every few weeks. Each suburb shows when it was last checked.</li>
+  <li><b>Target dates move.</b> They're NBN's own estimates, by quarter. History shows when one has changed.</li>
+  <li><b>Some addresses are matched to a neighbour's record.</b> This mostly affects units and rural blocks, where NBN lists the address differently or not at all.</li>
+  <li><b>Every address counts,</b> including shops, offices and each unit in a building.</li>
+</ul>
+<p>Before you order, buy or move, <a href={`${NBN}/check-address`}>check the address with NBN</a>.</p>
+
+<h2>Looking back</h2>
+<p>History goes back to June 2023. A change happened some time between two checks, so its date can be a few weeks late. Before November 2023 NBN didn't publish build progress, so earlier dates show less detail. In November 2026 NBN changed how it records about 337,000 homes, moving them from "can order" to "connected" all at once, so "has fibre" jumps then.</p>
+
+<h2>Your privacy</h2>
+<p>There are no accounts or ads. If you search for an address, what you type goes to NBN's address lookup to find a match. If you use the location button, your position stays in your browser, though the street map loads for that area.</p>
+
+<h2>Used the old map?</h2>
+<p><a href="/?whatsnew=1" data-open="news">See what's changed</a>. Your old links still work.</p>
+
+<h2>Made by Luke Prior</h2>
+<p>NBN's own site checks one address at a time. This map shows the whole street, suburb and country at once. See what else I've made at <a href="https://lukeprior.com">lukeprior.com</a>.</p>
+<p>The code and data are <a href={REPO}>free on GitHub</a>. If something looks wrong, <a href={`${REPO}/issues`}>tell me there</a>.</p>
+<p class="small soft credits">
+  Addresses from <a href="https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf">G-NAF</a>. Street map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>. Region names from the ABS.
+</p>

@@ -1,0 +1,22 @@
+{
+  "name": "nbn-map-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "check": "astro check",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.3",
+    "aws4fetch": "^1.0.20",
+    "fflate": "^0.8.4",
+    "maplibre-gl": "^4.7.1",
+    "prettier": "^3.10.3",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
+  }
+}

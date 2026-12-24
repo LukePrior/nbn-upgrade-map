@@ -1,0 +1,14 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: frame-ancestors 'self'
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/data/v3/*
+  Cache-Control: public, max-age=31536000, immutable
+/data/v3/*.bin
+  Content-Type: application/x-protobuf
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://beta.nbn.lukeprior.com/*
+  X-Robots-Tag: noindex, nofollow

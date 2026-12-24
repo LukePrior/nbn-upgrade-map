@@ -1,0 +1,19 @@
+{
+  // The test copy. Separate from the live nbn-map project.
+  "name": "nbn-map-next-test",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "HIDE": "yes" },
+  "r2_buckets": [{ "binding": "DATA", "bucket_name": "nbn-map-data-test" }],
+  "triggers": { "crons": ["40 17 * * *"] },
+  "ratelimits": [{ "name": "SEARCHES", "namespace_id": "4801", "simple": { "limit": 60, "period": 60 } }],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    // Old links arrive at "/" with a query, so the home page goes through the Worker. Everything else is a plain file first, and only comes to the Worker if there is no such file.
+    "run_worker_first": ["/", "/api/*", "/robots.txt"]
+  }
+}
