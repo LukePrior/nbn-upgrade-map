@@ -197,6 +197,31 @@ test("Back to a filtered suburb brings back the suburb and the filter, however s
   await until(() => text(p, "#lead"), /Has fibre/);
 });
 
+test("leaving a filtered suburb doesn't take the filter out of its address", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=fibre", { slow: { pattern: /nothing/, ms: 0 } });
+  await until(() => text(p, "#lead"), /Has fibre/);
+  await p.evaluate(() => {
+    window.saved = [];
+    const replace = history.replaceState;
+    history.replaceState = function (state, title, url) {
+      saved.push(url);
+      return replace.apply(this, arguments);
+    };
+  });
+  p.slow = { pattern: /\/data\/v3\/m\//, ms: 1500 };
+  await find(p, "broome wa");
+  await sleep(300);
+  await p.evaluate(() => engine.map.fire("moveend")); // the map can settle, and save its address, while the next suburb is loading
+  await name(p, /^Broome WA/);
+  await until(() => p.url(), /\/wa\/broome\/$/);
+  const lost = (await p.evaluate(() => saved)).filter(
+    (u) => /marrickville/.test(u) && !/only-status/.test(u),
+  );
+  assert.deepEqual(lost, []);
+  await p.evaluate(() => history.back());
+  await until(() => text(p, "#lead"), /Has fibre/);
+});
+
 test("a region's page doesn't pull the map back once it has been moved", async () => {
   const p = await visit("/nsw/sydney-inner-west/", { slow: { pattern: /areas\.\w+\.json/, ms: 4000 } });
   await p.waitForFunction(() => window.engine?.map?.loaded());

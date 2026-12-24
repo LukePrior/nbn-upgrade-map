@@ -12,6 +12,10 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)"),
   SITE = BETA ? location.origin + "/" : "https://nbn.lukeprior.com/",
   FEEDBACK = "https://github.com/LukePrior/nbn-upgrade-map/issues/485"; // linked on the beta address only
 
+// The address as it was when the page was opened or Back was pressed. The map keeps rewriting the real one, and could drop the filters before they were read.
+let arrived = location.search;
+addEventListener("popstate", () => (arrived = location.search), true);
+
 // ---- messages ----
 let toastTimer = 0;
 export function toast(text, action, label = "Try again") {
@@ -74,7 +78,8 @@ function toURL(s) {
     q.delete("suburb");
     q.delete("state");
   }
-  for (const [n, v] of Object.entries(app.filters?.query() || {})) q.set("only-" + n, v);
+  const only = leaving && leaving.key === k ? leaving.only : app.filters?.query();
+  for (const [n, v] of Object.entries(only || {})) q.set("only-" + n, v);
   const page = k && !area && hasPage(k);
   if (page) {
     q.delete("suburb");
@@ -91,6 +96,28 @@ const plain = (path) => {
   }
 };
 const nowhere = nbnPage.missing && plain(location.pathname); // this page's own address, if it is a made-up one
+/** The suburb an address of this site is about, as "NSW/marrickville". */
+function suburbIn(l) {
+  const q = new URLSearchParams(l.search),
+    path = plain(l.pathname);
+  if (q.get("suburb") && q.get("state"))
+    return q.get("state").toUpperCase() + "/" + q.get("suburb").toLowerCase();
+  const p = !areaPath(l) && path !== nowhere && path.match(/^\/([a-z]+)\/([a-z0-9'-]+)\/$/);
+  return p ? p[1].toUpperCase() + "/" + p[2] : null;
+}
+/** The filters of the suburb being left. Its address keeps them until the move is over, or Back would find it without. */
+let leaving = null,
+  moves = 0;
+function depart() {
+  const only = app.filters.query();
+  if (Object.keys(only).length) leaving = { key: app.filters.key, only }; // on a second move before the first is over, what the first one kept still counts
+  return ++moves;
+}
+function arrive(move) {
+  if (!leaving || move !== moves) return;
+  leaving = null;
+  history.replaceState(history.state, "", e.url());
+}
 function fromURL(l) {
   asked = l.href;
   const q = new URLSearchParams(l.search),
@@ -101,14 +128,7 @@ function fromURL(l) {
   win = q.get("view");
   fresh = !ok;
   link.all = q.has("all");
-  const path = plain(l.pathname);
-  const p = !areaPath(l) && path !== nowhere && path.match(/^\/([a-z]+)\/([a-z0-9'-]+)\/$/),
-    key =
-      q.get("suburb") && q.get("state")
-        ? q.get("state").toUpperCase() + "/" + q.get("suburb").toLowerCase()
-        : p
-          ? p[1].toUpperCase() + "/" + p[2]
-          : null;
+  const key = suburbIn(l);
   return {
     suburb: key,
     address: q.get("address"),
@@ -235,7 +255,7 @@ export var app = {
   },
   async go(key) {
     panel.clear();
-    app.dark();
+    const move = app.dark();
     if (e.selected) await e.select(null, { push: false });
     fresh = true;
     if (sheet.phone.matches) sheet.set(0);
@@ -243,10 +263,11 @@ export var app = {
       await e.open(key);
       if ($("results").hidden) $("name").focus({ preventScroll: true });
     } catch {}
+    arrive(move);
   },
   async building(a) {
     panel.clear();
-    app.dark();
+    const move = app.dark();
     if (e.selected) await e.select(null, { push: false });
     fresh = false;
     panel.busy(a.address.split(",")[0]);
@@ -256,10 +277,11 @@ export var app = {
       panel.clear();
       toast("Couldn't open that building. Check your connection.", () => app.building(a));
     }
+    arrive(move);
   },
   async address(a) {
     panel.clear();
-    app.dark();
+    const move = app.dark();
     if (e.selected) await e.select(null, { push: false });
     fresh = false;
     panel.busy(tidy(a.address));
@@ -270,6 +292,7 @@ export var app = {
       panel.clear();
       toast("Couldn't open that address. Check your connection.", () => app.address(a));
     }
+    arrive(move);
   },
   australia() {
     e.leave();
@@ -283,8 +306,10 @@ export var app = {
     map.easeTo({ center, zoom, duration: smooth() });
   },
   dark() {
+    const move = depart();
     app.filters.clear(true);
     panel.box.forget();
+    return move;
   },
   async window(name, push = true) {
     if (name === "news")
@@ -301,11 +326,13 @@ export var app = {
   },
   async area(a) {
     e.leave();
+    depart();
     panel.clear();
     app.filters.clear(true);
     if (e.selected) await e.select(null, { push: false });
     fresh = false;
     if (sheet.phone.matches) sheet.set(0);
+    leaving = null;
     history.pushState({ nbn: 1 }, "", e.url());
     panel.box.hold(a);
     history.replaceState({ nbn: 1 }, "", e.url());
@@ -441,7 +468,19 @@ setupSearch({
 
 // ---- windows, Back, and things that can wait ----
 let backs = 0;
+/** Filters go back on once the suburb the link is about has loaded, however long that takes. */
+function filtersBack(link, suburb) {
+  const me = ++backs,
+    began = Date.now();
+  if (link && suburb)
+    (async function again() {
+      if (me !== backs || app.filters.active || Date.now() - began > 30000) return;
+      const there = e.suburb(suburb) && e.here()?.key === suburb;
+      if (!there || !(await app.filters.restore(suburb, link))) setTimeout(again, 200);
+    })();
+}
 addEventListener("popstate", () => {
+  leaving = null;
   document.querySelectorAll("dialog[open]").forEach((d) => {
     d.dataset.quiet = "1";
     d.close();
@@ -455,15 +494,7 @@ addEventListener("popstate", () => {
     to = fromURL(location);
   app.filters.clear(true);
   if (to.date) panel.box.show("hist"); // a past date only makes sense beside its date
-  const me = ++backs,
-    began = Date.now();
-  // Filters go back on once the suburb the link is about has loaded, however long that takes
-  if (l && to.suburb)
-    (function again() {
-      if (me !== backs || app.filters.active || Date.now() - began > 30000) return;
-      if (e.suburb(to.suburb) && e.here()?.key === to.suburb) app.filters.restore(to.suburb, l);
-      else setTimeout(again, 200);
-    })();
+  filtersBack(l, to.suburb);
 });
 // Tabbing on from the fully open panel lands on the map behind it, so bring that into sight
 document.addEventListener("focusin", (ev) => {
@@ -482,7 +513,7 @@ addEventListener("keydown", (ev) => {
   else if (panel.box.tab === "hist") panel.box.show("up");
 });
 function asLink() {
-  const p = new URLSearchParams(location.search),
+  const p = new URLSearchParams(arrived),
     q = Object.fromEntries(["status", "date", "tech", "street"].map((k) => [k, p.get("only-" + k)]));
   return Object.values(q).some(Boolean) ? q : null;
 }
@@ -549,8 +580,10 @@ $("share").onclick = async () => {
 }
 // a link to a region waits for the list of areas
 {
-  const q = asLink();
-  if (q)
+  const q = asLink(),
+    suburb = suburbIn(location);
+  if (q && suburb) filtersBack(q, suburb);
+  else if (q)
     e.revealed.then(() => {
       const k = e.here()?.key;
       k && app.filters.restore(k, q);

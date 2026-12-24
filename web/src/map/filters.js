@@ -283,15 +283,17 @@ export function setupFilters(app) {
     query() {
       return f?.any ? Object.fromEntries(f.chosen.map((c) => [c.kind, String(c.value)])) : {};
     },
+    /** Says whether it worked: something else may have been chosen meanwhile. */
     async restore(k, q) {
       const want = Object.fromEntries(KINDS.filter((n) => q[n]).map((n) => [n, [q[n]]]));
-      if (!Object.keys(want).length) return;
+      if (!Object.keys(want).length) return true;
       const me = ++turn;
       try {
         const next = await load(k);
         if (me !== turn) return;
         swapTo(next, k, want);
         changed("fit");
+        return true;
       } catch {}
     },
   };
