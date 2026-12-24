@@ -473,6 +473,11 @@ def process_suburb(
         # however old the file is, its data is better than losing an address
         previous_addresses = [geojson.feature_to_address(feature) for feature in results["features"]]
         GNAF_PID_TO_PREVIOUS_ADDRESS = {address.gnaf_pid: address for address in previous_addresses}
+        # units with a locID of their own show that NBN lists the units of that building
+        shared = find_shared_loc_ids(previous_addresses)
+        for address in previous_addresses:
+            if (building := BUILDINGS.get(split_unit(address.name)[1])) and address.loc_id not in shared:
+                building.found += bool(address.loc_id) and address.name != building.name
         matches_rechecked = results.get("matches_rechecked")
         CHECK_MATCHES = recheck_matches or bool(matches_rechecked)
         RECHECK_MATCHES = recheck_matches and (
@@ -483,7 +488,6 @@ def process_suburb(
         if (datetime.now() - file_generated).days < MAX_LOC_CACHE_AGE_DAYS:
             GNAF_PID_TO_LOC = {address.gnaf_pid: address.loc_id for address in previous_addresses}
             # Cache FTTP addresses since they won't change (but in a recheck, the record may be another address's)
-            shared = find_shared_loc_ids(previous_addresses) if RECHECK_MATCHES else set()
             GNAF_PID_TO_FTTP_ADDRESS = {
                 address.gnaf_pid: address
                 for address in previous_addresses

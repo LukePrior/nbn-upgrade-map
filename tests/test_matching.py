@@ -206,3 +206,11 @@ def test_unit_is_searched_with_nbns_street_number(monkeypatch, ours, nbns):
     found = NBNApi().find_suggestion(f"UNIT 7, {ours} LOW ROAD COBURG 3058", (-37, 144), building)
     assert found["id"] == f"LOC-Unit 7 {nbns} Low"
     assert len(fake.sent) == 3
+
+
+def test_fewer_searches_when_nbn_lacks_the_units(monkeypatch):
+    fake = FakeSearch(monkeypatch, {"4 LOW ROAD COBURG 3058": ["4 Low"] + [f"Unit {n} 4 Low" for n in "ABCD"]})
+    building = Building("4 LOW ROAD COBURG 3058", (-37, 144), units=100)
+    for n in range(100):
+        assert NBNApi().find_suggestion(f"UNIT {n}, 4 LOW ROAD COBURG 3058", (-37, 144), building) is None
+    assert len(fake.sent) == 1 + 5 * 2 + 95

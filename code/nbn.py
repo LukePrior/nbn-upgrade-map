@@ -61,6 +61,9 @@ MAX_DISTANCE_OTHER_SUBURB = 500
 MAX_DISTANCE_LOT = 300
 # NBN's search returns at most this many suggestions
 MAX_SUGGESTIONS = 5
+# After this many units of a building were not found, and fewer were, the others are only searched for once each. NBN
+# lists none of the 379 sites of one caravan park, for example.
+MAX_THOROUGH_MISSES = 5
 
 
 def address_numbers(text: str) -> dict[str, set[str]]:
@@ -251,6 +254,7 @@ class Building:
         self.units = units  # how many units GNAF lists
         self.lock = threading.Lock()  # held during the search for the building
         self.searched = False
+        self.found = self.missed = 0  # how many of its units have their own NBN record, and how many don't
         self.complete = False  # True if suggestions has all of NBN's records for this building
         self.suggestions: dict[str, dict] = {}  # by locID
         self.details: dict[str, dict] = {}  # by locID: the NBN details of some of the suggestions
@@ -406,6 +410,17 @@ class NBNApi:
     def find_suggestion(
         self, address: str, position: tuple[float, float] | None, building: Building | None
     ) -> dict | None:
+        """Return the suggestion that matches the address, or None."""
+        match = self.search_for_match(address, position, building)
+        if building:
+            with building.lock:
+                building.found += bool(match)
+                building.missed += not match
+        return match
+
+    def search_for_match(
+        self, address: str, position: tuple[float, float] | None, building: Building | None
+    ) -> dict | None:
         """Search for the address, with as few requests as possible, and return the matching suggestion or None."""
         if building and building.units <= MAX_SUGGESTIONS:
             self.search_building(building)
@@ -429,6 +444,8 @@ class NBNApi:
                 building.add(suggestions)
                 if query == queries[0]:
                     self.search_building(building)
+                    if building.missed >= MAX_THOROUGH_MISSES and building.missed > building.found:
+                        break
                     queries[1:1] = building.renumber(query)
         return choose_suggestion(address, position, building.get_suggestions()) if building else None
 
