@@ -3,9 +3,6 @@ name: Update the site
 on:
   schedule:
     - cron: '35 1,7,13,19 * * *'
-  push: # until this is on main: runs from the branch, to try it out
-    branches: [feat/new-site]
-    paths: ['.github/workflows/site.yml', 'web/**']
   workflow_dispatch:
     inputs:
       force:
