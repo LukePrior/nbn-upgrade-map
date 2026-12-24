@@ -40,8 +40,8 @@ jobs:
           pip install -r code/requirements.txt
 
       - name: Run program
-        # Setting the repository variable RECHECK_MATCHES to true makes each suburb look up its doubtful matches again,
-        # once, when its turn comes. Delete the variable when every suburb has had its turn.
+        # Setting the repository variable RECHECK_MATCHES to true makes each suburb look up its doubtful matches again
+        # when its turn comes, unless that was done in the last 180 days. Delete the variable to stop.
         run: |
           python code/main.py -i -t 60 ${{ vars.RECHECK_MATCHES == 'true' && '--recheck-matches' || '' }}
 

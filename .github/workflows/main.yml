@@ -15,7 +15,7 @@ on:
       recheck_matches:
         type: boolean
         default: false
-        description: 'Look up addresses again if their NBN record is not an exact match (once per suburb)'
+        description: 'Look up addresses again if their NBN record is not an exact match (at most every 180 days)'
 
 jobs:
   suburb-check:
