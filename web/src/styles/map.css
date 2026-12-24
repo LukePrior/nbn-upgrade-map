@@ -233,6 +233,14 @@ h1:focus {
     bottom: 0;
   }
 }
+@media (max-width: 799px) {
+  /* a line of its own, clear of the map's credits */
+  #maker.beta {
+    flex-wrap: wrap-reverse;
+    max-width: 210px;
+    box-sizing: border-box;
+  }
+}
 .dragging #panel,
 .dragging #maker,
 .dragging .maplibregl-ctrl-bottom-right {
