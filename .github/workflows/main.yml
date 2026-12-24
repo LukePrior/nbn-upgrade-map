@@ -8,6 +8,10 @@ on:
       state:
         required: true
         description: 'State of suburb to check'
+      allow_loss:
+        type: boolean
+        default: false
+        description: 'Write the results even if many existing addresses would be removed'
 
 jobs:
   suburb-check:
@@ -33,7 +37,7 @@ jobs:
 
       - name: Run program
         run: |
-          python code/main.py --suburb "${{ github.event.inputs.suburb }}" --state "${{ github.event.inputs.state }}" -i
+          python code/main.py --suburb "${{ github.event.inputs.suburb }}" --state "${{ github.event.inputs.state }}" -i ${{ inputs.allow_loss && '--allow-loss' || '' }}
 
       - name: Commit changes
         uses: EndBug/add-and-commit@v9

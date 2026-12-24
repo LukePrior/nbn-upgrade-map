@@ -104,6 +104,18 @@ def update_suburb_in_all_suburbs(suburb: str, state: str) -> data.SuburbsByState
     return all_suburbs
 
 
+def defer_suburb(suburb: str, state: str):
+    """Send a suburb to the back of the processing queue without touching its results file.
+
+    The queue is ordered by processed_date. update_processed_dates() only ever moves that forward to the file's own
+    date, so the later date set here stays until the suburb is next processed."""
+    all_suburbs = read_all_suburbs()
+    found_suburb = next(s for s in all_suburbs[state.upper()] if s.name == suburb.title())
+    found_suburb.processed_date = datetime.now()
+    write_all_suburbs(all_suburbs)
+    update_progress()
+
+
 def _format_percent(numerator: int, denominator: int, default=100.0):
     """Format a percentage as a string."""
     return round(numerator / denominator * 100.0, 1) if denominator else default

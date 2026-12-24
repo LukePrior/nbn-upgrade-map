@@ -19,6 +19,7 @@ from db import AddressDB, add_db_arguments, connect_to_db
 from geojson import write_geojson_file
 from nbn import NBNApi
 from suburbs import (
+    defer_suburb,
     read_all_suburbs,
     update_processed_dates,
     update_suburb_in_all_suburbs,
@@ -40,6 +41,14 @@ MAX_LOC_CACHE_AGE_DAYS = 180
 MAX_FAILURE_RATE = 0.05
 MIN_FAILURES_TO_ABORT = 20
 
+# A suburb's results are not overwritten if that would remove more than this share of the addresses in its file:
+# - addresses that are still in the DB. Nothing should remove these, so a loss means a bug or a bad run (Dec 2026:
+#   11,000 addresses vanished from Reservoir in one run). 5% means any loss at all in a suburb of under 20 addresses.
+# - addresses that are no longer in the DB. G-NAF retires addresses and moves suburb boundaries (the Nov 2026 release
+#   removed over 10% of 409 suburbs, and over half of 12), so only a loss of most of the suburb is suspicious.
+MAX_LOST_IN_DB = 0.05
+MAX_LOST_NOT_IN_DB = 0.5
+
 
 class NBNApiUnavailableError(Exception):
     """Too many NBN API lookups failed for a suburb; its results should not be written."""
@@ -51,6 +60,7 @@ class FailureTracker:
     def __init__(self):
         self.attempts = 0
         self.failures = 0
+        self._tripped = False
         self._lock = Lock()
 
     def record(self, failed: bool):
@@ -58,9 +68,15 @@ class FailureTracker:
             self.attempts += 1
             if failed:
                 self.failures += 1
+            if self.failures >= MIN_FAILURES_TO_ABORT and self.failures > self.attempts * MAX_FAILURE_RATE:
+                self._tripped = True
 
     def too_many_failures(self) -> bool:
-        return self.failures >= MIN_FAILURES_TO_ABORT and self.failures > self.attempts * MAX_FAILURE_RATE
+        """Return True once the failure rate has been too high, even if it has since dropped.
+
+        Addresses are skipped while this is True, so it must not go back to False: requests already in flight could then
+        bring the rate back under the limit, and the suburb was written without the skipped addresses (Dec 2026)."""
+        return self._tripped
 
 
 def copy_nbn_fields(source: Address, target: Address):
@@ -157,18 +173,20 @@ def get_address(nbn: NBNApi, address: Address, get_status=True, failures: Failur
             address.target_eligibility_quarter = address_detail.get("targetEligibilityQuarter")
     except requests.exceptions.RequestException as err:
         # 404 means NBN does not know this location: an answer about the address, not an API outage, so it must not
-        # count towards abandoning the suburb. Keep what we knew before, as for other failures.
+        # count towards abandoning the suburb.
         failed = not is_not_found(err)
-        # network/TLS/HTTP failure: this says nothing about the address itself, so keep what we knew before
-        # (an address with no tech/upgrade is left out of the results file, i.e. it would be deleted)
         logging.warning("Error fetching NBN data for %s: %s", address.name, err)
-        if previous_address := GNAF_PID_TO_PREVIOUS_ADDRESS.get(address.gnaf_pid):
-            copy_nbn_fields(previous_address, address)
     except ValueError as err:
         logging.warning("Error fetching NBN data for %s: %s", address.name, err)
     except Exception:
         # gobble all exceptions so we can continue processing!
         logging.warning(traceback.format_exc())
+
+    # An address with no tech/upgrade is left out of the results file, i.e. it would be deleted. Whether the lookup
+    # failed or NBN's search simply found nothing for this address, keep what we knew before.
+    if not (address.tech and address.upgrade):
+        if previous_address := GNAF_PID_TO_PREVIOUS_ADDRESS.get(address.gnaf_pid):
+            copy_nbn_fields(previous_address, address)
 
     if failures is not None:
         failures.record(failed)
@@ -234,38 +252,54 @@ def remove_duplicate_addresses(addresses: AddressList) -> AddressList:
     return output
 
 
+def find_excessive_loss(previous: AddressList, db_addresses: AddressList, addresses: AddressList) -> str | None:
+    """Return a description of the problem if writing these addresses would lose too many of the previous ones."""
+    written = [a for a in addresses if a.tech and a.upgrade]
+    written_pids = {a.gnaf_pid for a in written}
+    written_names = {a.name for a in written}  # one G-NAF address can have several gnaf_pids, only one of which is kept
+    lost = [a for a in previous if a.gnaf_pid not in written_pids and a.name not in written_names]
+    db_pids = {a.gnaf_pid for a in db_addresses}
+    lost_in_db = sum(a.gnaf_pid in db_pids for a in lost)
+    lost_not_in_db = len(lost) - lost_in_db
+    if lost_in_db > len(previous) * MAX_LOST_IN_DB:
+        return f"{lost_in_db} of {len(previous)} addresses would be lost although they are still in the DB"
+    if lost_not_in_db > len(previous) * MAX_LOST_NOT_IN_DB:
+        return f"{lost_not_in_db} of {len(previous)} addresses would be lost because they are not in the DB"
+    return None
+
+
 def process_suburb(
     db: AddressDB,
     state: str,
     suburb: str,
     max_threads: int = 10,
     progress_bar: bool = False,
+    allow_loss: bool = False,
 ):
-    """Query the DB for addresses, augment them with upgrade+tech details, and write the results to a file."""
+    """Query the DB for addresses, augment them with upgrade+tech details, and write the results to a file.
+
+    With allow_loss=True the results are written even if many existing addresses would be removed."""
     # get addresses from DB
     logging.info("Fetching all addresses for %s, %s", suburb.title(), state)
     db_addresses = db.get_addresses(suburb, state)
     db_addresses.sort(key=lambda k: k.name)
     logging.info("Fetched %d addresses from database", len(db_addresses))
 
-    # if the output file exists already the use it to cache locid lookup
+    # if the output file exists already then use it to cache locid lookup
     global GNAF_PID_TO_LOC, GNAF_PID_TO_FTTP_ADDRESS, GNAF_PID_TO_PREVIOUS_ADDRESS
+    GNAF_PID_TO_LOC, GNAF_PID_TO_FTTP_ADDRESS, GNAF_PID_TO_PREVIOUS_ADDRESS = {}, {}, {}
+    previous_addresses = []
     if results := geojson.read_geojson_file(suburb, state):
+        logging.info("Loaded %d addresses from output file", len(results["features"]))
+        # however old the file is, its data is better than losing an address
+        previous_addresses = [geojson.feature_to_address(feature) for feature in results["features"]]
+        GNAF_PID_TO_PREVIOUS_ADDRESS = {address.gnaf_pid: address for address in previous_addresses}
         file_generated = datetime.fromisoformat(results["generated"])
         if (datetime.now() - file_generated).days < MAX_LOC_CACHE_AGE_DAYS:
-            logging.info("Loaded %d addresses from output file", len(results["features"]))
-            GNAF_PID_TO_LOC = {
-                feature["properties"]["gnaf_pid"]: feature["properties"]["locID"] for feature in results["features"]
-            }
-            GNAF_PID_TO_PREVIOUS_ADDRESS = {
-                feature["properties"]["gnaf_pid"]: geojson.feature_to_address(feature)
-                for feature in results["features"]
-            }
+            GNAF_PID_TO_LOC = {address.gnaf_pid: address.loc_id for address in previous_addresses}
             # Cache FTTP addresses since they won't change
             GNAF_PID_TO_FTTP_ADDRESS = {
-                gnaf_pid: address
-                for gnaf_pid, address in GNAF_PID_TO_PREVIOUS_ADDRESS.items()
-                if address.tech == "FTTP"
+                address.gnaf_pid: address for address in previous_addresses if address.tech == "FTTP"
             }
             if GNAF_PID_TO_FTTP_ADDRESS:
                 logging.info("Cached %d FTTP addresses (will skip rechecking)", len(GNAF_PID_TO_FTTP_ADDRESS))
@@ -283,6 +317,15 @@ def process_suburb(
     ]
     loc_tally = Counter(types)
     logging.info("Location ID types: %s", dict(loc_tally))
+
+    if problem := find_excessive_loss(previous_addresses, db_addresses, addresses):
+        if not allow_loss:
+            # Keep the existing file, but send the suburb to the back of the queue: it is the oldest, so otherwise every
+            # run would pick it again and no other suburb would ever be updated.
+            logging.error("Not writing results for %s, %s: %s (--allow-loss overrides)", suburb.title(), state, problem)
+            defer_suburb(suburb, state)
+            return
+        logging.warning("Writing results for %s, %s anyway: %s", suburb.title(), state, problem)
 
     write_geojson_file(suburb, state, addresses)
     update_suburb_in_all_suburbs(suburb, state)
@@ -305,8 +348,15 @@ def main():
     )
     parser.add_argument("--progress", help="Show a progress bar", action=argparse.BooleanOptionalAction)
     parser.add_argument("-t", "--time", help="When on auto mode for how many minutes to process suburbs", type=int)
+    parser.add_argument(
+        "--allow-loss",
+        help="Write the results even if many existing addresses would be removed (only with --suburb and --state)",
+        action="store_true",
+    )
     add_db_arguments(parser)
     args = parser.parse_args()
+    if args.allow_loss and not (args.suburb and args.state):
+        parser.error("--allow-loss needs --suburb and --state")
 
     update_processed_dates()
 
@@ -321,7 +371,7 @@ def main():
             elapsed_seconds = timedelta(seconds=round((datetime.now() - start_time).total_seconds()))
             logging.info("Time elapsed: %s/%s", elapsed_seconds, runtime)
         try:
-            process_suburb(db, state, suburb, args.threads, progress_bar=args.progress)
+            process_suburb(db, state, suburb, args.threads, progress_bar=args.progress, allow_loss=args.allow_loss)
         except NBNApiUnavailableError as err:
             # leave this suburb's existing results untouched and stop: the next run will retry it (it is still the
             # oldest), and suburbs already completed in this run are kept (they are written as they finish)
