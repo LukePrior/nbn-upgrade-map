@@ -40,10 +40,10 @@ jobs:
           pip install -r code/requirements.txt
 
       - name: Run program
-        # Setting the repository variable RECHECK_MATCHES to true makes each suburb look up its doubtful matches again
-        # when its turn comes, unless that was done in the last 180 days. Delete the variable to stop.
+        # Each suburb looks up its doubtful matches again when its turn comes, unless that was done in the last 180 days.
+        # Set the repository variable RECHECK_MATCHES to false to stop.
         run: |
-          python code/main.py -i -t 60 ${{ vars.RECHECK_MATCHES == 'true' && '--recheck-matches' || '' }}
+          python code/main.py -i -t 60 ${{ vars.RECHECK_MATCHES != 'false' && '--recheck-matches' || '' }}
 
       - name: Generate Sitemap
         run: |
