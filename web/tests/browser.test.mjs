@@ -571,3 +571,11 @@ test("a browser that can't draw the map still shows the figures", async () => {
   });
   assert.ok(wide <= 0 && tall > 0, "the page scrolls down, not sideways");
 });
+
+test("a map that didn't download says so and offers another try, with the figures", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=coming", {
+    before: () => Object.defineProperty(window, "maplibregl", { get() {}, set() {} }),
+  });
+  await until(() => text(p, "#veil"), /map didn't load.*Try again$/);
+  assert.match(await p.$eval("#lead", (l) => getComputedStyle(l).visibility + l.innerText), /^visible\d+%/);
+});

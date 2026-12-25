@@ -163,12 +163,17 @@ try {
 } catch (x) {
   console.error(x);
   document.documentElement.classList.add("nomap");
-  veil(
-    "This browser can't draw the map. It may be out of date, or have graphics acceleration turned off in its settings. The figures are below, and you can check one address on NBN Co's own site.",
-  );
-  $("veil").append(
-    h("a", { href: "https://www.nbnco.com.au/check-address", cls: "btn main" }, "NBN Co address check"),
-  );
+  document.documentElement.classList.remove("wait"); // the page's own figures are all there will be
+  if (!window.maplibregl)
+    veil("The map didn't load. Check your connection. The figures are below.", () => location.reload());
+  else {
+    veil(
+      "This browser can't draw the map. It may be out of date, or have graphics acceleration turned off in its settings. The figures are below, and you can check one address on NBN Co's own site.",
+    );
+    $("veil").append(
+      h("a", { href: "https://www.nbnco.com.au/check-address", cls: "btn main" }, "NBN Co address check"),
+    );
+  }
   throw x;
 }
 const map = e.map;
