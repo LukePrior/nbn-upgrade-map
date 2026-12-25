@@ -51,7 +51,9 @@ async function until(read, ok, ms = 12000) {
   const end = Date.now() + ms;
   let last;
   do {
-    last = await read();
+    last = await Promise.resolve(read()).catch((e) => {
+      if (!/context was destroyed/.test(e.message)) throw e; // Back was loading a page just then
+    });
     if (ok instanceof RegExp ? ok.test(last) : ok(last)) return last;
     await sleep(100);
   } while (Date.now() < end);
@@ -255,6 +257,15 @@ test("Back to a past date shows History, not old figures as today's", async () =
   await p.goBack().catch(() => {});
   await sleep(1500);
   if (/date=/.test(p.url())) assert.equal(await text(p, "#tabs [aria-selected=true]"), "History");
+});
+
+test("a street that runs into the next suburb keeps its own suburb in the address", async () => {
+  const p = await visit("/nsw/newtown/?only-street=King+Street");
+  const full = await until(() => text(p, "#lead"), /addresses: King Street/);
+  await sleep(1500);
+  assert.equal(new URL(p.url()).pathname, "/nsw/newtown/");
+  await p.reload();
+  assert.equal(await until(() => text(p, "#lead"), /addresses: King Street/), full);
 });
 
 test("Back to a filtered suburb brings back the suburb and the filter, however slow", async () => {
