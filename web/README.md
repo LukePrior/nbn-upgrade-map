@@ -66,4 +66,4 @@ If a run stops because "far more changed than usual" and that's right (the first
 
 It needs the secrets `CLOUDFLARE_SITE_TOKEN` (Workers Scripts: edit, Workers R2 Storage: edit) and `CLOUDFLARE_ACCOUNT_ID`.
 
-Share pictures are made by hand now and then: `node scripts/pictures.mjs <site> <folder> <paths.json>`, then upload the folder to `v3/share/` in the bucket. A page without one uses `og.png`.
+Share pictures are remade after each update where the figure in them has changed, at most 30 a run (`data/share.mjs`; `state/pictures.json` in the bucket remembers what each one says). They can't fail an update: if none can be made, that opens an issue of its own. To redo them all after changing how they look, delete `state/pictures.json`; that takes about ten days. A page without a picture uses `og.png`.
