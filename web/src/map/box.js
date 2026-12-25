@@ -2,10 +2,10 @@
 import { DATA, named as fileName } from "../engine/first.js";
 import { STATUS, statusRows } from "../engine/modes.js";
 import { $, h, fmt, big, brief, pct, day, homes, sum, swatch, STATES } from "./util.js";
+import { NONE as LINES, noneBy, SHORT, short, TECH } from "../lib/box.js";
 import { bar, announce, quarterName } from "./panel.js";
 import { nameView, allAreas, findAreas } from "./region.js";
-import { TECH, shortDate } from "./filters.js";
-const SHORT = { ready: "Can order now", none: "None planned yet", unknown: "Don't know" };
+import { shortDate } from "./filters.js";
 const QUARTERS = { Mar: 1, Jun: 2, Sep: 3, Dec: 4 },
   when = (q) => (q === "built" ? 0 : q === "none" ? 1e9 : +q.slice(4) * 4 + QUARTERS[q.slice(0, 3)]),
   have = (c) => c[0] + c[1];
@@ -160,9 +160,6 @@ export function setupBox(app, parts) {
   const picked = () =>
     ctx.s && app.filters.key === ctx.s.key ? app.filters.chosen.map((c) => c.label).join(", ") : "";
 
-  const short = (n) =>
-    n >= 1e6 ? (n / 1e6).toFixed(1) + "m" : n >= 1e5 ? Math.round(n / 1e3) + "k" : fmt(n);
-
   // ---- rows: the colour key, the counts and the filters, all in one ----
   const made = new Map();
   function rowsOf(items) {
@@ -236,32 +233,25 @@ export function setupBox(app, parts) {
     }
     return out;
   }
-  const NONE = ["hfc", "fttc", "fttn", "wireless", "satellite"],
+  const NONE = LINES.map((l) => l[0]),
     TINT = Object.fromEntries(
       NONE.map((id) => [id.toUpperCase(), MODES.fibre.rows.find((r) => r.id === id)]),
     );
   TINT.FTTB = TINT.FTTN;
   const key5 = () => {
-    const l = NONE.map((id, i) => [id, ctx.r.counts[5 + i]])
-      .filter((x) => x[1])
-      .sort((a, b) => b[1] - a[1]);
+    const l = noneBy(ctx.r.counts);
     return l.length
       ? [
           h("h2", { cls: "group" }, "No fibre planned yet, connected by"),
           h(
             "div",
             { cls: "cells2" },
-            l.map(([id, n]) =>
+            l.map(({ id, label, count }) =>
               h(
                 "div",
                 { cls: "opt" },
-                h(
-                  "span",
-                  {},
-                  swatch(TINT[id.toUpperCase()]),
-                  id === "fttn" ? "FTTN/FTTB" : TECH[id.toUpperCase()],
-                ),
-                h("b", {}, short(n)),
+                h("span", {}, swatch(TINT[id.toUpperCase()]), label),
+                h("b", {}, short(count)),
               ),
             ),
           ),
@@ -566,7 +556,13 @@ export function setupBox(app, parts) {
     body.setAttribute("aria-labelledby", "tab-" + tab);
     if (had) $("tab-" + tab)?.focus({ preventScroll: true });
   }
+  // The page arrives with its tabs in place. One tapped before there's anything to show opens as soon as there is.
+  let early = null;
+  $("tabs").addEventListener("click", (ev) => {
+    if (!ctx) early = ev.target.id.slice(4);
+  });
   $("tabs").addEventListener("keydown", (ev) => {
+    if (!ctx) return;
     const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
     if (!d) return;
     ev.preventDefault();
@@ -685,6 +681,11 @@ export function setupBox(app, parts) {
           `${pct(have(s.counts), s.total)} of ${homes(s.total)} in ${s.name} ${s.state} have full fibre or can order it. See each address, its upgrade status and NBN's target date. Checked ${day(s.date)}.`,
         );
       } else app.title(null);
+    }
+    if (early) {
+      const id = early;
+      early = null;
+      pick(id, true);
     }
   }
   async function history() {

@@ -15,6 +15,7 @@ const islands = withPage.filter((s) => s.state === "OT"); // in no state, so no 
   path="/"
   heading="Australia"
   counts={sums.all}
+  second="States"
 >
   <p>{fmt(suburbs.length)} suburbs and {total} addresses, checked with NBN every few weeks.</p>
   <p>{states.map((a, i) => <Fragment>{i ? ", " : ""}<a href={a.path}>{nameOf(a)}</a> {pct(share(countsOf(a.list)))}</Fragment>)}.</p>

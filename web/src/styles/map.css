@@ -763,8 +763,11 @@ select.field:hover {
 #words:empty {
   display: none;
 }
-#report:not(:empty) + #words {
-  display: none;
+/* The summary is for search engines and for browsers that can't draw the map: shown at first, it would jump when the app takes over */
+@media (scripting: enabled) {
+  html:not(.nomap) #words {
+    display: none;
+  }
 }
 #pop {
   position: absolute;
@@ -1422,6 +1425,6 @@ div.opt:hover {
   margin: 0 auto;
   padding: 16px;
 }
-.nomap #report :is(p, h3) {
+.nomap #words :is(p, h3) {
   margin-top: 14px;
 }

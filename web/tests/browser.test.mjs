@@ -62,6 +62,8 @@ const tab = (page, label) =>
     (l) => [...document.querySelectorAll("#tabs button")].find((b) => b.innerText.trim() === l).click(),
     label,
   );
+/** The page arrives with its tabs and rows in place. This waits until the app has replaced them with working ones. */
+const drawn = (page) => page.waitForSelector("#tabs[data-k]");
 const find = async (page, words) => {
   await page.click("#q", { clickCount: 3 });
   await page.type("#q", words);
@@ -77,7 +79,7 @@ const row = (page, label) =>
 test("a suburb page opens on its suburb, with the same headline on every tab", async () => {
   const p = await visit("/act/kambah/");
   await name(p, /^Kambah ACT/);
-  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  await drawn(p);
   const lead = await text(p, "#lead");
   assert.match(lead, /^\d+% have or can order fibre$/);
   for (const t of ["Streets", "History", "Overview"]) {
@@ -105,7 +107,7 @@ test("Australia's figures are for all of it on any screen", async () => {
     [1280, 800],
   ]) {
     const p = await visit("/", { width, height });
-    await p.waitForFunction(() => document.querySelector("#rows").children.length > 4);
+    await drawn(p);
     await sleep(500);
     seen.push([await text(p, "#lead"), await text(p, "#rows b")].join());
   }
@@ -127,9 +129,39 @@ test("a region adds up its suburbs, says what it is part of, and links up to Aus
   assert.deepEqual(names, ["Greater Sydney", "New South Wales", "Australia"]);
 });
 
+test("the box doesn't change when the app takes over from the page", async () => {
+  // components/Box.astro and map/box.js each write it out: change one and this says so
+  const look = (p) =>
+    p.evaluate(() => ({
+      height: document.querySelector("#panel").offsetHeight,
+      bar: [...document.querySelectorAll("#bar i")].map((i) => i.offsetWidth).join(),
+      ...Object.fromEntries(
+        ["tabs", "ramp", "rows", "report"].map((id) => [id, document.getElementById(id).innerText]),
+      ),
+    }));
+  for (const path of ["/", "/nsw/greater-sydney/", "/nsw/marrickville/"]) {
+    const p = await visit(path, { slow: { pattern: /\/data\/v3\//, ms: 1500 } });
+    const first = await look(p);
+    assert.equal(await p.$("#tabs[data-k]"), null, "the app was quicker than this test");
+    await drawn(p);
+    await until(
+      async () => JSON.stringify(await look(p)) === JSON.stringify(first),
+      (same) => same,
+      8000,
+    ).catch(async () => assert.deepEqual(await look(p), first, path));
+  }
+});
+
+test("a tab tapped before the app is ready opens once it is", async () => {
+  const p = await visit("/nsw/marrickville/", { slow: { pattern: /maplibre|\/data\/v3\//, ms: 1500 } });
+  await tab(p, "Streets");
+  await p.waitForSelector("#report .item");
+  assert.equal(await text(p, "#tabs [aria-selected=true]"), "Streets");
+});
+
 test("clicking a suburb's shape opens it", async () => {
   const p = await visit("/");
-  await p.waitForFunction(() => document.querySelector("#rows").children.length > 4);
+  await drawn(p);
   await p.evaluate(() => engine.map.jumpTo({ center: [151.15, -33.9], zoom: 10.3 }));
   await sleep(1500);
   await p.mouse.click(800, 400);
@@ -189,7 +221,7 @@ test("Back to a past date shows History, not old figures as today's", async () =
 
 test("Back to a filtered suburb brings back the suburb and the filter, however slow", async () => {
   const p = await visit("/nsw/marrickville/", { slow: { pattern: /nothing/, ms: 0 } });
-  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  await drawn(p);
   await sleep(500);
   await row(p, "Has fibre");
   await until(() => p.url(), /only-status=fibre/);
@@ -264,7 +296,7 @@ test("What's new can be opened from About", async () => {
 
 test("closing a card goes back to what opened it", async () => {
   const p = await visit("/nsw/marrickville/");
-  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  await drawn(p);
   await tab(p, "Streets");
   await p.waitForSelector("#report .item");
   await p.focus("#report .item");
@@ -379,7 +411,7 @@ test("a region or Australia isn't taken over by what was still loading", async (
       }),
   ]) {
     const p = await visit("/", { slow });
-    await p.waitForFunction(() => document.querySelector("#rows").children.length > 4);
+    await drawn(p);
     await p.evaluate(start);
     await sleep(500);
     await find(p, "greater sydney");
@@ -410,7 +442,7 @@ test("on a phone, choosing a street shows all of it above the panel", async () =
     [320, 568],
   ]) {
     const p = await visit("/nsw/marrickville/", { width, height });
-    await p.waitForFunction(() => document.querySelector("#rows").children.length);
+    await drawn(p);
     await tab(p, "Streets");
     await p.waitForSelector("#report .item");
     await p.click("#report .item");
@@ -430,7 +462,7 @@ test("on a phone, choosing a street shows all of it above the panel", async () =
 
 test("Escape goes back to what opened the card", async () => {
   const p = await visit("/nsw/marrickville/");
-  await p.waitForFunction(() => document.querySelector("#rows").children.length);
+  await drawn(p);
   await tab(p, "Streets");
   await p.waitForSelector("#report .item");
   await p.click("#report .item");
@@ -449,7 +481,7 @@ test("a browser that can't draw the map still shows the figures", async () => {
   const p = await visit("/nsw/marrickville/", { nogl: true, width: 390, height: 844 });
   await until(() => text(p, "#veil"), /can't draw the map/);
   assert.match(await text(p, "#lead"), /have or can order fibre/);
-  assert.match(await text(p, "#report"), /Biggest streets/);
+  assert.match(await text(p, "#words"), /Biggest streets/);
   const [wide, tall] = await p.evaluate(() => {
     scrollTo(0, 1e6);
     return [document.documentElement.scrollWidth - innerWidth, scrollY];
