@@ -37,6 +37,12 @@ const launch = () =>
     ],
   });
 
+// Just after an update the site can still give out the old page for a moment. Its picture would count as up to date
+const built = (place) => {
+  const file = `dist${place}index.html`;
+  return fs.existsSync(file) && /og:image:alt" content="([^"]*)"/.exec(fs.readFileSync(file, "utf8"))?.[1];
+};
+
 async function picture(page, place) {
   await page.goto(site + place, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(
@@ -47,6 +53,12 @@ async function picture(page, place) {
       !(nbnPage.area && document.querySelector("#lead").textContent.includes("in view")),
     { timeout: 20000, polling: 100 },
   );
+  const says = await page.$eval(
+      "#lead",
+      (l) => `: ${l.querySelector("b").textContent} ${l.querySelector("span").textContent}`,
+    ),
+    want = built(place);
+  if (want && !want.endsWith(says)) throw new Error(`says "${says.slice(2)}", not what was built`);
   await page.addStyleTag({ content: CSS });
   await page.evaluate(() => {
     const card = document.createElement("div"),
