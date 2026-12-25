@@ -1,7 +1,7 @@
 // The History tab: how far fibre has got at each date since 2023, with any date beside today. Loaded when first opened.
 import { DATA, named as fileName } from "../engine/first.js";
 import { STATUS, statusRows } from "../engine/modes.js";
-import { h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
+import { fmt, h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
 const pct = (n, t) => share(n, t).replace("under ", "<").replace("over ", ">"),
   month = (d) => new Date(d + "T00:00").toLocaleDateString("en-AU", { month: "short", year: "numeric" }),
   GAP = 120 * 864e5,
@@ -14,14 +14,6 @@ export const steady = (l) => {
     const near = t.slice(Math.max(0, i - 4), i + 5).sort((a, b) => a - b);
     return t[i] && (i === l.length - 1 || t[i] >= 0.85 * near[near.length >> 1]);
   });
-};
-const SAYS = {
-  fibre: "have fibre",
-  ready: "can order fibre",
-  coming: "have fibre coming",
-  apartment: "are in a building that can apply",
-  none: "have no fibre planned yet",
-  unknown: "are unknown to us",
 };
 export function setupHistory(app, head) {
   const { e, MODES } = app,
@@ -231,47 +223,36 @@ export function setupHistory(app, head) {
         .filter(real)
         .map(line),
     );
-    // homes picked by status: the headline says how many had it then
+    // The same headline as on the other tabs: with choices, how many addresses they leave. The table compares then with now.
     const s = ctx.s,
-      r = ctx.r,
-      pick =
-        ctx.list && !ctx.whole
-          ? app.filters.chosen.find((c) => c.kind === "status" || c.kind === "date")
-          : null,
-      about = pick
-        ? Math.max(
-            0,
-            F.rows.findIndex((x) => x.id === (pick.kind === "date" ? "coming" : pick.value)),
-          )
-        : 0,
-      has = (q) => (q.kinds ? share(q.kinds[about], sum(q.kinds)) : share(q.techs[0], sum(q.techs)));
-    // Otherwise it says the same as on the other tabs, and the table compares then with now.
-    const chosen = ctx.list && !ctx.whole,
-      say =
-        !pick && now.kinds
-          ? "have or can order fibre"
-          : `${SAYS[F.rows[about].id]}, ${has(p) === has(now) ? "the same as" : has(p) + " in"} ${month(p.date)}`;
-    let rows = ctx.rows,
-      total = ctx.total;
-    if (chosen) {
+      n = ctx.list && !ctx.whole ? ctx.list.length : 0,
+      kinds = app.filters.chosen.map((c) => c.kind),
+      road = kinds.includes("street") && !kinds.includes("status") && !kinds.includes("date"),
+      fibre = now.kinds ? share(now.kinds[0] + now.kinds[1], sum(now.kinds)) : share(now.techs[0], z),
+      say = now.kinds ? "have or can order fibre" : "have fibre";
+    let rows = ctx.rows;
+    if (n) {
       const c = new Array(11).fill(0);
       for (const a of ctx.list) c[a.kind]++;
       rows = statusRows(c);
-      total = ctx.list.length;
     }
+    const [big, text, picked] =
+      n && !road
+        ? [fmt(n), `of ${homes(ctx.total)}`, ctx.picked()]
+        : n
+          ? [fibre, `${homes(n)}: ${ctx.picked()}`, say]
+          : ctx.whole
+            ? [fibre, `All of ${s.name}`, say]
+            : [fibre, `${!s && ctx.r.level !== "country" && !ctx.r.held ? "of the whole area " : ""}${say}`];
     head(
-      s ? s.name : r.name,
+      s ? s.name : ctx.r.name,
       s ? `${s.state} ${s.postcode || ""}` : null,
-      !pick && now.kinds ? share(now.kinds[0] + now.kinds[1], sum(now.kinds)) : has(now),
-      chosen
-        ? `${homes(total)}: ${ctx.picked()}`
-        : ctx.whole
-          ? `All of ${s.name}`
-          : `${!s && r.level !== "country" && !r.held ? "of the whole area " : ""}${say}`,
+      big,
+      text,
       rows,
-      total,
-      undefined,
-      chosen || ctx.whole ? say : "",
+      n && road ? n : ctx.total,
+      n || undefined,
+      picked,
     );
     if (move && follows(ctx)) send(last ? null : p.date);
   }
