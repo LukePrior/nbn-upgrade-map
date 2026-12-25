@@ -68,6 +68,29 @@ jobs:
         run: node data/publish.mjs "$RUNNER_TEMP/state" "$RUNNER_TEMP/data"
 
       # The update is done. Nothing below can fail it, and what isn't finished in time is left for the next run
+      # One copy of the data a day, for the browser tests on pull requests (web.yml). GitHub deletes those nobody has used for a week
+      - name: Pick out the data to keep
+        id: keep
+        continue-on-error: true
+        run: |
+          mkdir web/.data && cp -al "$RUNNER_TEMP/data/v3" "$RUNNER_TEMP/data/facts.json" web/.data
+          echo "key=site-data-$(date -u +%F)-${{ hashFiles('web/data/*.py', 'web/data/*.mjs', 'web/src/engine/format.js') }}" >> "$GITHUB_OUTPUT"
+      - name: See if it's kept already
+        id: kept
+        if: steps.keep.outputs.key
+        continue-on-error: true
+        uses: actions/cache/restore@v6
+        with:
+          path: web/.data
+          key: ${{ steps.keep.outputs.key }}
+          lookup-only: true
+      - name: Keep it
+        if: steps.keep.outputs.key && steps.kept.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: web/.data
+          key: ${{ steps.keep.outputs.key }}
       - name: See which share pictures are out of date
         id: due
         continue-on-error: true
@@ -94,9 +117,36 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node data/share.mjs save "$RUNNER_TEMP/pictures"
 
+  # A few of the browser tests, on what was just published. Tried twice, as a slow moment online isn't worth an issue
+  live:
+    needs: site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: web
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - name: Test the live site
+        working-directory: web
+        env:
+          SITE: ${{ vars.SITE_CHECK || 'https://nbn.lukeprior.com' }}
+          CHROME: /usr/bin/google-chrome
+          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+          TESTS: ^(a suburb page opens|search. names|searching for Australia|leaving a filtered suburb|History says which date)
+        run: |
+          try() { node --test --test-force-exit --test-timeout=60000 --test-name-pattern="$TESTS" tests/browser.test.mjs; }
+          try || { sleep 30; try; }
+
   # Its own job, so that nothing the update runs can write issues. One issue of each kind is enough: it says nothing more until that's closed.
   report:
-    needs: site
+    needs: [site, live]
     if: ${{ failure() || needs.site.outputs.pictures == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -107,7 +157,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TITLE: ${{ needs.site.result == 'failure' && 'The site didn''t update' || 'Share pictures aren''t being made' }}
+          TITLE: ${{ needs.site.result == 'failure' && 'The site didn''t update' || needs.live.result == 'failure' && 'The live site fails a test' || 'Share pictures aren''t being made' }}
         run: |
           open=$(gh api --paginate "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" --jq '.[] | select(.title == env.TITLE) | .number')
           [ -n "$open" ] && { echo "already open: $open"; exit 0; }

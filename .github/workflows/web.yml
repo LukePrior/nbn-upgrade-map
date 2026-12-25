@@ -40,3 +40,44 @@ jobs:
         run: |
           pip install -r data/requirements.txt pytest
           python -m pytest -q tests/test_data.py
+
+  # The whole site with the real data, in a real browser. The data is what the site was last published with (site.yml keeps a copy
+  # each day), so a change to how it's made is only covered by the tests above.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !results
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Fetch the latest data
+        uses: actions/cache/restore@v6
+        with:
+          path: web/.data
+          key: site-data-latest # never saved, so always the newest of the ones below
+          restore-keys: site-data-
+          fail-on-cache-miss: true
+      - run: npm ci
+      - name: Build
+        run: node scripts/build.mjs
+        env:
+          NBN_DATA: .data
+      - name: Test
+        run: |
+          node scripts/preview.mjs 8600 &
+          node --test --test-force-exit --test-timeout=60000 tests/browser.test.mjs
+        env:
+          NBN_DATA: .data
+          CHROME: /usr/bin/google-chrome
+          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader # GitHub's computers have no graphics card
