@@ -749,6 +749,9 @@ export function setupBox(app, parts) {
     loadAll,
     forget,
     keep,
+    get kept() {
+      return kept;
+    },
     /** The filter in the link has been dealt with. If it matched nothing, that means the normal figures. */
     unfiltered() {
       filtering = false;

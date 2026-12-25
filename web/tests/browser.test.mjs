@@ -322,6 +322,10 @@ test("a street that runs into the next suburb keeps its own suburb in the addres
   assert.equal(new URL(p.url()).pathname, "/nsw/newtown/");
   await p.reload();
   assert.equal(await until(() => text(p, "#lead"), /addresses: King Street/), full);
+  await p.click("#unlight");
+  await until(() => text(p, "#lead"), /^\d+% have or can order fibre$/);
+  await sleep(700);
+  assert.equal(new URL(p.url()).pathname, "/nsw/newtown/");
 });
 
 test("History says which date it's on, and doesn't pass its figures off as another date's", async () => {
@@ -342,6 +346,27 @@ test("History says which date it's on, and doesn't pass its figures off as anoth
   await name(p, /^Marrickville NSW 2204$/);
   const spoken = await p.$eval(".plot input", (x) => x.getAttribute("aria-valuetext"));
   assert.equal(spoken, `Today, ${(await cells("Full fibre"))[2]} on full fibre`);
+});
+
+test("the box keeps still while History's slider moves, even with a long name", async () => {
+  const p = await visit("/nsw/macquarie-park/", { width: 360, height: 740 });
+  await drawn(p);
+  await tab(p, "History");
+  await p.waitForSelector(".plot input");
+  await sleep(600);
+  const tops = await p.evaluate(async () => {
+    const at = (q) => document.querySelector(q).getBoundingClientRect().top,
+      seen = new Set();
+    for (let d = 0; d < 1200; d += 25) {
+      const range = document.querySelector(".plot input"); // it may have been drawn again
+      range.value = d;
+      range.dispatchEvent(new Event("input", { bubbles: true }));
+      await new Promise(requestAnimationFrame);
+      seen.add(Math.round(at(".plot input") - at("#name")));
+    }
+    return [...seen];
+  });
+  assert.equal(tops.length, 1, `the slider was at ${tops}`);
 });
 
 test("Back to a filtered suburb brings back the suburb and the filter, however slow", async () => {

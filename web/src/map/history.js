@@ -246,7 +246,11 @@ export function setupHistory(app, head) {
             : [figure, `${of}${s || ctx.r.whole ? "" : "of the whole area "}${say}`];
     head(
       s ? s.name : ctx.r.name,
-      s ? `${s.state}${back ? ", " + when : " " + (s.postcode || "")}` : back ? when : null,
+      back
+        ? h("span", {}, s ? s.state + ", " : "", h("span", { cls: s ? "day" : "month" }, when))
+        : s
+          ? `${s.state} ${s.postcode || ""}`
+          : null,
       big,
       text,
       now.counts ? statusRows(now.counts) : ctx.rows,

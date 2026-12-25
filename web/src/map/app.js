@@ -60,7 +60,7 @@ const home = nbnHome,
 const areaPath = (l) => l.pathname === nbnPage.area || !!app?.panel?.box?.areaAt(l.pathname);
 function toURL(s) {
   const q = new URLSearchParams(),
-    k = (!s.address && app.filters?.key) || s.on || s.suburb, // chosen homes can be centred outside their suburb
+    k = (!s.address && (app.filters?.key || app.panel?.box?.kept)) || s.on || s.suburb, // chosen homes can be centred outside their suburb
     at = s.at.join(",");
   if (fresh) opened = at;
   if (k) {
@@ -527,7 +527,11 @@ addEventListener("keydown", (ev) => {
   if (ev.key !== "Escape" || document.querySelector("dialog[open]")) return;
   if (e.selected || panel.special) panel.dismiss();
   else if (app.filters.active) app.filters.clear();
-  else if (panel.box.tab === "hist") panel.box.show("up");
+  else if (panel.box.tab === "hist") {
+    const had = $("report").contains(document.activeElement);
+    panel.box.show("up");
+    if (had) $("tab-up").focus({ preventScroll: true });
+  }
 });
 function asLink() {
   const p = new URLSearchParams(arrived),

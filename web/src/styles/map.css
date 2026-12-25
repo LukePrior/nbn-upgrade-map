@@ -465,6 +465,15 @@ h1:focus {
   color: var(--soft);
   white-space: nowrap;
 }
+/* As wide for "7 July" as for "12 Sept", or a long name jumps between one line and two while the slider moves */
+.top h1 .day,
+.top h1 .month {
+  display: inline-block;
+  min-width: 6.5em;
+}
+.top h1 .month {
+  min-width: 5em;
+}
 .lead {
   display: flex;
   align-items: center;

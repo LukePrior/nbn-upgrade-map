@@ -187,7 +187,7 @@ const defaults = {
   mode: null,
   ramp: SHARE_COLOURS,
   background: "#f2f3f1",
-  noData: "#c9ced8",
+  noData: "#d3cabd", // warm, or it looks like water
   theme: { ink: [0.15, 0.14, 0.12] },
 }; // lookAhead: how far ahead of a moving map to fetch, in ms of travel (0 = off). patience: how long to wait for every street tile before showing the ones that have arrived
 
