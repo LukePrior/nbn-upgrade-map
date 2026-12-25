@@ -423,6 +423,7 @@ export function setupPanel(app) {
         tip.style.top = (p.y - tip.offsetHeight - 14 < 8 ? p.y + 16 : p.y - tip.offsetHeight - 14) + "px";
       };
     map.on("movestart", () => (over = ""));
+    e.on("select", quietTip);
     e.on("hover", (d) => {
       const k = d ? d.key + d.point : "";
       if (k === over) return;

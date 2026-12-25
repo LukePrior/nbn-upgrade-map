@@ -486,6 +486,25 @@ test("on a phone, choosing a street shows all of it above the panel", async () =
   }
 });
 
+test("opening a home closes its hover label, until the next hover", async () => {
+  const p = await visit("/nsw/marrickville/?at=-33.9105,151.1575,17");
+  await p.waitForFunction(() => window.engine?.map?.loaded());
+  const [x, y] = await p.evaluate(async () => {
+      const { addresses } = await engine.details("NSW/marrickville"),
+        q = addresses.map((a) => engine.map.project([a.lon, a.lat]));
+      return q.filter((s) => s.x > 600 && s.x < 800 && s.y > 300 && s.y < 500).map((s) => [s.x, s.y])[0];
+    }),
+    label = () => p.evaluate(() => !document.querySelector("#tip").hidden);
+  await p.mouse.move(x, y, { steps: 3 });
+  await until(label, (on) => on);
+  await p.mouse.click(x, y);
+  await p.waitForSelector("#pop:not([hidden]) .status");
+  assert.equal(await label(), false);
+  await p.keyboard.press("Escape");
+  await p.mouse.move(x + 1, y);
+  await until(label, (on) => on);
+});
+
 test("Escape goes back to what opened the card", async () => {
   const p = await visit("/nsw/marrickville/");
   await drawn(p);
