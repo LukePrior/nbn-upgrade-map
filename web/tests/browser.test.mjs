@@ -255,6 +255,20 @@ test("search: names, postcodes, spelling", async () => {
   }
 });
 
+test("searching for Australia goes back to the whole country, and Back returns", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=coming");
+  await until(() => text(p, "#lead"), /Fibre coming/);
+  await p.click("#q");
+  await p.type("#q", "australia");
+  await until(() => text(p, "#results [role=option]"), /^Australia whole country/);
+  await p.keyboard.press("Enter");
+  await name(p, /^Australia$/);
+  assert.match(await text(p, "#lead"), /^\d+% have or can order fibre$/);
+  await until(() => new URL(p.url()).pathname + new URL(p.url()).search, /^\/$/);
+  await p.goBack();
+  await name(p, /^Marrickville NSW 2204$/);
+});
+
 test("a house number we don't have offers its street, if we have that", async () => {
   const p = await visit("/");
   await p.waitForFunction(() => window.engine?.map);

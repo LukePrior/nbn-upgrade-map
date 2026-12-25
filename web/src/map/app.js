@@ -305,13 +305,6 @@ export var app = {
     }
     arrive(move);
   },
-  australia() {
-    e.leave();
-    panel.clear();
-    if (e.selected) e.select(null);
-    fresh = false;
-    map.flyTo({ ...home, duration: smooth(), essential: false });
-  },
   zoomTo(center, zoom) {
     /* the middle of the part of the map that can be seen */ fresh = false;
     map.easeTo({ center, zoom, duration: smooth() });
@@ -349,8 +342,16 @@ export var app = {
     history.replaceState({ nbn: 1 }, "", e.url());
     atName();
   },
-  country() {
+  async country() {
     e.leave();
+    depart();
+    panel.clear();
+    app.filters.clear(true);
+    if (e.selected) await e.select(null, { push: false });
+    fresh = true; // the plain home page address, until the map is moved
+    if (sheet.phone.matches) sheet.set(0);
+    leaving = null;
+    history.pushState({ nbn: 1 }, "", e.url());
     panel.box.release();
     map.once("moveend", atName); // the heading changes with the view
     map.easeTo({ center: home.center, zoom: home.zoom, duration: app.calm.matches ? 0 : 700 });
@@ -457,7 +458,7 @@ setupSearch({
   areas: (t, n) => panel.box.find(t, n),
   area: (a) => {
     panel.box.overview();
-    app.area(a);
+    a.level === "country" ? app.country() : app.area(a);
   },
   go: (k) => {
     panel.box.overview();
