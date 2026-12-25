@@ -67,7 +67,7 @@ export const titleCase = (s) =>
   s
     .toLowerCase()
     .replace(/(^|[\s\-/])([a-z])/g, (m, a, b) => a + b.toUpperCase())
-    .replace(/\b([OD]')([a-z])/g, (m, a, b) => a + b.toUpperCase());
+    .replace(/\b([OD]'|Mc)([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
 // The plain-English answer for one address. tone: yes | soon | maybe | no
 export function answer(a) {

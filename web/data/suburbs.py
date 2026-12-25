@@ -22,6 +22,25 @@ from colours import KINDS, TECHS, classic, kind
 
 APART, CELL = 30, 4  # km
 NOT_A_HOME = "building-entry"  # code/nbn.py: a building whose units are listed separately
+# The updater writes names as Mclaren Vale and Port Of Brisbane. Rules cover those; these don't follow one (Mackay is right).
+ODD_NAMES = [
+    "K'gari",
+    "Kingston on Murray",
+    "Ku-ring-gai Chase",
+    "MacDonald Park",
+    "MacMasters Beach",
+    "Mount Coot-tha",
+    "Mount Kuring-gai",
+    "Port MacDonnell",
+]
+ODD_NAMES = {n.lower(): n for n in ODD_NAMES}
+
+
+def spelling(name):
+    """Only ever changes capitals: files, keys and links use the name in lower case"""
+    name = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m[1].upper(), name)
+    name = re.sub(r" (Of|And) ", lambda m: m[0].lower(), name)
+    return ODD_NAMES.get(name.lower(), name)
 
 
 def postcode(features, rows):
@@ -154,7 +173,7 @@ if __name__ == "__main__":
     shutil.rmtree(f"{data}/s", ignore_errors=True)
     with open(f"{results}/combined-suburbs.json", encoding="utf-8") as f:
         named = json.load(f)
-    jobs = [(st, s["name"], s["name"].lower().replace(" ", "-")) for st, l in named.items() for s in l]
+    jobs = [(st, spelling(s["name"]), s["name"].lower().replace(" ", "-")) for st, l in named.items() for s in l]
     with Pool(int(sys.argv[3]) if len(sys.argv) > 3 else 4, start, (results, data)) as pool:
         found = [x for some in pool.imap(one, jobs, 20) for x in some]
     keys = [f"{r[1]}/{r[2]}" for r, _ in found]
