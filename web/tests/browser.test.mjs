@@ -1,11 +1,15 @@
 // The map in a real browser. Start a preview first (npm run preview), then:  SITE=http://127.0.0.1:8600 node --test --test-force-exit tests/browser.test.mjs
 import assert from "node:assert/strict";
-import { after, before, test } from "node:test";
+import { after, before, test as run } from "node:test";
 import puppeteer from "puppeteer-core";
 
 const SITE = process.env.SITE || "http://127.0.0.1:8600";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let browser;
+// PART=2/4 runs every fourth test, starting with the second, so that several computers can share them
+const [part, parts] = (process.env.PART || "1/1").split("/").map(Number);
+let count = 0,
+  browser;
+const test = (name, body) => count++ % parts === part - 1 && run(name, body);
 before(async () => {
   browser = await puppeteer.launch({
     executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",

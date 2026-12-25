@@ -44,8 +44,12 @@ jobs:
   # The whole site with the real data, in a real browser. The data is what the site was last published with (site.yml keeps a copy
   # each day), so a change to how it's made is only covered by the tests above.
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1/4, 2/4, 3/4, 4/4] # a quarter of the tests each
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: web
@@ -79,6 +83,7 @@ jobs:
           node --test --test-force-exit --test-timeout=60000 tests/browser.test.mjs
         env:
           NBN_DATA: .data
+          PART: ${{ matrix.part }}
           CHROME: /usr/bin/google-chrome
           # GitHub's computers have no graphics card and no mouse
           CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4
