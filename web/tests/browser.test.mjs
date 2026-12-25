@@ -114,6 +114,12 @@ test("names with an apostrophe", async () => {
   await name(p, /^O'Connor ACT/);
 });
 
+test("Mc names, and links from before they had their second capital", async () => {
+  const p = await visit("/act/mckellar/?only-street=Mcguiness%20Place");
+  await name(p, /^McKellar ACT/);
+  await until(() => p.url(), /only-street=McGuiness/);
+});
+
 test("Australia's figures are for all of it on any screen", async () => {
   const seen = [];
   for (const [width, height] of [

@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { onRequestGet, normaliseQuery, parseSuggestion, visitorOf } from "../worker/address.mjs";
+import { titleCase } from "../src/core.js";
 import worker from "../worker/index.mjs";
 import { redirect } from "../worker/links.mjs";
 
@@ -146,4 +147,19 @@ test("data files", async () => {
   assert.equal((await get("b/NSW/x.1234abcd.bin", { range: "bytes=20-10" })).status, 416);
   assert.equal((await get("m/NSW/gone.00000000.bin")).status, 404);
   assert.equal(await (await get("share/nsw/new.jpg")).text(), "general");
+});
+
+test("street names get their capitals right", () => {
+  for (const name of [
+    "McGuiness Place",
+    "Bells Line of Road",
+    "Avenue of the Allies",
+    "Burke and Wills Drive",
+    "Queen Elizabeth II Avenue",
+    "L'Estrange Street",
+    "The Esplanade",
+    "Hip On Street",
+    "Mackay Street",
+  ])
+    assert.equal(titleCase(name.toUpperCase()), name);
 });

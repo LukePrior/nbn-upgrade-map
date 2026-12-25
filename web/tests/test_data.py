@@ -78,6 +78,25 @@ def test_two_places_with_one_name():
     assert suburbs.places(far, [0, 1, 2]) == [("2130", [0, 1, 2])]
 
 
+def test_spelling_only_changes_capitals():
+    for name in (
+        "McLaren Vale",
+        "Mount McEuen",
+        "Port of Brisbane",
+        "Eggs and Bacon Bay",
+        "Kingston on Murray",
+        "Ku-ring-gai Chase",
+        "K'gari",
+        "MacMasters Beach",
+        "Mackay",
+        "Macquarie Park",
+        "Come By Chance",
+        "Brighton-Le-Sands",
+        "O'Connor",
+    ):
+        assert suburbs.spelling(name.title()) == name
+
+
 def test_buildings_are_not_homes(tmp_path):
     (tmp_path / "NSW").mkdir()
     d = file(
