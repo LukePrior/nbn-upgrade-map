@@ -530,6 +530,7 @@ export function setupPanel(app) {
       .replace(/(^|-)([a-z])/g, (m, a, b) => (a ? " " : "") + b.toUpperCase());
     $("lead").textContent = "Loading";
     for (const id of ["bar", "ramp", "rows", "report"]) $(id).replaceChildren();
+    document.documentElement.classList.replace("wait", "naming");
   }
   const early = () => {
     const s = window.nbnFirstLook;

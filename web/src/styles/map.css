@@ -763,6 +763,15 @@ select.field:hover {
 #words:empty {
   display: none;
 }
+/* Set in start.js. "naming" is once the place's name is known */
+:is(.wait, .naming) #explore,
+.wait #place {
+  visibility: hidden;
+}
+:is(.wait, .naming) #explore {
+  height: 400px;
+  overflow: hidden;
+}
 /* The summary is for search engines and for browsers that can't draw the map: shown at first, it would jump when the app takes over */
 @media (scripting: enabled) {
   html:not(.nomap) #words {

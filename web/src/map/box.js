@@ -122,7 +122,10 @@ export function setupBox(app, parts) {
     }
     return { list, total, counts: c, name: n.name, level: n.level, ids: n.ids };
   }
+  // Until the lists are here, what the page itself says about its suburb
+  const own = (key) => (key === nbnPage.key ? nbnPage : {});
   const due = (key) => {
+    if (!plans && own(key).due) return `mostly by ${nbnPage.due}`;
     const p = plans?.[key],
       s = p && (all?.find((x) => x.key === key) || e.suburb(key)),
       n = s && s.counts[2] + s.counts[3];
@@ -344,6 +347,10 @@ export function setupBox(app, parts) {
   };
 
   const within = (s) => {
+    if (!(areas && all)) {
+      const { up } = own(s.key);
+      return up ? [h("br"), "Part of ", h("a", { cls: "link", href: up.path }, up.name)] : [];
+    }
     const i = all?.find((x) => x.key === s.key)?.i,
       k = areas?.of[i],
       a =
@@ -591,6 +598,8 @@ export function setupBox(app, parts) {
     }
     draw();
   }
+  const filtering = /[?&]only-/.test(location.search); // a filter in the link takes a moment longer
+  const ready = () => document.documentElement.classList.remove("wait", "naming");
   let hist = null;
   function draw() {
     if (app.areaPending) return; // a region's own page: keep what it says until the list of regions is here
@@ -667,7 +676,7 @@ export function setupBox(app, parts) {
     if (filled !== want) {
       filled = want;
       if (tab === "place") s ? streets(want) : places();
-      else if (tab === "hist") history();
+      else if (tab === "hist") history().then(ready);
       else if (s) connections(want);
       else report.replaceChildren(...key5(), ...partOf());
     }
@@ -682,6 +691,7 @@ export function setupBox(app, parts) {
         );
       } else app.title(null);
     }
+    if (tab !== "hist" && (f || !filtering)) ready();
     if (early) {
       const id = early;
       early = null;
@@ -758,7 +768,7 @@ export function setupBox(app, parts) {
       app.panel.later();
     },
     early(s) {
-      if (!ctx)
+      if (!ctx && s.key !== nbnPage.key)
         head(
           s.name,
           s.state,

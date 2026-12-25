@@ -4,7 +4,7 @@ import { TECHS } from "../core.js";
 import { MODES, statusRows } from "../engine/modes.js";
 import { noneBy, SHARE_COLOURS, SHARE_STEPS, SHORT, short, swatchStyle, TECH } from "../lib/box.js";
 import { fmt, shortDate } from "../lib/words.js";
-export interface Suburb { techs: number[]; date: string; due?: string }
+export interface Suburb { techs: number[]; postcode: string; date: string; due?: string }
 interface Props { counts: number[]; second: string; inside?: { name: string; path: string }; suburb?: Suburb }
 const { counts, second, inside, suburb } = Astro.props;
 const rows = statusRows(counts).filter((r: { count: number }) => r.count);

@@ -21,8 +21,8 @@ const twins = suburbs.filter((x) => x.name === s.name && x.state === s.state && 
   heading={s.name}
   small={`${s.state} ${s.postcode}`}
   counts={s.counts}
-  inside={up}
-  suburb={{ techs: f.techs, date: s.date, due: due?.[1] > coming / 2 ? due[0] : undefined }}
+  inside={up && { name: up.name, path: up.path }}
+  suburb={{ techs: f.techs, postcode: s.postcode, date: s.date, due: due?.[1] > coming / 2 ? due[0] : undefined }}
   place={{ key: s.key, ...(s.pack !== s.key && { pack: s.pack }) }}
 >
   <p>{lead(s.name, s.counts)}</p>

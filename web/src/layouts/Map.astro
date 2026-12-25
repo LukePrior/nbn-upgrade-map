@@ -30,7 +30,7 @@ const shareText = pct(share(counts));
 const bar = segments(statusRows(counts), sum(counts));
 const url = SITE + path;
 // start.js is written straight into the page: it has to run before anything else arrives. FIRST_URL is filled in after the build (see astro.config.mjs).
-const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(place && "key" in place && { pv: versions.packs[place.pack ?? place.key] }) })};${start}`;
+const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(place && "key" in place && { pv: versions.packs[place.pack ?? place.key], postcode: suburb?.postcode, due: suburb?.due, up: inside }) })};${start}`;
 ---
 
 <!doctype html>
@@ -94,6 +94,7 @@ const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(
         const t = document.getElementById("veiltext");
         if (t.textContent === "Loading the map")
           t.textContent = "The map didn't load. Check your connection and reload the page.";
+        document.documentElement.classList.remove("wait", "naming");
       }, 15000);
     </script>
     <script is:inline src={maplibre} defer></script>

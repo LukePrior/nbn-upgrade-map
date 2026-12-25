@@ -1462,7 +1462,7 @@ export function createEngine(container, options = {}) {
       total: counts.reduce((a, b) => a + b, 0),
       points: s.points,
       history: !s.noPast,
-      postcode: s.entry?.postcode,
+      postcode: s.entry?.postcode || (key === window.nbnPage?.key ? nbnPage.postcode : undefined),
       get rows() {
         const c = stored();
         for (let p = 0; p < s.points; p++) countsAt(s, p, c, mode.field);

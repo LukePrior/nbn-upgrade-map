@@ -18,13 +18,14 @@ after(async () => {
 });
 
 /** A fresh visitor's page. `slow` delays matching requests: {pattern, ms}. */
-async function visit(path, { nogl = false, width = 1280, height = 800, slow } = {}) {
+async function visit(path, { nogl = false, width = 1280, height = 800, slow, before } = {}) {
   const context = await browser.createBrowserContext(),
     page = await context.newPage();
   page.errors = [];
   page.slow = slow;
   page.on("pageerror", (e) => page.errors.push(e.message));
   await page.setViewport({ width, height, isMobile: width < 800, hasTouch: width < 800 });
+  if (before) await page.evaluateOnNewDocument(before);
   if (nogl)
     await page.evaluateOnNewDocument(() => {
       const real = HTMLCanvasElement.prototype.getContext;
@@ -129,26 +130,51 @@ test("a region adds up its suburbs, says what it is part of, and links up to Aus
   assert.deepEqual(names, ["Greater Sydney", "New South Wales", "Australia"]);
 });
 
+// Notes every different thing the box shows, frame by frame, from the moment the page is there
+const watchBox = () => {
+  window.shown = [];
+  const look = () => {
+    const el = (id) => document.getElementById(id),
+      seen = (id) => getComputedStyle(el(id)).visibility === "visible",
+      now = JSON.stringify([
+        el("panel").offsetHeight,
+        seen("place") && [el("name").innerText, el("lead").innerText.trim()],
+        seen("place") && [...document.querySelectorAll("#bar i")].map((i) => i.offsetWidth).join(),
+        seen("explore") && ["tabs", "ramp", "rows", "report"].map((id) => el(id).innerText),
+      ]);
+    if (now !== shown.at(-1)) shown.push(now);
+    requestAnimationFrame(look);
+  };
+  addEventListener("DOMContentLoaded", () => requestAnimationFrame(look));
+};
 test("the box doesn't change when the app takes over from the page", async () => {
   // components/Box.astro and map/box.js each write it out: change one and this says so
-  const look = (p) =>
-    p.evaluate(() => ({
-      height: document.querySelector("#panel").offsetHeight,
-      bar: [...document.querySelectorAll("#bar i")].map((i) => i.offsetWidth).join(),
-      ...Object.fromEntries(
-        ["tabs", "ramp", "rows", "report"].map((id) => [id, document.getElementById(id).innerText]),
-      ),
-    }));
   for (const path of ["/", "/nsw/greater-sydney/", "/nsw/marrickville/"]) {
-    const p = await visit(path, { slow: { pattern: /\/data\/v3\//, ms: 1500 } });
-    const first = await look(p);
-    assert.equal(await p.$("#tabs[data-k]"), null, "the app was quicker than this test");
+    const p = await visit(path, {
+      slow: { pattern: /\/data\/v3\/(plans|areas|counts)/, ms: 1000 },
+      before: watchBox,
+    });
     await drawn(p);
-    await until(
-      async () => JSON.stringify(await look(p)) === JSON.stringify(first),
-      (same) => same,
-      8000,
-    ).catch(async () => assert.deepEqual(await look(p), first, path));
+    await p.waitForFunction(() => engine.national);
+    await sleep(2000);
+    const all = (await p.evaluate(() => shown)).map((s) => JSON.parse(s));
+    assert.ok(all.length, path);
+    for (const now of all) assert.deepEqual(now, all[0], path);
+  }
+});
+
+test("a link to something the page doesn't have starts blank, not with other figures", async () => {
+  for (const [path, want] of [
+    ["/nsw/marrickville/?only-status=fibre", /Has fibre\s+of/],
+    ["/nsw/marrickville/?date=2024-06-01", /have or can order fibre/],
+    ["/?at=-32.92,151.70,12", /in view/],
+  ]) {
+    const p = await visit(path, { before: watchBox });
+    await p.waitForFunction(() => !document.documentElement.classList.contains("wait"));
+    await sleep(300);
+    const seen = (await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1]).filter(Boolean);
+    assert.ok(seen.length, path);
+    for (const [, lead] of seen) assert.match(lead, want, path);
   }
 });
 
