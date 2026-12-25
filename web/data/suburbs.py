@@ -22,7 +22,7 @@ from colours import KINDS, TECHS, classic, kind
 
 APART, CELL = 30, 4  # km
 NOT_A_HOME = "building-entry"  # code/nbn.py: a building whose units are listed separately
-# The updater writes names as Mclaren Vale and Port Of Brisbane. Rules cover those; these don't follow one (Mackay is right).
+# The updater writes Mclaren Vale and Port Of Brisbane. Rules cover those, but not these (and Mackay is right).
 ODD_NAMES = [
     "K'gari",
     "Kingston on Murray",
