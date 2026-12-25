@@ -618,8 +618,10 @@ test("on a phone, choosing a street shows all of it above the panel", async () =
     await drawn(p);
     await tab(p, "Streets");
     await p.waitForSelector("#report .item");
+    const zoom = () => p.evaluate(() => (engine.map.isMoving() ? null : engine.map.getZoom())),
+      before = await until(zoom, (z) => z);
     await p.click("#report .item");
-    await sleep(1800);
+    await until(zoom, (z) => z && Math.abs(z - before) > 0.1); // the map has gone there and stopped
     const [seen, all] = await p.evaluate(async () => {
       const top = document.querySelector("#panel").getBoundingClientRect().top,
         l = (await engine.details("NSW/marrickville")).addresses.filter((a) => a.street === "Illawarra Road"),
@@ -642,8 +644,13 @@ test("opening a home closes its hover label, until the next hover", async () => 
       return q.filter((s) => s.x > 600 && s.x < 800 && s.y > 300 && s.y < 500).map((s) => [s.x, s.y])[0];
     }),
     label = () => p.evaluate(() => !document.querySelector("#tip").hidden);
-  await p.mouse.move(x, y, { steps: 3 });
-  await until(label, (on) => on);
+  await until(
+    async () => {
+      await p.mouse.move(x, y, { steps: 3 }); // again if the dots weren't ready
+      return label();
+    },
+    (on) => on,
+  );
   await p.mouse.click(x, y);
   await p.waitForSelector("#pop:not([hidden]) .status");
   assert.equal(await label(), false);
