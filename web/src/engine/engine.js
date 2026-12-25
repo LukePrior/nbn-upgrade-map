@@ -64,6 +64,7 @@
                Opening and selecting add a Back step; panning, filtering, colours and time replace the current one. Going Back keeps the colours in use. Pass url: false to turn this off, or toURL/fromURL to change it. */
 import { TECHS, answer, titleCase } from "../core.js";
 import { SHARE_COLOURS, SHARE_STEPS } from "../lib/box.js";
+import { unsure } from "../lib/facts.js";
 import { MODES, KINDS, GROWTH, combine, radiusOf, outlineOf, growthOf } from "./modes.js";
 import { mercX, mercY, lonOf, latOf, toDate, toDay, rawNumber, idAt, NOT_RECORDED } from "./format.js";
 import * as format from "./format.js";
@@ -782,7 +783,7 @@ export function createEngine(container, options = {}) {
     look: lookAt,
     veiled: () => veiled,
     fresh,
-    ramp: new Float32Array(o.ramp.flatMap(rgb)),
+    ramp: new Float32Array([...o.ramp, o.noData].flatMap(rgb)),
     suburbs: () => subs.values(),
     isGrey: (s) => day !== null && !s.live && day < lastDay(),
     alphaOf: () => nearness(), // every suburb is dots or every suburb is a shape, never a mix
@@ -1123,17 +1124,18 @@ export function createEngine(container, options = {}) {
     if (areasShow !== showing()) colourSuburbs();
   }
   function colourSuburbs() {
-    // share that has or can order fibre, at the date shown
+    // share that has or can order fibre, at the date shown. -1: NBN gives no details for much of it (grey), -2: no records yet (grey, and no circle)
     if (!index || !bubble) return;
     let at = -1;
     if (day !== null && shares) while (at + 1 < shares.days.length && shares.days[at + 1] <= day) at++;
     const value = (i) => {
+      if (index.list[i].blank) return -1;
       if (day === null || !shares) return index.list[i].yes;
       for (let a = Math.max(0, at); a >= 0; a--) {
         const v = shares.share[i * shares.days.length + a];
         if (v) return v - 1;
       }
-      return -1;
+      return -2;
     };
     index.list.forEach((s, i) => (bubble.look[i * 2 + 1] = value(i) / 100));
     bubble.dirty = true;
@@ -1604,6 +1606,8 @@ export function createEngine(container, options = {}) {
   }
   const national = async () => {
     const [i, c] = await Promise.all([needIndex(), fetchOnce("counts.bin", "readCounts")]);
+    i.list.forEach((s, j) => (s.blank = unsure(c[j].counts)));
+    colourSuburbs();
     return i.list.map((s, j) => ({ ...s, ...c[j] }));
   };
 

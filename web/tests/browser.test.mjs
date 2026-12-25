@@ -94,6 +94,18 @@ test("a suburb page opens on its suburb, with the same headline on every tab", a
   assert.deepEqual(p.errors, []);
 });
 
+test("where NBN gives few details, that is the headline on every tab, not a share", async () => {
+  const p = await visit("/qld/yarrabilba/", { before: watchBox });
+  await drawn(p);
+  for (const t of ["Streets", "History", "Overview"]) {
+    await tab(p, t);
+    await sleep(700);
+  }
+  const leads = new Set((await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1][1].replace(/\s+/g, " ")));
+  assert.equal(leads.size, 1, [...leads].join(" / "));
+  assert.match([...leads][0], /^[\d,]+ of [\d,]+ addresses have no details from NBN$/);
+});
+
 test("names with an apostrophe", async () => {
   const p = await visit("/act/o'connor/");
   await name(p, /^O'Connor ACT/);
@@ -115,6 +127,20 @@ test("Australia's figures are for all of it on any screen", async () => {
     seen.push([await text(p, "#lead"), await text(p, "#rows b")].join());
   }
   assert.equal(new Set(seen).size, 1, seen.join(" / "));
+});
+
+test("zoomed out to one region, every tab has that region's own figure", async () => {
+  const p = await visit("/?at=-33.85,151,10");
+  await drawn(p);
+  await name(p, /^Greater Sydney$/);
+  const lead = await until(() => text(p, "#lead"), /^\d+% have or can order fibre$/);
+  for (const t of ["Suburbs", "History"]) {
+    await tab(p, t);
+    await sleep(1200);
+    assert.equal(await text(p, "#lead"), lead, t);
+  }
+  await p.goto(SITE + "/nsw/greater-sydney/");
+  assert.equal(await text(p, "#lead"), lead);
 });
 
 test("a region adds up its suburbs, says what it is part of, and links up to Australia", async () => {
@@ -169,7 +195,7 @@ test("a link to something the page doesn't have starts blank, not with other fig
   for (const [path, want] of [
     ["/nsw/marrickville/?only-status=fibre", /Has fibre\s+of/],
     ["/nsw/marrickville/?date=2024-06-01", /have or can order fibre/],
-    ["/?at=-32.92,151.70,12", /in view/],
+    ["/?at=-36.08,146.9,10", /in view/],
   ]) {
     const p = await visit(path, { before: watchBox });
     await p.waitForFunction(() => !document.documentElement.classList.contains("wait"));

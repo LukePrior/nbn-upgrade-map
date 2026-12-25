@@ -2,6 +2,7 @@
 import { STATUS } from "../engine/modes.js";
 import { h, fmt, day, homes, sum, swatch } from "./util.js";
 import { bar, drawer, quarterName } from "./panel.js";
+import { headline } from "../lib/words.js";
 import { KINDS, TECH_NAMES, NBN_CHECK_URL } from "../core.js";
 import { MODES } from "../engine/engine.js";
 const F = STATUS,
@@ -218,7 +219,10 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
     const d = await e.details(a.key),
       same = d.addresses.filter((b) => b.street === a.street && b.postcode === a.postcode);
     if (same.length < 2) return "";
-    const yes = same.filter((b) => b.kind <= 1).length,
+    const kinds = new Array(11).fill(0);
+    for (const b of same) kinds[b.kind]++;
+    const yes = kinds[0] + kinds[1],
+      [figure, says, blank] = headline(kinds),
       rows = MODES[e.mode].rows.map((r) => ({
         ...r,
         count: same.filter((b) => e.rowOf(b)?.id === r.id).length,
@@ -234,7 +238,8 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
         { cls: "small" },
         ...(coming.length === same.length
           ? [h("b", {}, `All ${fmt(same.length)}`), " addresses have fibre coming."]
-          : [h("b", {}, `${fmt(yes)} of ${fmt(same.length)}`), " addresses have or can order fibre."]),
+          : [h("b", {}, `${blank ? figure : fmt(yes)} of ${fmt(same.length)}`), ` addresses ${says}.`]),
+        blank && yes + coming.length ? ` ${fmt(yes)} have or can order fibre.` : "",
         coming.length && coming.length < same.length
           ? ` ${fmt(coming.length)} ${coming.length === 1 ? "has" : "have"} it coming${
               targets.length === 1 && targets[0][0]

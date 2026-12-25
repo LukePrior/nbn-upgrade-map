@@ -1,6 +1,7 @@
 // The History tab: how far fibre has got at each date since 2023, with any date beside today. Loaded when first opened.
 import { DATA, named as fileName } from "../engine/first.js";
 import { STATUS, statusRows } from "../engine/modes.js";
+import { headline } from "../lib/words.js";
 import { h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
 const pct = (n, t) => share(n, t).replace("under ", "<").replace("over ", ">"),
   month = (d) => new Date(d + "T00:00").toLocaleDateString("en-AU", { month: "short", year: "numeric" }),
@@ -233,10 +234,10 @@ export function setupHistory(app, head) {
       has = (q) => (q.kinds ? share(q.kinds[about], sum(q.kinds)) : share(q.techs[0], sum(q.techs)));
     // Otherwise it says the same as on the other tabs, and the table compares then with now.
     const chosen = ctx.list && !ctx.whole,
-      say =
-        !pick && now.kinds
-          ? "have or can order fibre"
-          : `${SAYS[F.rows[about].id]}, ${has(p) === has(now) ? "the same as" : has(p) + " in"} ${month(p.date)}`;
+      top = !pick && now.kinds && headline(now.counts),
+      say = top
+        ? top[1]
+        : `${SAYS[F.rows[about].id]}, ${has(p) === has(now) ? "the same as" : has(p) + " in"} ${month(p.date)}`;
     let rows = ctx.rows,
       total = ctx.total;
     if (chosen) {
@@ -248,12 +249,12 @@ export function setupHistory(app, head) {
     head(
       s ? s.name : r.name,
       s ? `${s.state} ${s.postcode || ""}` : null,
-      !pick && now.kinds ? share(now.kinds[0] + now.kinds[1], sum(now.kinds)) : has(now),
+      top ? top[0] : has(now),
       chosen
         ? `${homes(total)}: ${ctx.picked()}`
         : ctx.whole
           ? `All of ${s.name}`
-          : `${!s && r.level !== "country" && !r.held ? "of the whole area " : ""}${say}`,
+          : `${top ? top[2] : ""}${!s && !r.whole ? "of the whole area " : ""}${say}`,
       rows,
       total,
       undefined,
