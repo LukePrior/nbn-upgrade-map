@@ -84,6 +84,10 @@ jobs:
   # each day), so a change to how it's made is only covered by the tests above.
   browser:
     needs: seed # TEMPORARY
+    strategy: # TEMPORARY
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
