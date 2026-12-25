@@ -41,9 +41,49 @@ jobs:
           pip install -r data/requirements.txt pytest
           python -m pytest -q tests/test_data.py
 
+  # TEMPORARY, only to try the next job before main has kept any data. Reads the saved history, publishes nothing
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/cache/restore@v6
+        id: kept
+        with:
+          path: web/.data
+          key: site-data-seed
+          lookup-only: true
+      - uses: actions/checkout@v5
+        if: steps.kept.outputs.cache-hit != 'true'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - if: steps.kept.outputs.cache-hit != 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_SITE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          cd web && npm ci && pip install -q -r data/requirements.txt && mkdir -p "$RUNNER_TEMP/state"
+          npx wrangler r2 object get nbn-map-data/state/state.tar --remote --file "$RUNNER_TEMP/state.tar"
+          tar -xf "$RUNNER_TEMP/state.tar" -C "$RUNNER_TEMP/state"
+      - if: steps.kept.outputs.cache-hit != 'true'
+        env:
+          PICTURES_AT: ${{ vars.PICTURES_AT }}
+        run: |
+          web/data/update.sh . "$RUNNER_TEMP/state" "$RUNNER_TEMP/data"
+          mkdir web/.data && cp -al "$RUNNER_TEMP/data/v3" "$RUNNER_TEMP/data/facts.json" web/.data
+      - if: steps.kept.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: web/.data
+          key: site-data-seed
+
   # The whole site with the real data, in a real browser. The data is what the site was last published with (site.yml keeps a copy
   # each day), so a change to how it's made is only covered by the tests above.
   browser:
+    needs: seed # TEMPORARY
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
