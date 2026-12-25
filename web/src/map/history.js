@@ -186,7 +186,7 @@ export function setupHistory(app, head) {
     ui.mark.style.left = `${(100 * (ms(pts[i]) - ms(pts[0]))) / (ms(now) - ms(pts[0]) || 1)}%`;
     ui.range.setAttribute(
       "aria-valuetext",
-      `${last ? "Today" : month(p.date)}, ${pct(p.techs[0], a)} on full fibre`,
+      `${last ? "Today" : month(p.date)}, ${last ? pct(now.techs[0], z) : pct(p.techs[0], a)} on full fibre`,
     );
     ui.then.textContent = month(p.date);
     const unlisted = (r) => p.date < LISTED && (r === UP[2] || r === UP[3]),
