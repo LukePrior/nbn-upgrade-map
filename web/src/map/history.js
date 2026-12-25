@@ -5,6 +5,7 @@ import { h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
 const pct = (n, t) => share(n, t).replace("under ", "<").replace("over ", ">"),
   month = (d) => new Date(d + "T00:00").toLocaleDateString("en-AU", { month: "short", year: "numeric" }),
   GAP = 120 * 864e5,
+  LISTED = "2023-11-05", // NBN's data had no upgrade status or target date before this
   ms = (p) => Date.parse(p.date);
 // Some checks missed part of a suburb (Calwell lost 800 homes for two months). A date with far fewer addresses than those around it is left out rather than drawn as a jump, but never the newest one.
 export const steady = (l) => {
@@ -188,15 +189,25 @@ export function setupHistory(app, head) {
       `${last ? "Today" : month(p.date)}, ${pct(p.techs[0], a)} on full fibre`,
     );
     ui.then.textContent = month(p.date);
-    const line = ([r, x, y]) =>
+    const unlisted = (r) => p.date < LISTED && (r === UP[2] || r === UP[3]),
+      line = ([r, x, y]) =>
         h(
           "tr",
           {},
           h("th", { scope: "row" }, r.colour ? swatch(r) : "", r.label),
-          h("td", {}, pct(x, 1)),
+          h(
+            "td",
+            {},
+            unlisted(r)
+              ? [h("span", { "aria-hidden": "true" }, "–"), h("span", { cls: "vh" }, "Not listed yet")]
+              : pct(x, 1),
+          ),
           h("td", {}, h("b", {}, pct(y, 1))),
         ),
-      real = ([, x, y]) => x >= 0.0005 || y >= 0.0005;
+      real = ([, x, y]) => x >= 0.0005 || y >= 0.0005,
+      ups = p.kinds
+        ? UP.map((r, t) => [r, p.kinds[t] / sum(p.kinds), now.kinds[t] / sum(now.kinds)]).filter(real)
+        : [];
     ui.rows.replaceChildren(
       ...(p.kinds
         ? [
@@ -207,11 +218,14 @@ export function setupHistory(app, head) {
             ],
           ].map(line)
         : []),
-      ...(p.kinds
-        ? UP.map((r, t) => [r, p.kinds[t] / sum(p.kinds), now.kinds[t] / sum(now.kinds)])
-            .filter(real)
-            .map(line)
-        : []),
+      ...ups.map(line),
+      ups.some(([r]) => unlisted(r))
+        ? h(
+            "tr",
+            { cls: "sub" },
+            h("th", { colspan: 3 }, "NBN didn't list most planned upgrades until November 2023."),
+          )
+        : "",
       p.kinds ? h("tr", { cls: "sub" }, h("th", { colspan: 3 }, "Connected by")) : "",
       ...TECHS.map((r, t) => [{ label: r.label }, p.techs[t] / a, now.techs[t] / z])
         .filter(real)
