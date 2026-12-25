@@ -178,6 +178,21 @@ test("a link to something the page doesn't have starts blank, not with other fig
   }
 });
 
+test("a link whose filter matches nothing shows the normal figures, not a blank box", async () => {
+  for (const [path, want] of [
+    ["/nsw/marrickville/?only-date=Sep+2020", /^Marrickville/],
+    ["/nsw/marrickville/?only-street=No+Such+Street", /^Marrickville/],
+    ["/nsw/marrickville/?only-status=", /^Marrickville/],
+    ["/nsw/greater-sydney/?only-date=Sep+2020", /^Greater Sydney/],
+    ["/?only-status=coming", /^Australia/],
+  ]) {
+    const p = await visit(path);
+    await p.waitForFunction(() => !document.documentElement.classList.contains("wait"), { timeout: 8000 }); // it gives up waiting at 15 s
+    assert.match(await text(p, "#name"), want, path);
+    assert.match(await text(p, "#lead"), /^\d+% have or can order fibre$/, path);
+  }
+});
+
 test("a tab tapped before the app is ready opens once it is", async () => {
   const p = await visit("/nsw/marrickville/", { slow: { pattern: /maplibre|\/data\/v3\//, ms: 1500 } });
   await tab(p, "Streets");

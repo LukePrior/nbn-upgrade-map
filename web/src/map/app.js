@@ -234,6 +234,7 @@ e.on("error", async ({ message, retry }) => {
     return toast(message, () => location.replace(url));
   } // the engine has no retry for this one
   toast(message, retry);
+  if (/that suburb/.test(message)) panel.box.unfiltered(); // a filter in the link has nothing to work on
   if (/connection/.test(message)) $("toast").dataset.net = 1;
 });
 
@@ -469,6 +470,8 @@ setupSearch({
 
 // ---- windows, Back, and things that can wait ----
 let backs = 0;
+/** Once a link's filter has been tried, the box needn't wait for it. If it's on, the map may still have to move there. */
+const tried = () => (app.filters.active ? map.once("idle", panel.box.unfiltered) : panel.box.unfiltered());
 /** Filters go back on once the suburb the link is about has loaded, however long that takes. */
 function filtersBack(link, suburb) {
   const me = ++backs,
@@ -476,8 +479,10 @@ function filtersBack(link, suburb) {
   if (link && suburb)
     (async function again() {
       if (me !== backs || app.filters.active || Date.now() - began > 30000) return;
-      const there = e.suburb(suburb) && e.here()?.key === suburb;
-      if (!there || !(await app.filters.restore(suburb, link))) setTimeout(again, 200);
+      const there = e.suburb(suburb) && e.here()?.key === suburb,
+        done = there && (await app.filters.restore(suburb, link));
+      if (there) tried();
+      if (!done) setTimeout(again, 200);
     })();
 }
 addEventListener("popstate", () => {
@@ -585,9 +590,10 @@ $("share").onclick = async () => {
     suburb = suburbIn(location);
   if (q && suburb) filtersBack(q, suburb);
   else if (q)
-    e.revealed.then(() => {
+    e.revealed.then(async () => {
       const k = e.here()?.key;
-      k && app.filters.restore(k, q);
+      if (k) await app.filters.restore(k, q);
+      tried();
     });
 }
 if (nbnPage.missing) toast("That page doesn't exist. Search for an address or suburb, or move the map.");
