@@ -245,6 +245,26 @@ test("Back to a past date shows History, not old figures as today's", async () =
   if (/date=/.test(p.url())) assert.equal(await text(p, "#tabs [aria-selected=true]"), "History");
 });
 
+test("History says which date it's on, and doesn't pass its figures off as another date's", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=coming&date=2023-09-15");
+  const cells = (label) =>
+    p.evaluate((l) => {
+      const row = [...document.querySelectorAll(".then tr")].find((r) => r.innerText.includes(l));
+      return [...row.children].map((c) => c.innerText.trim());
+    }, label);
+  await name(p, /^Marrickville NSW, \d+ Sept? 2023$/);
+  await until(() => text(p, "#lead"), /^[\d,]+ Fibre coming of [\d,]+ addresses today/);
+  assert.match((await cells("Fibre coming"))[1], /^–/); // NBN didn't list these yet
+  assert.match(await text(p, "#report"), /until November 2023/);
+  await p.click("#unlight");
+  await until(() => text(p, "#lead"), /^\d+% have or can order fibre today$/);
+  await p.focus(".plot input");
+  await p.keyboard.press("End");
+  await name(p, /^Marrickville NSW 2204$/);
+  const spoken = await p.$eval(".plot input", (x) => x.getAttribute("aria-valuetext"));
+  assert.equal(spoken, `Today, ${(await cells("Full fibre"))[2]} on full fibre`);
+});
+
 test("Back to a filtered suburb brings back the suburb and the filter, however slow", async () => {
   const p = await visit("/nsw/marrickville/", { slow: { pattern: /nothing/, ms: 0 } });
   await drawn(p);

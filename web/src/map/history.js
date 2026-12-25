@@ -225,21 +225,19 @@ export function setupHistory(app, head) {
         .map(line),
     );
     // The same headline as on the other tabs: with choices, how many addresses they leave. The table compares then with now.
+    // Looking back, the date the map is on takes the postcode's place beside the name, and the headline says it's today's.
     const s = ctx.s,
+      back = !last && follows(ctx),
       n = ctx.list && !ctx.whole ? ctx.list.length : 0,
       kinds = app.filters.chosen.map((c) => c.kind),
       road = kinds.includes("street") && !kinds.includes("status") && !kinds.includes("date"),
       fibre = now.kinds ? share(now.kinds[0] + now.kinds[1], sum(now.kinds)) : share(now.techs[0], z),
-      say = now.kinds ? "have or can order fibre" : "have fibre";
-    let rows = ctx.rows;
-    if (n) {
-      const c = new Array(11).fill(0);
-      for (const a of ctx.list) c[a.kind]++;
-      rows = statusRows(c);
-    }
+      total = n ? app.filters.total : 0, // the suburb's own figures are for the date the map is on
+      today = back ? " today" : "",
+      say = (now.kinds ? "have or can order fibre" : "have fibre") + today;
     const [big, text, picked] =
       n && !road
-        ? [fmt(n), `of ${homes(ctx.total)}`, ctx.picked()]
+        ? [fmt(n), `of ${homes(total)}${today}`, ctx.picked()]
         : n
           ? [fibre, `${homes(n)}: ${ctx.picked()}`, say]
           : ctx.whole
@@ -247,11 +245,11 @@ export function setupHistory(app, head) {
             : [fibre, `${!s && ctx.r.level !== "country" && !ctx.r.held ? "of the whole area " : ""}${say}`];
     head(
       s ? s.name : ctx.r.name,
-      s ? `${s.state} ${s.postcode || ""}` : null,
+      s ? `${s.state}${back ? ", " + when : " " + (s.postcode || "")}` : back ? when : null,
       big,
       text,
-      rows,
-      n && road ? n : ctx.total,
+      now.counts ? statusRows(now.counts) : ctx.rows,
+      n && !road ? total : z,
       n || undefined,
       picked,
     );
