@@ -534,8 +534,11 @@ export function setupBox(app, parts) {
         : "",
     );
     // drawing the same list again would swallow a click that is halfway through
-    if (f || list.textContent !== report.textContent || !report.querySelector(".item"))
+    if (f || list.textContent !== report.textContent || !report.querySelector(".item")) {
+      const had = report.contains(document.activeElement);
       report.replaceChildren(...list.childNodes);
+      if (had) $("tab-" + tab).focus({ preventScroll: true }); // what they were on has gone
+    }
   }
 
   // ---- drawing ----

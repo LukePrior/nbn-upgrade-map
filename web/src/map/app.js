@@ -240,6 +240,11 @@ e.on("error", async ({ message, retry }) => {
 
 // ---- places ----
 const smooth = () => (calm.matches ? 0 : 900);
+/** Somewhere new: its name and figures now, not when the map settles, and the keyboard and screen readers go to its name. */
+const atName = () => {
+  panel.box.draw();
+  if ($("results").hidden) $("name").focus({ preventScroll: true });
+};
 export var app = {
   e,
   map,
@@ -262,8 +267,7 @@ export var app = {
     if (sheet.phone.matches) sheet.set(0);
     try {
       await e.open(key);
-      panel.box.draw(); // its name and figures now, not when the map settles
-      if ($("results").hidden) $("name").focus({ preventScroll: true });
+      atName();
     } catch {}
     arrive(move);
   },
@@ -338,11 +342,13 @@ export var app = {
     history.pushState({ nbn: 1 }, "", e.url());
     panel.box.hold(a);
     history.replaceState({ nbn: 1 }, "", e.url());
+    atName();
   },
   country() {
     e.leave();
     panel.box.release();
     map.easeTo({ center: home.center, zoom: home.zoom, duration: app.calm.matches ? 0 : 700 });
+    atName();
   },
   state(k) {
     e.leave();

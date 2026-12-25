@@ -533,6 +533,33 @@ test("Escape goes back to what opened the card", async () => {
   assert.match(await p.evaluate(() => document.activeElement.className), /cell/);
 });
 
+test("the keyboard's place isn't lost when what it was on goes away", async () => {
+  const p = await visit("/nsw/marrickville/"),
+    on = () => p.evaluate(() => document.activeElement.innerText.trim());
+  await drawn(p);
+  await tab(p, "Streets");
+  await p.waitForSelector("#report .item");
+  await p.focus("#report .item");
+  await p.keyboard.press("Enter");
+  await until(on, /All streets/);
+  await p.keyboard.press("Escape");
+  await until(on, /^Streets$/);
+  await tab(p, "Overview");
+  await p.waitForSelector("#report .checked button");
+  await p.focus("#report .checked button");
+  await p.keyboard.press("Enter");
+  await until(on, /^Sydney, /);
+  await p.evaluate(() => {
+    const address = "9999 Illawarra Road, Marrickville, NSW";
+    window.fetch = ((real) => (u, o) =>
+      /\/api\/address/.test(u)
+        ? Promise.resolve(Response.json({ suggestions: [{ address, suburb: "Marrickville", state: "NSW" }] }))
+        : real(u, o))(window.fetch);
+  });
+  await find(p, "9999 illawarra road marrickville");
+  await until(on, /^We don't have that address$/);
+});
+
 test("a browser that can't draw the map still shows the figures", async () => {
   const p = await visit("/nsw/marrickville/", { nogl: true, width: 390, height: 844 });
   await until(() => text(p, "#veil"), /can't draw the map/);
