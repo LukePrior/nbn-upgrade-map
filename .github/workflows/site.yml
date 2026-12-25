@@ -1,10 +1,10 @@
 name: Update the site
 # Rebuilds the map from the latest results and publishes it: after each run of the updater, or by hand. See web/README.md.
 on:
-  workflow_run:
-    workflows: ['Suburb Automatic']
-    types: [completed]
-    branches: [main]
+  # Sent by the updater (auto.yml) after a successful run, and what the old site is published on too. "workflow_run" doesn't
+  # work here: GitHub never fires it for runs its own bot started, and the updater restarts itself that way.
+  repository_dispatch:
+    types: [static-deploy]
   workflow_dispatch:
     inputs:
       force:
@@ -20,8 +20,8 @@ concurrency:
 
 jobs:
   site:
-    # The repository variable PUBLISH_SITE turns this on and off. A failed run of the updater saved nothing new.
-    if: ${{ vars.PUBLISH_SITE == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') }}
+    # The repository variable PUBLISH_SITE turns this on and off.
+    if: ${{ vars.PUBLISH_SITE == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
