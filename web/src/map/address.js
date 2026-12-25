@@ -319,18 +319,14 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
       h(
         "div",
         { style: "margin-top:12px" },
-        drawer(
-          "NBN's own record",
-          async () => [
-            await rawFields(a),
-            h(
-              "a",
-              { cls: "link small", href: NBN_CHECK_URL, target: "_blank", rel: "noopener" },
-              "Check on NBN's site",
-            ),
-          ],
-          raw,
-        ),
+        drawer("NBN's own record", async () => [
+          await rawFields(a),
+          h(
+            "a",
+            { cls: "link small", href: NBN_CHECK_URL, target: "_blank", rel: "noopener" },
+            "Check on NBN's site",
+          ),
+        ]),
       ),
     ]);
     if (units.length > 2)
