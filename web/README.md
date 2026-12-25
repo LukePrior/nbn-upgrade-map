@@ -49,6 +49,19 @@ A data file never changes once it's published, so browsers keep it for good, and
 
 **Going back:** first set `PUBLISH_SITE` to `false`, or the next run publishes again. Then either `npx wrangler rollback` for the version before, or, in Cloudflare's dashboard, delete the Worker route `nbn.lukeprior.com/*` to put the old site back.
 
+**Switching over** from the old site (`site/`, on Cloudflare Pages) to this one:
+
+1. Before: get a free key for the street map from <https://carto.com/basemaps>, allowed on `nbn.lukeprior.com`, the beta and the workers.dev address, and add it to CARTO's addresses in `src/engine/streets.js`.
+2. Before: check that `curl -s https://nbn.lukeprior.com/nsw/marrickville/` mentions `"/main.js"`. Without that, the new site's links would be blank after going back.
+3. On the day: in Cloudflare's dashboard, add the route `nbn.lukeprior.com/*` to the Worker `nbn-map-site`. Leave the Pages site alone.
+4. Search for an address there in a browser. Updates are only checked at the workers.dev address, so also look with `curl -sI`: `/` and `/nsw/marrickville/` answer 200 with `max-age=0` and no `x-robots-tag`; `/?suburb=marrickville&state=nsw` answers 301 with `no-store`; `/nsw/nowhere/` answers 404; and `/robots.txt` names the sitemap. Browsers can show someone the old home page for up to 4 hours more.
+5. Delete the variable `PICTURES_AT` and run `site.yml` by hand, or shared links keep fetching their pictures from the beta.
+6. Merge the change to the repository's front page (branch `fix/polish-frontpage`).
+7. In Search Console, submit `https://nbn.lukeprior.com/sitemap.xml` again.
+8. After, once 5 is live: send `beta.nbn.lukeprior.com/*` to the same path on the real address with a Cloudflare redirect rule (302), and close issue #485. A redirect in the Worker would miss the pages. To go back to the old site, turn the rule off first: the old site's notice links to the beta.
+9. A month later, when going back is off the table: take out the copying of `main.js` and `main.css` in `scripts/build.mjs`, and `code/sitemap.py` with its step in `auto.yml`. Keep the step that sends `static-deploy`: it starts `site.yml`.
+10. Only then delete `static.yml`, `site/` and the Pages project.
+
 If a run stops because "far more changed than usual" and that's right (the first run ever, or after a few days without one), start it by hand with *force*. `state/state-0.tar` to `state-3.tar` in the bucket are weekly copies of the saved history.
 
 It needs the secrets `CLOUDFLARE_SITE_TOKEN` (Workers Scripts: edit, Workers R2 Storage: edit) and `CLOUDFLARE_ACCOUNT_ID`.
