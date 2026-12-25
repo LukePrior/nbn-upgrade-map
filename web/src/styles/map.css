@@ -35,11 +35,6 @@ body {
   border-radius: 6px;
   font-size: 14px;
 }
-.nomap #search,
-.nomap #panel,
-.nomap #maker {
-  display: none;
-}
 @media (forced-colors: active) {
   [aria-pressed="true"],
   [aria-current] {
@@ -1399,4 +1394,34 @@ div.opt:hover {
   #tabs button[aria-selected="true"] {
     border-color: Highlight;
   }
+}
+/* No WebGL: the figures become an ordinary page to read, under the message */
+.nomap,
+.nomap body {
+  height: auto;
+  overflow: auto;
+}
+.nomap body {
+  display: flex;
+  flex-direction: column;
+}
+.nomap :is(#search, #cap, #grab, #tabs, #share, #canvas, #maker),
+.nomap #panel:after {
+  display: none;
+}
+.nomap :is(#panel, #scroll, #map, #veil) {
+  all: revert;
+}
+.nomap #veil {
+  padding: 0 16px;
+  text-align: center;
+}
+.nomap #panel {
+  order: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.nomap #report :is(p, h3) {
+  margin-top: 14px;
 }
