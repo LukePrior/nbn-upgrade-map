@@ -1,27 +1,9 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-24T05:01:55.553561",
+ "generated": "2026-12-25T20:47:48.174996",
  "suburb": "GOLDSBOROUGH",
+ "matches_rechecked": "2026-12-25",
  "features": [
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73833794,
-     -17.15313802
-    ]
-   },
-   "properties": {
-    "name": "LOT 121 ORE CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000193146333",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD158937205",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
   {
    "type": "Feature",
    "geometry": {
@@ -33,11 +15,11 @@
    },
    "properties": {
     "name": "LOT 5 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000097694268",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158937207",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -56,7 +38,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158937211",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -70,11 +53,11 @@
    },
    "properties": {
     "name": "LOT 4 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000084424645",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158945817",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -94,7 +77,8 @@
     "gnaf_pid": "GAQLD158946536",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -113,7 +97,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158946539",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -127,11 +112,11 @@
    },
    "properties": {
     "name": "LOT 98 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000060650767",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158946544",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -145,30 +130,14 @@
    },
    "properties": {
     "name": "LOT 1 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000190314371",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
+    "locID": "LOC000097335597",
+    "tech": "FTTN",
+    "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD158947356",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73833794,
-     -17.15313802
-    ]
-   },
-   "properties": {
-    "name": "LOT 119 ORE CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000129637302",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD158947359",
+    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -182,11 +151,11 @@
    },
    "properties": {
     "name": "LOT 10 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000072673617",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158948146",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -200,13 +169,11 @@
    },
    "properties": {
     "name": "LOT 3 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000129862803",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158948148",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -220,13 +187,11 @@
    },
    "properties": {
     "name": "LOT 1 DOWNING ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000068782077",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161130108",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "nearby"
    }
   },
   {
@@ -240,33 +205,11 @@
    },
    "properties": {
     "name": "LOT 3 DOWNING ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000068782077",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161130109",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74108259,
-     -17.21204704
-    ]
-   },
-   "properties": {
-    "name": "LOT 101 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000065975444",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD161163241",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -280,13 +223,11 @@
    },
    "properties": {
     "name": "LOT 11 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000065975444",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161163243",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -300,10 +241,11 @@
    },
    "properties": {
     "name": "LOT 152 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000197225491",
+    "locID": null,
     "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161163244"
+    "gnaf_pid": "GAQLD161163244",
+    "match": "unknown"
    }
   },
   {
@@ -317,13 +259,11 @@
    },
    "properties": {
     "name": "LOT 2 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000008274371",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161163245",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -341,81 +281,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161163246",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74660112,
-     -17.15255931
-    ]
-   },
-   "properties": {
-    "name": "LOT 898 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124970159",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161163249",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74815386,
-     -17.1507829
-    ]
-   },
-   "properties": {
-    "name": "LOT 899 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124903984",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161163250",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.75054489,
-     -17.15004928
-    ]
-   },
-   "properties": {
-    "name": "LOT 900 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124903984",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161163252",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74341529,
-     -17.20370584
-    ]
-   },
-   "properties": {
-    "name": "LOT 95 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000005736592",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161163254",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -429,31 +296,11 @@
    },
    "properties": {
     "name": "LOT 9 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000017431735",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161163257",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74669454,
-     -17.15871061
-    ]
-   },
-   "properties": {
-    "name": "LOT 897 PANNIKIN STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000129637167",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
-    "gnaf_pid": "GAQLD161270535",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -471,7 +318,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161367419",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -485,13 +333,11 @@
    },
    "properties": {
     "name": "110 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000129759490",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161470702",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -509,7 +355,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161784088",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -527,7 +374,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161784089",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -547,7 +395,8 @@
     "gnaf_pid": "GAQLD161951817",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -565,24 +414,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161955011",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73543134,
-     -17.15718452
-    ]
-   },
-   "properties": {
-    "name": "188 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000197225750",
-    "tech": "NULL",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161955012"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -602,7 +435,8 @@
     "gnaf_pid": "GAQLD161955013",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -620,7 +454,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161955014",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -638,7 +473,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161955015",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -656,7 +492,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161955016",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -676,81 +513,8 @@
     "gnaf_pid": "GAQLD161955017",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.7546268,
-     -17.14276255
-    ]
-   },
-   "properties": {
-    "name": "LOT 2 DOWNING ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000068782077",
-    "tech": "WIRELESS",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162023372",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74321515,
-     -17.15310548
-    ]
-   },
-   "properties": {
-    "name": "LOT 901 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124903984",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162032637",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74312618,
-     -17.15280462
-    ]
-   },
-   "properties": {
-    "name": "LOT 902 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124970159",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162032638",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73902779,
-     -17.15352697
-    ]
-   },
-   "properties": {
-    "name": "LOT 903 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124970159",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162032639",
-    "tech_change_status": "Not Planned"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -764,11 +528,11 @@
    },
    "properties": {
     "name": "LOT 999 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124970159",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162032640",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -782,13 +546,11 @@
    },
    "properties": {
     "name": "101 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000065975444",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162086501",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -825,7 +587,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162086503",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -845,47 +608,8 @@
     "gnaf_pid": "GAQLD162086504",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74011681,
-     -17.15726007
-    ]
-   },
-   "properties": {
-    "name": "LOT 83 COSTAIN STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000011910699",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
-    "gnaf_pid": "GAQLD162600523",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74423768,
-     -17.1549122
-    ]
-   },
-   "properties": {
-    "name": "LOT 70 INGOT CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000129616164",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
-    "gnaf_pid": "GAQLD162604437",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -905,7 +629,8 @@
     "gnaf_pid": "GAQLD162664548",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -925,7 +650,8 @@
     "gnaf_pid": "GAQLD162667627",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -945,7 +671,8 @@
     "gnaf_pid": "GAQLD162700772",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -965,7 +692,8 @@
     "gnaf_pid": "GAQLD162701960",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1023,7 +751,8 @@
     "gnaf_pid": "GAQLD162737605",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1081,7 +810,8 @@
     "gnaf_pid": "GAQLD162844903",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1101,7 +831,8 @@
     "gnaf_pid": "GAQLD162844904",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1120,7 +851,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162844905",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1140,7 +872,8 @@
     "gnaf_pid": "GAQLD162844906",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1179,7 +912,8 @@
     "gnaf_pid": "GAQLD162845265",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1199,7 +933,8 @@
     "gnaf_pid": "GAQLD162845266",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1219,7 +954,8 @@
     "gnaf_pid": "GAQLD162845267",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1239,7 +975,8 @@
     "gnaf_pid": "GAQLD162845268",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1315,7 +1052,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162845273",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1335,7 +1073,8 @@
     "gnaf_pid": "GAQLD162845274",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1374,7 +1113,8 @@
     "gnaf_pid": "GAQLD162845276",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1471,7 +1211,8 @@
     "gnaf_pid": "GAQLD162845299",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1491,7 +1232,8 @@
     "gnaf_pid": "GAQLD162845300",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1626,9 +1368,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162846056",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1746,7 +1488,8 @@
     "gnaf_pid": "GAQLD162846238",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1842,7 +1585,8 @@
     "gnaf_pid": "GAQLD162846243",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1862,7 +1606,8 @@
     "gnaf_pid": "GAQLD162846244",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1882,7 +1627,8 @@
     "gnaf_pid": "GAQLD162846245",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1902,7 +1648,8 @@
     "gnaf_pid": "GAQLD162846246",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1961,7 +1708,8 @@
     "gnaf_pid": "GAQLD162846250",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2000,7 +1748,8 @@
     "gnaf_pid": "GAQLD162846252",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2072,11 +1821,13 @@
    "properties": {
     "name": "62-64 GOLDEN STREET GOLDSBOROUGH 4865",
     "locID": "LOC000142361444",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162846256",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2096,7 +1847,8 @@
     "gnaf_pid": "GAQLD162846257",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2155,7 +1907,8 @@
     "gnaf_pid": "GAQLD162846260",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2175,7 +1928,8 @@
     "gnaf_pid": "GAQLD162846261",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2214,7 +1968,8 @@
     "gnaf_pid": "GAQLD162846264",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2234,7 +1989,8 @@
     "gnaf_pid": "GAQLD162846265",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2292,7 +2048,8 @@
     "gnaf_pid": "GAQLD162847608",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2312,7 +2069,8 @@
     "gnaf_pid": "GAQLD162847609",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2331,7 +2089,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162847610",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2410,7 +2169,8 @@
     "gnaf_pid": "GAQLD162847614",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2430,7 +2190,8 @@
     "gnaf_pid": "GAQLD162847615",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2470,7 +2231,8 @@
     "gnaf_pid": "GAQLD162848337",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2508,7 +2270,8 @@
     "gnaf_pid": "GAQLD162848339",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2548,7 +2311,8 @@
     "gnaf_pid": "GAQLD162849080",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2568,7 +2332,8 @@
     "gnaf_pid": "GAQLD162849081",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2608,7 +2373,8 @@
     "gnaf_pid": "GAQLD162849083",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2627,7 +2393,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162849084",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2707,7 +2474,8 @@
     "gnaf_pid": "GAQLD162850186",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2747,7 +2515,8 @@
     "gnaf_pid": "GAQLD162851371",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2787,7 +2556,8 @@
     "gnaf_pid": "GAQLD162851373",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2926,7 +2696,8 @@
     "gnaf_pid": "GAQLD162851380",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2946,7 +2717,8 @@
     "gnaf_pid": "GAQLD162851381",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2966,7 +2738,8 @@
     "gnaf_pid": "GAQLD162851382",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3005,7 +2778,8 @@
     "gnaf_pid": "GAQLD162851384",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3039,12 +2813,12 @@
    "properties": {
     "name": "45-47 WINDLASS STREET GOLDSBOROUGH 4865",
     "locID": "LOC000086537257",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162851386",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3064,7 +2838,8 @@
     "gnaf_pid": "GAQLD162851387",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3104,7 +2879,8 @@
     "gnaf_pid": "GAQLD162851389",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3124,7 +2900,8 @@
     "gnaf_pid": "GAQLD162851390",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3203,7 +2980,8 @@
     "gnaf_pid": "GAQLD162851394",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3223,7 +3001,8 @@
     "gnaf_pid": "GAQLD162851395",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3243,7 +3022,8 @@
     "gnaf_pid": "GAQLD162851396",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3263,7 +3043,8 @@
     "gnaf_pid": "GAQLD162851397",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3283,7 +3064,8 @@
     "gnaf_pid": "GAQLD162851398",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3303,7 +3085,8 @@
     "gnaf_pid": "GAQLD162851399",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3342,7 +3125,8 @@
     "gnaf_pid": "GAQLD162851401",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3400,7 +3184,8 @@
     "gnaf_pid": "GAQLD162924471",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3459,7 +3244,8 @@
     "gnaf_pid": "GAQLD162937233",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3479,7 +3265,8 @@
     "gnaf_pid": "GAQLD162937234",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3499,7 +3286,8 @@
     "gnaf_pid": "GAQLD162937235",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3517,7 +3305,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162938648",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -3535,7 +3324,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162938649",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -3553,7 +3343,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162938651",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -3593,7 +3384,8 @@
     "gnaf_pid": "GAQLD162938654",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3613,7 +3405,8 @@
     "gnaf_pid": "GAQLD162938656",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3633,7 +3426,8 @@
     "gnaf_pid": "GAQLD162951711",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3769,7 +3563,8 @@
     "gnaf_pid": "GAQLD162952331",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3807,9 +3602,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162952333",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3849,7 +3644,8 @@
     "gnaf_pid": "GAQLD162952618",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3888,7 +3684,8 @@
     "gnaf_pid": "GAQLD162952620",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3928,7 +3725,8 @@
     "gnaf_pid": "GAQLD162952622",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3948,7 +3746,8 @@
     "gnaf_pid": "GAQLD162952623",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3968,7 +3767,8 @@
     "gnaf_pid": "GAQLD162952624",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3988,7 +3788,8 @@
     "gnaf_pid": "GAQLD162952625",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4008,7 +3809,8 @@
     "gnaf_pid": "GAQLD162952626",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4047,7 +3849,8 @@
     "gnaf_pid": "GAQLD162952628",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4067,7 +3870,8 @@
     "gnaf_pid": "GAQLD162952629",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4101,12 +3905,12 @@
    "properties": {
     "name": "61-63 COSTAIN STREET GOLDSBOROUGH 4865",
     "locID": "LOC000111657736",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162952631",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4126,7 +3930,8 @@
     "gnaf_pid": "GAQLD162952632",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4146,7 +3951,8 @@
     "gnaf_pid": "GAQLD162952633",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4223,7 +4029,8 @@
     "gnaf_pid": "GAQLD162952637",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4243,7 +4050,8 @@
     "gnaf_pid": "GAQLD162953599",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4321,7 +4129,8 @@
     "gnaf_pid": "GAQLD162953603",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4341,7 +4150,8 @@
     "gnaf_pid": "GAQLD162953604",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4453,10 +4263,11 @@
    },
    "properties": {
     "name": "LOT 1 FAIRWEATHER ACCESS GOLDSBOROUGH 4865",
-    "locID": "LOC000193979206",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162954312"
+    "gnaf_pid": "GAQLD162954312",
+    "match": "unknown"
    }
   },
   {
@@ -4470,10 +4281,11 @@
    },
    "properties": {
     "name": "LOT 2 FAIRWEATHER ACCESS GOLDSBOROUGH 4865",
-    "locID": "LOC000193979206",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162954313"
+    "gnaf_pid": "GAQLD162954313",
+    "match": "unknown"
    }
   },
   {
@@ -4569,7 +4381,8 @@
     "gnaf_pid": "GAQLD162955256",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4628,7 +4441,8 @@
     "gnaf_pid": "GAQLD162955259",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4667,7 +4481,8 @@
     "gnaf_pid": "GAQLD162955261",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4687,7 +4502,8 @@
     "gnaf_pid": "GAQLD162955262",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4784,7 +4600,8 @@
     "gnaf_pid": "GAQLD162955267",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4804,7 +4621,8 @@
     "gnaf_pid": "GAQLD162955268",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4824,7 +4642,8 @@
     "gnaf_pid": "GAQLD162955269",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4844,7 +4663,8 @@
     "gnaf_pid": "GAQLD162955270",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4864,7 +4684,8 @@
     "gnaf_pid": "GAQLD162955271",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4884,7 +4705,8 @@
     "gnaf_pid": "GAQLD162955272",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4923,7 +4745,8 @@
     "gnaf_pid": "GAQLD162955274",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4943,7 +4766,8 @@
     "gnaf_pid": "GAQLD162955275",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4963,7 +4787,8 @@
     "gnaf_pid": "GAQLD162955276",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5079,27 +4904,8 @@
     "gnaf_pid": "GAQLD162955282",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74910346,
-     -17.14384588
-    ]
-   },
-   "properties": {
-    "name": "LOT 217 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000071907208",
-    "tech": "WIRELESS",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162955283",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5119,7 +4925,8 @@
     "gnaf_pid": "GAQLD162956542",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5139,7 +4946,8 @@
     "gnaf_pid": "GAQLD162956543",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5178,7 +4986,8 @@
     "gnaf_pid": "GAQLD162957989",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5274,7 +5083,8 @@
     "gnaf_pid": "GAQLD162959616",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5352,7 +5162,8 @@
     "gnaf_pid": "GAQLD162959623",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5371,7 +5182,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162961368",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5409,7 +5221,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162961632",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5429,7 +5242,8 @@
     "gnaf_pid": "GAQLD162961633",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5449,7 +5263,8 @@
     "gnaf_pid": "GAQLD162961636",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5489,7 +5304,8 @@
     "gnaf_pid": "GAQLD162962873",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5507,9 +5323,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162962874",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5607,7 +5423,8 @@
     "gnaf_pid": "GAQLD162962879",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5800,7 +5617,8 @@
     "gnaf_pid": "GAQLD162965235",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5897,7 +5715,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162965240",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5917,7 +5736,8 @@
     "gnaf_pid": "GAQLD162965241",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5975,7 +5795,8 @@
     "gnaf_pid": "GAQLD162967219",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6133,7 +5954,8 @@
     "gnaf_pid": "GAQLD162967227",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6290,7 +6112,8 @@
     "gnaf_pid": "GAQLD162967235",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6310,7 +6133,8 @@
     "gnaf_pid": "GAQLD162967236",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6349,7 +6173,8 @@
     "gnaf_pid": "GAQLD162967238",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6369,7 +6194,8 @@
     "gnaf_pid": "GAQLD162967239",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6389,7 +6215,8 @@
     "gnaf_pid": "GAQLD162967240",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6409,7 +6236,8 @@
     "gnaf_pid": "GAQLD162967241",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6448,7 +6276,8 @@
     "gnaf_pid": "GAQLD162967243",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6500,13 +6329,11 @@
    },
    "properties": {
     "name": "LOT 1 CATALANO ACCESS GOLDSBOROUGH 4865",
-    "locID": "LOC000173324109",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163013649",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -6526,7 +6353,8 @@
     "gnaf_pid": "GAQLD163015723",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6546,7 +6374,8 @@
     "gnaf_pid": "GAQLD163015724",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6566,7 +6395,8 @@
     "gnaf_pid": "GAQLD163015725",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6586,7 +6416,8 @@
     "gnaf_pid": "GAQLD163015726",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6606,7 +6437,8 @@
     "gnaf_pid": "GAQLD163015727",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6626,7 +6458,8 @@
     "gnaf_pid": "GAQLD163015728",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6646,7 +6479,8 @@
     "gnaf_pid": "GAQLD163017711",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6666,7 +6500,8 @@
     "gnaf_pid": "GAQLD163017712",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6686,7 +6521,8 @@
     "gnaf_pid": "GAQLD163017713",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6706,7 +6542,8 @@
     "gnaf_pid": "GAQLD163017714",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6726,7 +6563,8 @@
     "gnaf_pid": "GAQLD163017715",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6746,7 +6584,8 @@
     "gnaf_pid": "GAQLD163017716",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6766,7 +6605,8 @@
     "gnaf_pid": "GAQLD163017717",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6786,7 +6626,8 @@
     "gnaf_pid": "GAQLD163017718",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6806,7 +6647,8 @@
     "gnaf_pid": "GAQLD163017719",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6826,7 +6668,8 @@
     "gnaf_pid": "GAQLD163017720",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -6865,7 +6708,8 @@
     "gnaf_pid": "GAQLD163018164",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6923,7 +6767,8 @@
     "gnaf_pid": "GAQLD163018167",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6981,7 +6826,8 @@
     "gnaf_pid": "GAQLD163018170",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7034,13 +6880,11 @@
    },
    "properties": {
     "name": "2-4 PLACER STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000129650771",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163018173",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -7120,24 +6964,8 @@
     "gnaf_pid": "GAQLD163019529",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73449193,
-     -17.14729899
-    ]
-   },
-   "properties": {
-    "name": "36 CATALANO ACCESS GOLDSBOROUGH 4865",
-    "locID": "LOC000192912697",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163029353"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7165,24 +6993,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.74336638,
-     -17.21948582
-    ]
-   },
-   "properties": {
-    "name": "98 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000060650767",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163254394",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      145.75453047,
      -17.14905053
     ]
@@ -7190,12 +7000,12 @@
    "properties": {
     "name": "10-12 AITKEN CLOSE GOLDSBOROUGH 4865",
     "locID": "LOC000129637259",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163301139",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7255,7 +7065,8 @@
     "gnaf_pid": "GAQLD163301142",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7334,7 +7145,8 @@
     "gnaf_pid": "GAQLD163308353",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7373,7 +7185,8 @@
     "gnaf_pid": "GAQLD163309261",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7567,7 +7380,8 @@
     "gnaf_pid": "GAQLD163309271",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7623,7 +7437,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163316452",
-    "tech_change_status": "Eligible to Order"
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7819,7 +7635,8 @@
     "gnaf_pid": "GAQLD163316749",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7877,7 +7694,8 @@
     "gnaf_pid": "GAQLD163316752",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7916,7 +7734,8 @@
     "gnaf_pid": "GAQLD163316754",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7936,7 +7755,8 @@
     "gnaf_pid": "GAQLD425205621",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7955,7 +7775,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425378895",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7969,10 +7790,11 @@
    },
    "properties": {
     "name": "LOT 8 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000190302526",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425407600"
+    "gnaf_pid": "GAQLD425407600",
+    "match": "unknown"
    }
   },
   {
@@ -7986,11 +7808,12 @@
    },
    "properties": {
     "name": "1 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000190314371",
+    "locID": "LOC000190360789",
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425491370",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -8010,7 +7833,8 @@
     "gnaf_pid": "GAQLD425655403",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8028,7 +7852,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425750044",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -8048,7 +7873,8 @@
     "gnaf_pid": "GAQLD425837251",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8068,7 +7894,8 @@
     "gnaf_pid": "GAQLD719478696",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8088,7 +7915,8 @@
     "gnaf_pid": "GAQLD719707776",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8462,7 +8290,8 @@
     "locID": "LOC000179866111",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720117821"
+    "gnaf_pid": "GAQLD720117821",
+    "match": "exact"
    }
   },
   {
@@ -8612,10 +8441,11 @@
    },
    "properties": {
     "name": "5-7 BANNER STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000184092919",
+    "locID": "LOC000182552036",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720310136"
+    "gnaf_pid": "GAQLD720310136",
+    "match": "exact"
    }
   },
   {
@@ -8734,7 +8564,8 @@
     "locID": "LOC000182552070",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720312990"
+    "gnaf_pid": "GAQLD720312990",
+    "match": "exact"
    }
   },
   {
@@ -8904,7 +8735,8 @@
     "locID": "LOC000184092919",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720464042"
+    "gnaf_pid": "GAQLD720464042",
+    "match": "exact"
    }
   },
   {
@@ -9088,13 +8920,11 @@
    },
    "properties": {
     "name": "6-8 WINDLASS STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000012421301",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720543699",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9108,13 +8938,11 @@
    },
    "properties": {
     "name": "2-4 NUGGET CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000129655401",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720727421",
-    "tech_change_status": "Committed",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "match": "unknown"
    }
   },
   {
@@ -9128,11 +8956,11 @@
    },
    "properties": {
     "name": "1-5 PRESTIPINO CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000129637325",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720729582",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -9146,11 +8974,11 @@
    },
    "properties": {
     "name": "985-1007 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000124903984",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720730613",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -9164,13 +8992,11 @@
    },
    "properties": {
     "name": "111 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000176331297",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720730714",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9184,12 +9010,11 @@
    },
    "properties": {
     "name": "1-3 COSTAIN STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000039958599",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720730757",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9203,13 +9028,11 @@
    },
    "properties": {
     "name": "1-3 PROSPECTOR STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000103152694",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720732718",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9223,13 +9046,11 @@
    },
    "properties": {
     "name": "1-3 FOSSICKER CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000067053232",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720732978",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9243,13 +9064,11 @@
    },
    "properties": {
     "name": "2 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000008274371",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720733086",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9263,13 +9082,11 @@
    },
    "properties": {
     "name": "6-8 DOCKERY STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000057455538",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720733138",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "nearby"
    }
   },
   {
@@ -9283,13 +9100,11 @@
    },
    "properties": {
     "name": "2-4 COSTAIN STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000065945620",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720733222",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9303,13 +9118,11 @@
    },
    "properties": {
     "name": "1-3 DRIFT CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000116178943",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720733896",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9323,11 +9136,11 @@
    },
    "properties": {
     "name": "87 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000060650767",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720733995",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -9341,13 +9154,11 @@
    },
    "properties": {
     "name": "1-3 GOLDEN STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000079891261",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720734777",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9361,13 +9172,11 @@
    },
    "properties": {
     "name": "2-4 MINESHAFT STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000129655486",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720735857",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9384,7 +9193,8 @@
     "locID": "LOC000193979206",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720736194"
+    "gnaf_pid": "GAQLD720736194",
+    "match": "exact"
    }
   },
   {
@@ -9418,12 +9228,11 @@
    },
    "properties": {
     "name": "2-4 LICENCE STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000062966937",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720736410",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9437,10 +9246,11 @@
    },
    "properties": {
     "name": "2-4 BANNER STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000182552070",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720736535"
+    "gnaf_pid": "GAQLD720736535",
+    "match": "nearby"
    }
   },
   {
@@ -9454,10 +9264,11 @@
    },
    "properties": {
     "name": "2-4 DOCKERY STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000179866111",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720736582"
+    "gnaf_pid": "GAQLD720736582",
+    "match": "nearby"
    }
   },
   {
@@ -9471,13 +9282,11 @@
    },
    "properties": {
     "name": "2-4 CRADLE CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000012424878",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720737924",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9491,13 +9300,11 @@
    },
    "properties": {
     "name": "1-3 CLAIM CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000129683502",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720738765",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9517,7 +9324,8 @@
     "gnaf_pid": "GAQLD720740142",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9531,12 +9339,11 @@
    },
    "properties": {
     "name": "2-4 PANNIKIN STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000129650759",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720740230",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9550,13 +9357,11 @@
    },
    "properties": {
     "name": "894 PANNIKIN STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000129637167",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720740411",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9570,13 +9375,11 @@
    },
    "properties": {
     "name": "1-3 HANSON STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000184201515",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720740601",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9590,13 +9393,11 @@
    },
    "properties": {
     "name": "2-4 BULLION STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000129659963",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720740896",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -9647,7 +9448,8 @@
     "locID": "LOC000189982593",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720863771"
+    "gnaf_pid": "GAQLD720863771",
+    "match": "exact"
    }
   },
   {
@@ -9681,7 +9483,8 @@
     "locID": "LOC000189982540",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720865949"
+    "gnaf_pid": "GAQLD720865949",
+    "match": "exact"
    }
   },
   {
@@ -9831,10 +9634,11 @@
    },
    "properties": {
     "name": "65-67 CATALANO ACCESS GOLDSBOROUGH 4865",
-    "locID": "LOC000189982689",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720978346"
+    "gnaf_pid": "GAQLD720978346",
+    "match": "unknown"
    }
   },
   {
@@ -9851,7 +9655,8 @@
     "locID": "LOC000189982689",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720979090"
+    "gnaf_pid": "GAQLD720979090",
+    "match": "exact"
    }
   },
   {
@@ -9865,10 +9670,11 @@
    },
    "properties": {
     "name": "2-4 CAPRICE PLACE GOLDSBOROUGH 4865",
-    "locID": "LOC000189982691",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720979241"
+    "gnaf_pid": "GAQLD720979241",
+    "match": "unknown"
    }
   },
   {
@@ -10125,7 +9931,8 @@
     "locID": "LOC000189982691",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720981601"
+    "gnaf_pid": "GAQLD720981601",
+    "match": "exact"
    }
   },
   {
@@ -10292,10 +10099,11 @@
    },
    "properties": {
     "name": "1 JUNJUM CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000190514241",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721062606"
+    "gnaf_pid": "GAQLD721062606",
+    "match": "nearby"
    }
   },
   {
@@ -10346,7 +10154,8 @@
     "locID": "LOC000190431247",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721064099"
+    "gnaf_pid": "GAQLD721064099",
+    "match": "exact"
    }
   },
   {
@@ -10416,7 +10225,8 @@
     "locID": "LOC000190007057",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721065129"
+    "gnaf_pid": "GAQLD721065129",
+    "match": "exact"
    }
   },
   {
@@ -10753,10 +10563,11 @@
    },
    "properties": {
     "name": "5 CHONGGORA STREET GOLDSBOROUGH 4865",
-    "locID": "LOC000190431247",
+    "locID": "LOC000190431321",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721068805"
+    "gnaf_pid": "GAQLD721068805",
+    "match": "exact"
    }
   },
   {
@@ -10875,7 +10686,8 @@
     "locID": "LOC000190514241",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721070615"
+    "gnaf_pid": "GAQLD721070615",
+    "match": "exact"
    }
   },
   {
@@ -11042,10 +10854,11 @@
    },
    "properties": {
     "name": "2-4 WINDSONG PLACE GOLDSBOROUGH 4865",
-    "locID": "LOC000190007057",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721147327"
+    "gnaf_pid": "GAQLD721147327",
+    "match": "nearby"
    }
   },
   {
@@ -11229,10 +11042,11 @@
    },
    "properties": {
     "name": "900 CATALANO ACCESS GOLDSBOROUGH 4865",
-    "locID": "LOC000192912737",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721149575"
+    "gnaf_pid": "GAQLD721149575",
+    "match": "nearby"
    }
   },
   {
@@ -11688,10 +11502,11 @@
    },
    "properties": {
     "name": "5 JARAR CLOSE GOLDSBOROUGH 4865",
-    "locID": "LOC000192088896",
+    "locID": "LOC000192088906",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721309510"
+    "gnaf_pid": "GAQLD721309510",
+    "match": "exact"
    }
   },
   {
@@ -11742,7 +11557,8 @@
     "locID": "LOC000192088968",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721311029"
+    "gnaf_pid": "GAQLD721311029",
+    "match": "exact"
    }
   },
   {
@@ -11810,7 +11626,8 @@
     "locID": "LOC000190302526",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721312084"
+    "gnaf_pid": "GAQLD721312084",
+    "match": "exact"
    }
   },
   {
@@ -11875,10 +11692,11 @@
    },
    "properties": {
     "name": "1 BALAM ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000192088968",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721312373"
+    "gnaf_pid": "GAQLD721312373",
+    "match": "unknown"
    }
   },
   {
@@ -11926,13 +11744,11 @@
    },
    "properties": {
     "name": "81 GOLDSBOROUGH ROAD GOLDSBOROUGH 4865",
-    "locID": "LOC000067101445",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721312536",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11966,7 +11782,8 @@
     "locID": "LOC000192088896",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721313604"
+    "gnaf_pid": "GAQLD721313604",
+    "match": "exact"
    }
   },
   {
@@ -12119,7 +11936,8 @@
     "locID": "LOC000192912650",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721425818"
+    "gnaf_pid": "GAQLD721425818",
+    "match": "exact"
    }
   },
   {
@@ -12224,7 +12042,8 @@
     "gnaf_pid": "GAQLD721430110",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12292,7 +12111,8 @@
     "locID": "LOC000192912737",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721433272"
+    "gnaf_pid": "GAQLD721433272",
+    "match": "exact"
    }
   },
   {
@@ -12309,7 +12129,8 @@
     "locID": "LOC000192912697",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721435011"
+    "gnaf_pid": "GAQLD721435011",
+    "match": "exact"
    }
   },
   {
@@ -12360,7 +12181,8 @@
     "locID": "LOC000189982540",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721451638"
+    "gnaf_pid": "GAQLD721451638",
+    "match": "exact"
    }
   },
   {
@@ -12385,8 +12207,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.74909616,
-     -17.1480592
+     145.74785376,
+     -17.14573734
     ]
    },
    "properties": {
@@ -12462,7 +12284,8 @@
     "locID": "LOC000189982593",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721692660"
+    "gnaf_pid": "GAQLD721692660",
+    "match": "exact"
    }
   },
   {
@@ -12479,7 +12302,8 @@
     "locID": "LOC000192912650",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721693304"
+    "gnaf_pid": "GAQLD721693304",
+    "match": "exact"
    }
   },
   {
@@ -13279,6 +13103,294 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721823380"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.73583393,
+     -17.15120853
+    ]
+   },
+   "properties": {
+    "name": "34-36 CATALANO ACCESS GOLDSBOROUGH 4865",
+    "locID": "LOC000193805286",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD721981214",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72991221,
+     -17.15133878
+    ]
+   },
+   "properties": {
+    "name": "22-24 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600821",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722068228",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.73021982,
+     -17.15254045
+    ]
+   },
+   "properties": {
+    "name": "21-23 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600710",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722068469",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72867484,
+     -17.15194791
+    ]
+   },
+   "properties": {
+    "name": "37-39 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600752",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722068629",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72983222,
+     -17.15240099
+    ]
+   },
+   "properties": {
+    "name": "25-27 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600723",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722068661",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72947722,
+     -17.15221119
+    ]
+   },
+   "properties": {
+    "name": "29-31 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600734",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722068849",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.73091163,
+     -17.15289845
+    ]
+   },
+   "properties": {
+    "name": "13-15 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600694",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722068887",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72738934,
+     -17.15132528
+    ]
+   },
+   "properties": {
+    "name": "53-55 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600799",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722068888",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.7283949,
+     -17.15104813
+    ]
+   },
+   "properties": {
+    "name": "30-32 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600809",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069091",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72784518,
+     -17.1518679
+    ]
+   },
+   "properties": {
+    "name": "45-47 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600775",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069270",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72907509,
+     -17.15206546
+    ]
+   },
+   "properties": {
+    "name": "33-35 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600747",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069660",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72827625,
+     -17.15187013
+    ]
+   },
+   "properties": {
+    "name": "41-43 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600768",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069745",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.7291298,
+     -17.15121909
+    ]
+   },
+   "properties": {
+    "name": "26-28 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600813",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069750",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.73061533,
+     -17.1527295
+    ]
+   },
+   "properties": {
+    "name": "17-19 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600706",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069776",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.7303774,
+     -17.15170962
+    ]
+   },
+   "properties": {
+    "name": "18-20 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600832",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069796",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.72747632,
+     -17.15172352
+    ]
+   },
+   "properties": {
+    "name": "49-51 GALEANO AVENUE GOLDSBOROUGH 4865",
+    "locID": "LOC000195600781",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD722069801",
+    "match": "exact"
    }
   }
  ]
