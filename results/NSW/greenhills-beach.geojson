@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-23T13:17:12.707262",
+ "generated": "2026-12-25T11:58:51.770336",
  "suburb": "GREENHILLS BEACH",
+ "matches_rechecked": "2026-12-25",
  "features": [
   {
    "type": "Feature",
@@ -33,11 +34,12 @@
     "name": "422 CAPTAIN COOK DRIVE GREENHILLS BEACH 2230",
     "locID": "LOC000120633104",
     "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "upgrade": "FTTP_SA",
     "gnaf_pid": "GANSW718188711",
-    "tech_change_status": "Committed",
+    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Dec 2026"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2808,7 +2810,8 @@
     "locID": "LOC000134742232",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718500731"
+    "gnaf_pid": "GANSW718500731",
+    "match": "exact"
    }
   },
   {
@@ -2995,7 +2998,8 @@
     "locID": "LOC000134742307",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718500742"
+    "gnaf_pid": "GANSW718500742",
+    "match": "exact"
    }
   },
   {
@@ -3488,7 +3492,8 @@
     "locID": "LOC000134742041",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718501794"
+    "gnaf_pid": "GANSW718501794",
+    "match": "exact"
    }
   },
   {
@@ -3995,10 +4000,11 @@
    },
    "properties": {
     "name": "1 SHIPSTERN STREET GREENHILLS BEACH 2230",
-    "locID": "LOC000134742232",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718509093"
+    "gnaf_pid": "GANSW718509093",
+    "match": "nearby"
    }
   },
   {
@@ -4012,10 +4018,11 @@
    },
    "properties": {
     "name": "2 SHIPSTERN STREET GREENHILLS BEACH 2230",
-    "locID": "LOC000134742307",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718509096"
+    "gnaf_pid": "GANSW718509096",
+    "match": "nearby"
    }
   },
   {
@@ -4029,10 +4036,11 @@
    },
    "properties": {
     "name": "2 WATEGOS STREET GREENHILLS BEACH 2230",
-    "locID": "LOC000134742041",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718510517"
+    "gnaf_pid": "GANSW718510517",
+    "match": "nearby"
    }
   },
   {
@@ -4114,10 +4122,11 @@
    },
    "properties": {
     "name": "1 BROLGA AVENUE GREENHILLS BEACH 2230",
-    "locID": "LOC000164004870",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718862197"
+    "gnaf_pid": "GANSW718862197",
+    "match": "nearby"
    }
   },
   {
@@ -4542,7 +4551,8 @@
     "locID": "LOC000164005301",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719074238"
+    "gnaf_pid": "GANSW719074238",
+    "match": "exact"
    }
   },
   {
@@ -4593,7 +4603,8 @@
     "locID": "LOC000164004870",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719074425"
+    "gnaf_pid": "GANSW719074425",
+    "match": "exact"
    }
   },
   {
@@ -5168,10 +5179,11 @@
    },
    "properties": {
     "name": "23 CRANE STREET GREENHILLS BEACH 2230",
-    "locID": "LOC000164005301",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719076891"
+    "gnaf_pid": "GANSW719076891",
+    "match": "nearby"
    }
   },
   {
@@ -5630,7 +5642,8 @@
     "locID": "LOC000170868060",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719078824"
+    "gnaf_pid": "GANSW719078824",
+    "match": "exact"
    }
   },
   {
@@ -5749,7 +5762,8 @@
     "locID": "LOC000164004681",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719078909"
+    "gnaf_pid": "GANSW719078909",
+    "match": "exact"
    }
   },
   {
@@ -5902,7 +5916,8 @@
     "locID": "LOC000164133622",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719080206"
+    "gnaf_pid": "GANSW719080206",
+    "match": "exact"
    }
   },
   {
@@ -6267,8 +6282,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     151.16402288,
-     -34.03781691
+     151.16408947,
+     -34.03776013
     ]
    },
    "properties": {
@@ -6811,33 +6826,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     151.16415818,
-     -34.03770259
-    ]
-   },
-   "properties": {
-    "name": "UNIT 205, 70 SHOREBIRD PARADE GREENHILLS BEACH 2230",
-    "locID": "LOC000164004681",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719233180"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      151.15898425,
      -34.03985094
     ]
    },
    "properties": {
     "name": "4 PEREGRINE DRIVE GREENHILLS BEACH 2230",
-    "locID": "LOC000164133622",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719666358"
+    "gnaf_pid": "GANSW719666358",
+    "match": "nearby"
    }
   },
   {
@@ -6851,10 +6850,11 @@
    },
    "properties": {
     "name": "6 PEREGRINE DRIVE GREENHILLS BEACH 2230",
-    "locID": "LOC000170868060",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719666846"
+    "gnaf_pid": "GANSW719666846",
+    "match": "nearby"
    }
   },
   {
