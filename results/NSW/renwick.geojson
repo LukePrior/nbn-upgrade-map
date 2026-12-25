@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-23T06:18:50.391031",
+ "generated": "2026-12-25T08:23:38.447562",
  "suburb": "RENWICK",
+ "matches_rechecked": "2026-12-25",
  "features": [
   {
    "type": "Feature",
@@ -1553,7 +1554,8 @@
     "gnaf_pid": "GANSW718401528",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1572,7 +1574,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANSW718401530",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -1603,12 +1606,11 @@
    },
    "properties": {
     "name": "1 MARY STREET RENWICK 2575",
-    "locID": "LOC000191162603",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW718461798",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -2234,10 +2236,11 @@
    },
    "properties": {
     "name": "19 CUPITT STREET RENWICK 2575",
-    "locID": "LOC000117965813",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718615133"
+    "gnaf_pid": "GANSW718615133",
+    "match": "nearby"
    }
   },
   {
@@ -3410,7 +3413,8 @@
     "locID": "LOC000152163558",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718864024"
+    "gnaf_pid": "GANSW718864024",
+    "match": "exact"
    }
   },
   {
@@ -4379,7 +4383,8 @@
     "locID": "LOC000117965813",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW718933907"
+    "gnaf_pid": "GANSW718933907",
+    "match": "exact"
    }
   },
   {
@@ -4733,7 +4738,8 @@
     "gnaf_pid": "GANSW719467698",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2029"
+    "target_eligibility_quarter": "Mar 2029",
+    "match": "exact"
    }
   },
   {
@@ -5743,7 +5749,8 @@
     "locID": "LOC000177281574",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719807026"
+    "gnaf_pid": "GANSW719807026",
+    "match": "exact"
    }
   },
   {
@@ -6406,7 +6413,8 @@
     "locID": "LOC000177281640",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719809746"
+    "gnaf_pid": "GANSW719809746",
+    "match": "exact"
    }
   },
   {
@@ -6440,7 +6448,8 @@
     "locID": "LOC000177281617",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719809779"
+    "gnaf_pid": "GANSW719809779",
+    "match": "exact"
    }
   },
   {
@@ -7352,8 +7361,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     150.47334377,
-     -34.45270087
+     150.47334373,
+     -34.45270119
     ]
    },
    "properties": {
@@ -8616,10 +8625,11 @@
    },
    "properties": {
     "name": "2 GARRAN AVENUE RENWICK 2575",
-    "locID": "LOC000152163558",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719879431"
+    "gnaf_pid": "GANSW719879431",
+    "match": "nearby"
    }
   },
   {
@@ -8650,10 +8660,11 @@
    },
    "properties": {
     "name": "4 CHALLONER RISE RENWICK 2575",
-    "locID": "LOC000177281574",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719902688"
+    "gnaf_pid": "GANSW719902688",
+    "match": "nearby"
    }
   },
   {
@@ -8667,10 +8678,11 @@
    },
    "properties": {
     "name": "8 CHALLONER RISE RENWICK 2575",
-    "locID": "LOC000177281617",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW719905292"
+    "gnaf_pid": "GANSW719905292",
+    "match": "nearby"
    }
   },
   {
@@ -9639,7 +9651,8 @@
     "locID": "LOC000177534437",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW720013032"
+    "gnaf_pid": "GANSW720013032",
+    "match": "exact"
    }
   },
   {
@@ -10115,7 +10128,8 @@
     "locID": "LOC000177534705",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW720016233"
+    "gnaf_pid": "GANSW720016233",
+    "match": "exact"
    }
   },
   {
@@ -10384,10 +10398,11 @@
    },
    "properties": {
     "name": "1 WINDEYER STREET RENWICK 2575",
-    "locID": "LOC000177534437",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW720019100"
+    "gnaf_pid": "GANSW720019100",
+    "match": "nearby"
    }
   },
   {
@@ -10588,10 +10603,11 @@
    },
    "properties": {
     "name": "2 MAXTED STREET RENWICK 2575",
-    "locID": "LOC000183869158",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW720172226"
+    "gnaf_pid": "GANSW720172226",
+    "match": "nearby"
    }
   },
   {
@@ -10611,7 +10627,8 @@
     "gnaf_pid": "GANSW720253389",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10631,7 +10648,8 @@
     "gnaf_pid": "GANSW720263288",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10651,7 +10669,8 @@
     "gnaf_pid": "GANSW720321674",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10719,7 +10738,8 @@
     "locID": "LOC000183869158",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW720392388"
+    "gnaf_pid": "GANSW720392388",
+    "match": "exact"
    }
   },
   {
@@ -11161,7 +11181,8 @@
     "locID": "LOC000117961829",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW720604095"
+    "gnaf_pid": "GANSW720604095",
+    "match": "exact"
    }
   },
   {
@@ -11181,7 +11202,8 @@
     "gnaf_pid": "GANSW720677576",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2029"
+    "target_eligibility_quarter": "Mar 2029",
+    "match": "exact"
    }
   },
   {
@@ -11200,7 +11222,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW720678720",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11641,10 +11664,11 @@
    },
    "properties": {
     "name": "SHOP 1, 55 RENWICK DRIVE RENWICK 2575",
-    "locID": "LOC000117961829",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW721178403"
+    "gnaf_pid": "GANSW721178403",
+    "match": "building"
    }
   },
   {
@@ -11675,10 +11699,11 @@
    },
    "properties": {
     "name": "11 CHALLONER RISE RENWICK 2575",
-    "locID": "LOC000177281640",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW721179030"
+    "gnaf_pid": "GANSW721179030",
+    "match": "nearby"
    }
   },
   {
@@ -11728,10 +11753,11 @@
    },
    "properties": {
     "name": "1 GREEN STREET RENWICK 2575",
-    "locID": "LOC000177534705",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANSW721493625"
+    "gnaf_pid": "GANSW721493625",
+    "match": "nearby"
    }
   }
  ]
