@@ -305,13 +305,7 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
         "p",
         { cls: "status" },
         swatch(raw && !then ? r : fr.id === "none" ? MODES.fibre.rows[MODES.fibre.to[a.kind]] : fr),
-        h(
-          "span",
-          {},
-          (then ? "Today: " : "") +
-            (raw && !then ? r.label : fr.id === "none" ? "No fibre upgrade listed yet" : fr.label) +
-            comingWhen(a),
-        ),
+        h("span", {}, (then ? "Today: " : "") + (raw && !then ? r.label : fr.label) + comingWhen(a)),
       ),
       h("p", { style: "margin-top:6px" }, says),
       unsure,
