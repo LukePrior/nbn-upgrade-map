@@ -56,7 +56,8 @@ let win = Q.get("view"),
   opened = null,
   asked = location.href;
 const home = nbnHome,
-  hasPage = (k) => k === nbnPage.key || app.panel?.all?.some((s) => s.key === k && s.total >= MIN_PAGE);
+  sized = (k) => app.panel?.all?.find((s) => s.key === k) || window.engine?.suburb(k), // the list can come after a quick first search
+  hasPage = (k) => k === nbnPage.key || sized(k)?.total >= MIN_PAGE;
 // Is this the address of a region's page? The page says so itself; later the list of regions does.
 const areaPath = (l) => l.pathname === nbnPage.area || !!app?.panel?.box?.areaAt(l.pathname);
 function toURL(s) {
