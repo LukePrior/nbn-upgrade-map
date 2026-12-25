@@ -194,7 +194,7 @@ test("the box doesn't change when the app takes over from the page", async () =>
 test("a link to something the page doesn't have starts blank, not with other figures", async () => {
   for (const [path, want] of [
     ["/nsw/marrickville/?only-status=fibre", /Has fibre\s+of/],
-    ["/nsw/marrickville/?date=2024-06-01", /have or can order fibre/],
+    ["/nsw/marrickville/?date=2024-06-01", /had or could order fibre/],
     ["/?at=-36.08,146.9,10", /in view/],
   ]) {
     const p = await visit(path, { before: watchBox });
@@ -340,10 +340,13 @@ test("History says which date it's on, and doesn't pass its figures off as anoth
   assert.match((await cells("Fibre coming"))[1], /^–/); // NBN didn't list these yet
   assert.match(await text(p, "#report"), /until November 2023/);
   await p.click("#unlight");
-  await until(() => text(p, "#lead"), /^\d+% have or can order fibre today$/);
+  // without a choice made by today's status, the headline is that date's, like the map and the table's first column
+  const then = await until(() => text(p, "#lead"), /^\d+% had or could order fibre$/);
+  assert.equal(then.split(" ")[0], (await cells("Has or can order"))[1]);
   await p.focus(".plot input");
   await p.keyboard.press("End");
   await name(p, /^Marrickville NSW 2204$/);
+  assert.equal(await text(p, "#lead"), `${(await cells("Has or can order"))[2]} have or can order fibre`);
   const spoken = await p.$eval(".plot input", (x) => x.getAttribute("aria-valuetext"));
   assert.equal(spoken, `Today, ${(await cells("Full fibre"))[2]} on full fibre`);
 });

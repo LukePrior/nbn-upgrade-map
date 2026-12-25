@@ -226,15 +226,20 @@ export function setupHistory(app, head) {
         .map(line),
     );
     // The same headline as on the other tabs: with choices, how many addresses they leave. The table compares then with now.
-    // Looking back, the date the map is on takes the postcode's place beside the name, and the headline says it's today's.
+    // Looking back, the date the map is on takes the postcode's place beside the name, and the headline is that date's too.
+    // Only choices made by today's status or connection keep today's, and say so: that's what picked the addresses.
     const s = ctx.s,
       back = !last && follows(ctx),
       n = ctx.list && !ctx.whole ? ctx.list.length : 0,
       kinds = app.filters.chosen.map((c) => c.kind),
       road = kinds.includes("street") && !kinds.includes("status") && !kinds.includes("date"),
-      [figure, says, of] = now.counts ? headline(now.counts) : [share(now.techs[0], z), "have fibre", ""],
+      past = back && p.counts && (!n || kinds.every((k) => k === "street")),
+      shown = past ? p : now,
+      [figure, says, of] = shown.counts
+        ? headline(shown.counts, past)
+        : [share(now.techs[0], z), "have fibre", ""],
       total = n ? app.filters.total : 0, // the suburb's own figures are for the date the map is on
-      today = back ? " today" : "",
+      today = back && !past ? " today" : "",
       say = says + today;
     const [big, text, picked] =
       n && !road
@@ -253,8 +258,8 @@ export function setupHistory(app, head) {
           : null,
       big,
       text,
-      now.counts ? statusRows(now.counts) : ctx.rows,
-      n && !road ? total : z,
+      shown.counts ? statusRows(shown.counts) : ctx.rows,
+      n && !road ? total : past ? a : z,
       n || undefined,
       picked,
     );
