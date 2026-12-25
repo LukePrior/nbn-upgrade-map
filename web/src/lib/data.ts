@@ -33,7 +33,8 @@ export interface Facts {
   streets: { name: string; rows: number[]; total: number }[];
   quarters: [string, number][];
   undated: number;
-  noneBy: number[];
+  noneBy: number[]; // those with no fibre planned, by technology
+  techs: number[]; // all of them, by technology
 }
 
 const folder = process.env.NBN_DATA;

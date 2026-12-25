@@ -11,6 +11,9 @@
     W = innerWidth,
     H = innerHeight,
     phone = matchMedia("(max-width:799px),(max-height:480px)").matches;
+  // A link can ask for something the page doesn't have the figures for: the box stays blank until they're here
+  if ((nbnPage.key ? /[?&](date|only-\w+)=/ : /[?&](suburb|date|at)=/).test(location.search))
+    document.documentElement.classList.add("wait");
   window.nbnReturning = (async () =>
     q.get("whatsnew") === "1" ||
     (!get("nbn-combined-news") &&

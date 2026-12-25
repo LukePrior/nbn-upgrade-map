@@ -1,20 +1,11 @@
 // The filters someone has chosen, the homes that are left, and those homes on the map (everything else fades).
 // One choice per question: status (or a target date, which is a finer status), connection, street. Counting is in facets.js.
+import { TECH } from "../lib/box.js";
 import { STATUS } from "../engine/modes.js";
 import { createFacets } from "./facets.js";
 const EMPTY = { type: "FeatureCollection", features: [] },
   LAYERS = ["lit-dots", "lit-fade"],
   KINDS = ["status", "date", "tech", "street"];
-export const TECH = {
-  FTTP: "Full fibre",
-  HFC: "Cable (HFC)",
-  FTTC: "FTTC",
-  FTTN: "FTTN",
-  FTTB: "FTTB",
-  WIRELESS: "Fixed wireless",
-  SATELLITE: "Satellite",
-  NULL: "Unknown connection",
-};
 const SPAN = { Mar: "Jan–Mar", Jun: "Apr–Jun", Sep: "Jul–Sep", Dec: "Oct–Dec" };
 export const shortDate = (q) =>
   q === "built"

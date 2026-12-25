@@ -1,0 +1,21 @@
+---
+// The tabs, colour key and counts as the app first draws them. It replaces them with working ones.
+import { TECHS } from "../core.js";
+import { MODES, statusRows } from "../engine/modes.js";
+import { noneBy, SHARE_COLOURS, SHARE_STEPS, SHORT, short, swatchStyle, TECH } from "../lib/box.js";
+import { fmt, shortDate } from "../lib/words.js";
+export interface Suburb { techs: number[]; postcode: string; date: string; due?: string }
+interface Props { counts: number[]; second: string; inside?: { name: string; path: string }; suburb?: Suburb }
+const { counts, second, inside, suburb } = Astro.props;
+const rows = statusRows(counts).filter((r: { count: number }) => r.count);
+const tint = (id: string) => MODES.fibre.rows.find((x: { id: string }) => x.id === (id === "fttb" ? "fttn" : id));
+const cells = suburb
+  ? TECHS.map((t: string, i: number) => ({ id: t.toLowerCase(), label: TECH[t as keyof typeof TECH], count: suburb.techs[i] }))
+      .filter((c: { id: string; count: number }) => c.count && tint(c.id) && c.id !== "fttp")
+      .sort((a: { count: number }, b: { count: number }) => b.count - a.count)
+  : noneBy(counts);
+const n = suburb ? fmt : short;
+---
+
+<div id="tabs" role="tablist" aria-label="Ways to look at these addresses">{[["up", "Overview"], ["place", second], ["hist", "History"]].map(([id, t], i) => <button role="tab" id={"tab-" + id} aria-selected={i ? "false" : "true"} aria-controls="tab" tabindex={i ? "-1" : "0"}>{t}</button>)}</div>
+<div id="tab" role="tabpanel"><div id="ramp">{!suburb && <Fragment><p class="small soft">Map: share that has or can order fibre</p><div class="ramp">{SHARE_STEPS.map((s, i) => <span><i style={`background:${SHARE_COLOURS[i]}`} />{s}</span>)}</div></Fragment>}</div><div id="rows">{rows.map((r: any) => <button class="row" disabled><span class="sw" style={swatchStyle(r)} /><span class="t"><span class="long">{r.label}</span><span class="short">{SHORT[r.id as keyof typeof SHORT] || r.label}</span>{r.id === "coming" && suburb?.due && <small>mostly by {suburb.due}</small>}</span><b>{n(r.count)}</b></button>)}</div><div id="report">{cells.length > 0 && <Fragment><h2 class="group">{suburb ? "Without" : "No"} fibre{suburb ? "" : " planned yet"}, connected by</h2><div class="cells2">{cells.map((c: any) => <div class="opt"><span><span class="sw" style={swatchStyle(tint(c.id))} />{c.label}</span><b>{n(c.count)}</b></div>)}</div></Fragment>}{(suburb || inside) && <p class="small soft checked">{suburb && <Fragment>Checked with NBN {shortDate(suburb.date)}{inside && <br />}</Fragment>}{inside && <Fragment>Part of <a class="link" href={inside.path}>{inside.name}</a></Fragment>}</p>}</div><div id="words"><slot /></div></div>

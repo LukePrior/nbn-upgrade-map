@@ -1,4 +1,5 @@
 // Small helpers. Text always goes in as text, never as HTML.
+import { swatchStyle } from "../lib/box.js";
 export const $ = (id) => document.getElementById(id);
 export function h(tag, props = {}, ...kids) {
   const el =
@@ -34,9 +35,7 @@ export const sum = (a) => a.reduce((x, y) => x + y, 0);
 export const swatch = (r) =>
   h("span", {
     cls: "sw",
-    style: r.mixed
-      ? "border:0;background:conic-gradient(#e3bd62 0 34%,#d17a72 0 67%,#e39a5c 0)"
-      : `background:${r.colour};border-color:${r.outline || r.colour}`,
+    style: swatchStyle(r),
   });
 export const STATES = {
   NSW: "New South Wales",

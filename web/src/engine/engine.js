@@ -63,6 +63,7 @@
    ADDRESS BAR ?suburb=marrickville&state=NSW&address=5-12-smith-street&date=2024-05-01&mode=classic&show=fttn&at=-33.91,151.15,15   (old links keep working; mode is left out for Fibre)
                Opening and selecting add a Back step; panning, filtering, colours and time replace the current one. Going Back keeps the colours in use. Pass url: false to turn this off, or toURL/fromURL to change it. */
 import { TECHS, answer, titleCase } from "../core.js";
+import { SHARE_COLOURS, SHARE_STEPS } from "../lib/box.js";
 import { MODES, KINDS, GROWTH, combine, radiusOf, outlineOf, growthOf } from "./modes.js";
 import { mercX, mercY, lonOf, latOf, toDate, toDay, rawNumber, idAt, NOT_RECORDED } from "./format.js";
 import * as format from "./format.js";
@@ -187,12 +188,11 @@ const defaults = {
   lookAhead: 1500,
   homeLabels: true,
   mode: null,
-  ramp: ["#dbe2d6", "#bfd8c9", "#86b9a0", "#3f8f6e"],
+  ramp: SHARE_COLOURS,
   background: "#f2f3f1",
   noData: "#c9ced8",
   theme: { ink: [0.15, 0.14, 0.12] },
 }; // lookAhead: how far ahead of a moving map to fetch, in ms of travel (0 = off). patience: how long to wait for every street tile before showing the ones that have arrived
-const AREA_STEPS = ["Under 25%", "25 to 50%", "50 to 75%", "75% or more"];
 
 export function createEngine(container, options = {}) {
   const o = { ...defaults, ...options, theme: { ...defaults.theme, ...options.theme } },
@@ -1462,7 +1462,7 @@ export function createEngine(container, options = {}) {
       total: counts.reduce((a, b) => a + b, 0),
       points: s.points,
       history: !s.noPast,
-      postcode: s.entry?.postcode,
+      postcode: s.entry?.postcode || (key === window.nbnPage?.key ? nbnPage.postcode : undefined),
       get rows() {
         const c = stored();
         for (let p = 0; p < s.points; p++) countsAt(s, p, c, mode.field);
@@ -1557,7 +1557,7 @@ export function createEngine(container, options = {}) {
       areas: wide
         ? {
             label: "Addresses that have fibre or can order it, by suburb",
-            steps: AREA_STEPS.map((label, i) => ({ label, colour: o.ramp[i] })),
+            steps: SHARE_STEPS.map((label, i) => ({ label, colour: o.ramp[i] })),
             noData: null,
           }
         : null,

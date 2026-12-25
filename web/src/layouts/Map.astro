@@ -4,10 +4,13 @@
 import maplibre from "maplibre-gl/dist/maplibre-gl.js?url";
 import maplibreCss from "maplibre-gl/dist/maplibre-gl.css?url";
 import { css, start } from "../lib/inline.ts";
-import { byRow, share, sum } from "../lib/facts.js";
+import Box, { type Suburb } from "../components/Box.astro";
+import { statusRows } from "../engine/modes.js";
+import { segments } from "../lib/box.js";
+import { share, sum } from "../lib/facts.js";
 import { pct } from "../lib/words.js";
 import { versions } from "../lib/data.ts";
-import { PICTURES, ROW_COLOURS, SITE } from "../lib/site.ts";
+import { PICTURES, SITE } from "../lib/site.ts";
 
 interface Props {
   title: string;
@@ -16,18 +19,18 @@ interface Props {
   heading: string;
   small?: string;
   counts: number[]; // addresses by status, in KINDS order
+  second?: string; // the name of the middle tab
+  inside?: { name: string; path: string }; // the next bigger area
+  suburb?: Suburb;
   /** What the page is about, for the scripts: a suburb (and the file it shares) or a region (and the box around it). */
   place?: { key: string; pack?: string } | { area: string; box: number[] } | { missing: true };
 }
-const { title, description, path, heading, small, counts, place } = Astro.props;
-const total = sum(counts);
+const { title, description, path, heading, small, counts, place, second = "Streets", inside, suburb } = Astro.props;
 const shareText = pct(share(counts));
-const bar = byRow(counts)
-  .map((n: number, i: number) => ({ width: ((100 * n) / total).toFixed(2), colour: ROW_COLOURS[i], n }))
-  .filter((c: { n: number }) => c.n);
+const bar = segments(statusRows(counts), sum(counts));
 const url = SITE + path;
 // start.js is written straight into the page: it has to run before anything else arrives. FIRST_URL is filled in after the build (see astro.config.mjs).
-const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(place && "key" in place && { pv: versions.packs[place.pack ?? place.key] }) })};${start}`;
+const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(place && "key" in place && { pv: versions.packs[place.pack ?? place.key], postcode: suburb?.postcode, due: suburb?.due, up: inside }) })};${start}`;
 ---
 
 <!doctype html>
@@ -74,12 +77,11 @@ const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(
     <div id="place">
       <div class="top"><h1 id="name" tabindex="-1">{heading}{small && <Fragment>{" "}<small>{small}</small></Fragment>}</h1><button id="share" class="btn icon" aria-label="Share this page" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7h14v-7"/></svg></button></div>
       <p class="lead" id="lead"><b>{shareText}</b> <span>have or can order fibre</span><button class="link small" id="unlight" hidden>Clear</button></p>
-      <div class="bar" id="bar" aria-hidden="true">{bar.map((c: { width: string; colour: string }) => <i style={`width:${c.width}%;background:${c.colour}`} />)}</div>
+      <div class="bar" id="bar" aria-hidden="true">{bar.map((style: string) => <i style={style} />)}</div>
     </div>
     <div id="card" class="view" hidden></div>
     <div id="explore">
-      <div id="tabs" role="tablist" aria-label="Ways to look at these addresses"></div>
-      <div id="tab" role="tabpanel"><div id="ramp"></div><div id="rows"></div><div id="report"><slot /></div></div>
+      <Box counts={counts} second={second} inside={inside} suburb={suburb}><slot /></Box>
     </div>
     <noscript><p>The map needs JavaScript. You can check one address on <a href="https://www.nbnco.com.au/check-address">NBN Co's own site</a>.</p></noscript>
   </div>
@@ -92,6 +94,7 @@ const early = `window.nbnPage=${JSON.stringify({ ...place, v: versions.all, ...(
         const t = document.getElementById("veiltext");
         if (t.textContent === "Loading the map")
           t.textContent = "The map didn't load. Check your connection and reload the page.";
+        document.documentElement.classList.remove("wait", "naming");
       }, 15000);
     </script>
     <script is:inline src={maplibre} defer></script>

@@ -8,6 +8,9 @@ const { suburb: s } = Astro.props;
 const f = { name: s.name, st: s.state, postcode: s.postcode, date: s.date, counts: s.counts, ...facts[s.key], ...placeOf(suburbs, sums, s) };
 const link = (k: string, total: number) => (total >= MIN_PAGE ? `/${k.toLowerCase()}/` : `/?suburb=${k.split("/")[1]}&state=${k.split("/")[0]}`);
 const within = areasOf(s);
+const up = within.find((a) => a.level !== "area");
+const coming = s.counts[2] + s.counts[3];
+const due = [...f.quarters].sort((a, b) => b[1] - a[1])[0]; // the target date most of them share, if they do
 const twins = suburbs.filter((x) => x.name === s.name && x.state === s.state && x !== s); // two Summer Hills in NSW
 ---
 
@@ -18,6 +21,8 @@ const twins = suburbs.filter((x) => x.name === s.name && x.state === s.state && 
   heading={s.name}
   small={`${s.state} ${s.postcode}`}
   counts={s.counts}
+  inside={up && { name: up.name, path: up.path }}
+  suburb={{ techs: f.techs, postcode: s.postcode, date: s.date, due: due?.[1] > coming / 2 ? due[0] : undefined }}
   place={{ key: s.key, ...(s.pack !== s.key && { pack: s.pack }) }}
 >
   <p>{lead(s.name, s.counts)}</p>

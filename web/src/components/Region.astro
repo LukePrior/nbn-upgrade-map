@@ -18,6 +18,7 @@ const suburbs = a.list.filter((s) => s.total >= MIN_PAGE).sort((x, y) => y.total
 const covered = new Set(parts.flatMap((x) => x.list.map((s) => s.key)));
 const shown = parts.length ? suburbs.filter((s, i) => i < 12 || !covered.has(s.key)) : suburbs;
 const wider = areasOf(a.list[0]).filter((x) => ["area", "region", "city", "state"].indexOf(x.level) > ["area", "region", "city", "state"].indexOf(a.level));
+const up = wider.find((x) => nameOf(x) !== name);
 ---
 
 <Map
@@ -26,6 +27,8 @@ const wider = areasOf(a.list[0]).filter((x) => ["area", "region", "city", "state
   path={a.path}
   heading={name}
   counts={counts}
+  second={regions.length > 1 ? "Regions" : "Suburbs"}
+  inside={up ? { name: nameOf(up), path: up.path } : { name: "Australia", path: "/" }}
   place={{ area: a.path, box: box(a.list) }}
 >
   {paragraphs.map((p) => <p>{p}</p>)}

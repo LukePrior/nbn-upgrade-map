@@ -1,5 +1,6 @@
 // Everything in the panel: the place in view, the colours, and the card for whatever was tapped.
 import { $, h, fmt, big, pct, day, homes, sum, swatch, icon, ICONS, STATES } from "./util.js";
+import { segments } from "../lib/box.js";
 import { setupBox } from "./box.js";
 import { NBN_CHECK_URL } from "../core.js";
 const QUARTER = {
@@ -32,14 +33,7 @@ export const bar = (rows, total) =>
         .map((r) => `${r.label} ${pct(r.count, total)}`)
         .join(", "),
     },
-    rows
-      .filter((r) => r.count)
-      .flatMap((r) => (r.parts?.length ? r.parts : [r]))
-      .map((r) =>
-        h("i", {
-          style: `width:${(100 * r.count) / total}%;background:${r.colour}${r.outline && r.count > total * 0.03 ? `;box-shadow:inset 0 0 0 1px ${r.outline}` : ""}`,
-        }),
-      ),
+    segments(rows, total).map((style) => h("i", { style })),
   );
 export const drawer = (title, make, open = false) => {
   const d = h("details", { cls: "dr" }, h("summary", {}, title), h("div", { cls: "in" })),
@@ -535,7 +529,8 @@ export function setupPanel(app) {
       .replace(/-\d{4}$/, "")
       .replace(/(^|-)([a-z])/g, (m, a, b) => (a ? " " : "") + b.toUpperCase());
     $("lead").textContent = "Loading";
-    $("bar").replaceChildren();
+    for (const id of ["bar", "ramp", "rows", "report"]) $(id).replaceChildren();
+    document.documentElement.classList.replace("wait", "naming");
   }
   const early = () => {
     const s = window.nbnFirstLook;

@@ -28,13 +28,15 @@ export const quarterOrder = (q) => {
 export function tally(addresses) {
   const streets = new Map(),
     quarters = new Map(),
-    noneBy = new Array(8).fill(0);
+    noneBy = new Array(8).fill(0),
+    techs = new Array(8).fill(0);
   let undated = 0;
   for (const a of addresses) {
     const row = ROW_OF[a.kind];
     let s = streets.get(a.street);
     if (!s) streets.set(a.street, (s = [0, 0, 0, 0, 0, 0]));
     s[row]++;
+    techs[a.tech]++;
     if (row === 2) a.quarter ? quarters.set(a.quarter, (quarters.get(a.quarter) || 0) + 1) : undated++;
     if (row === 4) noneBy[a.tech]++;
   }
@@ -46,6 +48,7 @@ export function tally(addresses) {
     quarters: [...quarters].sort((a, b) => quarterOrder(a[0]) - quarterOrder(b[0])),
     undated,
     noneBy,
+    techs,
   };
 }
 
