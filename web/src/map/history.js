@@ -2,10 +2,11 @@
 import { DATA, named as fileName } from "../engine/first.js";
 import { STATUS, statusRows } from "../engine/modes.js";
 import { headline } from "../lib/words.js";
-import { h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
+import { day, fmt, h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
 const pct = (n, t) => share(n, t).replace("under ", "<").replace("over ", ">"),
   month = (d) => new Date(d + "T00:00").toLocaleDateString("en-AU", { month: "short", year: "numeric" }),
   GAP = 120 * 864e5,
+  LISTED = "2023-11-05", // NBN's data had no upgrade status or target date before this
   ms = (p) => Date.parse(p.date);
 // Some checks missed part of a suburb (Calwell lost 800 homes for two months). A date with far fewer addresses than those around it is left out rather than drawn as a jump, but never the newest one.
 export const steady = (l) => {
@@ -14,14 +15,6 @@ export const steady = (l) => {
     const near = t.slice(Math.max(0, i - 4), i + 5).sort((a, b) => a - b);
     return t[i] && (i === l.length - 1 || t[i] >= 0.85 * near[near.length >> 1]);
   });
-};
-const SAYS = {
-  fibre: "have fibre",
-  ready: "can order fibre",
-  coming: "have fibre coming",
-  apartment: "are in a building that can apply",
-  none: "have no fibre planned yet",
-  unknown: "are unknown to us",
 };
 export function setupHistory(app, head) {
   const { e, MODES } = app,
@@ -181,23 +174,34 @@ export function setupHistory(app, head) {
       p = pts[last ? 0 : i],
       now = pts.at(-1),
       a = sum(p.techs),
-      z = sum(now.techs);
+      z = sum(now.techs),
+      when = ctx.s ? day(p.date) : month(p.date); // a region's figures come from many checks
     ui.range.value = days(i);
     ui.mark.style.left = `${(100 * (ms(pts[i]) - ms(pts[0]))) / (ms(now) - ms(pts[0]) || 1)}%`;
     ui.range.setAttribute(
       "aria-valuetext",
-      `${last ? "Today" : month(p.date)}, ${pct(p.techs[0], a)} on full fibre`,
+      `${last ? "Today" : when}, ${last ? pct(now.techs[0], z) : pct(p.techs[0], a)} on full fibre`,
     );
-    ui.then.textContent = month(p.date);
-    const line = ([r, x, y]) =>
+    ui.then.textContent = when;
+    const unlisted = (r) => p.date < LISTED && (r === UP[2] || r === UP[3]),
+      line = ([r, x, y]) =>
         h(
           "tr",
           {},
           h("th", { scope: "row" }, r.colour ? swatch(r) : "", r.label),
-          h("td", {}, pct(x, 1)),
+          h(
+            "td",
+            {},
+            unlisted(r)
+              ? [h("span", { "aria-hidden": "true" }, "–"), h("span", { cls: "vh" }, "Not listed yet")]
+              : pct(x, 1),
+          ),
           h("td", {}, h("b", {}, pct(y, 1))),
         ),
-      real = ([, x, y]) => x >= 0.0005 || y >= 0.0005;
+      real = ([, x, y]) => x >= 0.0005 || y >= 0.0005,
+      ups = p.kinds
+        ? UP.map((r, t) => [r, p.kinds[t] / sum(p.kinds), now.kinds[t] / sum(now.kinds)]).filter(real)
+        : [];
     ui.rows.replaceChildren(
       ...(p.kinds
         ? [
@@ -208,57 +212,47 @@ export function setupHistory(app, head) {
             ],
           ].map(line)
         : []),
-      ...(p.kinds
-        ? UP.map((r, t) => [r, p.kinds[t] / sum(p.kinds), now.kinds[t] / sum(now.kinds)])
-            .filter(real)
-            .map(line)
-        : []),
+      ...ups.map(line),
+      ups.some(([r]) => unlisted(r))
+        ? h(
+            "tr",
+            { cls: "sub" },
+            h("th", { colspan: 3 }, "NBN didn't list most planned upgrades until November 2023."),
+          )
+        : "",
       p.kinds ? h("tr", { cls: "sub" }, h("th", { colspan: 3 }, "Connected by")) : "",
       ...TECHS.map((r, t) => [{ label: r.label }, p.techs[t] / a, now.techs[t] / z])
         .filter(real)
         .map(line),
     );
-    // homes picked by status: the headline says how many had it then
+    // The same headline as on the other tabs: with choices, how many addresses they leave. The table compares then with now.
+    // Looking back, the date the map is on takes the postcode's place beside the name, and the headline says it's today's.
     const s = ctx.s,
-      r = ctx.r,
-      pick =
-        ctx.list && !ctx.whole
-          ? app.filters.chosen.find((c) => c.kind === "status" || c.kind === "date")
-          : null,
-      about = pick
-        ? Math.max(
-            0,
-            F.rows.findIndex((x) => x.id === (pick.kind === "date" ? "coming" : pick.value)),
-          )
-        : 0,
-      has = (q) => (q.kinds ? share(q.kinds[about], sum(q.kinds)) : share(q.techs[0], sum(q.techs)));
-    // Otherwise it says the same as on the other tabs, and the table compares then with now.
-    const chosen = ctx.list && !ctx.whole,
-      top = !pick && now.kinds && headline(now.counts),
-      say = top
-        ? top[1]
-        : `${SAYS[F.rows[about].id]}, ${has(p) === has(now) ? "the same as" : has(p) + " in"} ${month(p.date)}`;
-    let rows = ctx.rows,
-      total = ctx.total;
-    if (chosen) {
-      const c = new Array(11).fill(0);
-      for (const a of ctx.list) c[a.kind]++;
-      rows = statusRows(c);
-      total = ctx.list.length;
-    }
+      back = !last && follows(ctx),
+      n = ctx.list && !ctx.whole ? ctx.list.length : 0,
+      kinds = app.filters.chosen.map((c) => c.kind),
+      road = kinds.includes("street") && !kinds.includes("status") && !kinds.includes("date"),
+      [figure, says, of] = now.counts ? headline(now.counts) : [share(now.techs[0], z), "have fibre", ""],
+      total = n ? app.filters.total : 0, // the suburb's own figures are for the date the map is on
+      today = back ? " today" : "",
+      say = says + today;
+    const [big, text, picked] =
+      n && !road
+        ? [fmt(n), `of ${homes(total)}${today}`, ctx.picked()]
+        : n
+          ? [figure, `${homes(n)}: ${ctx.picked()}`, say]
+          : ctx.whole
+            ? [figure, `All of ${s.name}`, of + say]
+            : [figure, `${of}${s || ctx.r.whole ? "" : "of the whole area "}${say}`];
     head(
-      s ? s.name : r.name,
-      s ? `${s.state} ${s.postcode || ""}` : null,
-      top ? top[0] : has(now),
-      chosen
-        ? `${homes(total)}: ${ctx.picked()}`
-        : ctx.whole
-          ? `All of ${s.name}`
-          : `${top ? top[2] : ""}${!s && !r.whole ? "of the whole area " : ""}${say}`,
-      rows,
-      total,
-      undefined,
-      chosen || ctx.whole ? say : "",
+      s ? s.name : ctx.r.name,
+      s ? `${s.state}${back ? ", " + when : " " + (s.postcode || "")}` : back ? when : null,
+      big,
+      text,
+      now.counts ? statusRows(now.counts) : ctx.rows,
+      n && !road ? total : z,
+      n || undefined,
+      picked,
     );
     if (move && follows(ctx)) send(last ? null : p.date);
   }
