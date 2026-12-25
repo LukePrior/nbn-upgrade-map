@@ -422,7 +422,7 @@ def generate_local_website():
     """Generate a version of the website with all data local."""
     # copy index.html -> index-local.html
     with open("./site/index.html") as f:
-        index_html = f.read().replace('"/main.', '"main.').replace("main.js", "main-local.js")
+        index_html = f.read().replace("main.js", "main-local.js")
         with open("./site/index-local.html", "w") as f:
             f.write(index_html)
 
