@@ -162,9 +162,9 @@ try {
   addEventListener("resize", () => e.setPadding(nbnPad()));
 } catch (x) {
   console.error(x);
-  document.body.classList.add("nomap");
+  document.documentElement.classList.add("nomap");
   veil(
-    "This browser can't draw the map. Try an up-to-date browser, or check one address on NBN Co's own site.",
+    "This browser can't draw the map. It may be out of date, or have graphics acceleration turned off in its settings. The figures are below, and you can check one address on NBN Co's own site.",
   );
   $("veil").append(
     h("a", { href: "https://www.nbnco.com.au/check-address", cls: "btn main" }, "NBN Co address check"),
@@ -261,6 +261,7 @@ export var app = {
     if (sheet.phone.matches) sheet.set(0);
     try {
       await e.open(key);
+      panel.box.draw(); // its name and figures now, not when the map settles
       if ($("results").hidden) $("name").focus({ preventScroll: true });
     } catch {}
     arrive(move);

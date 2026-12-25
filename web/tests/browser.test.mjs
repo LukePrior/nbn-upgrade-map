@@ -18,13 +18,20 @@ after(async () => {
 });
 
 /** A fresh visitor's page. `slow` delays matching requests: {pattern, ms}. */
-async function visit(path, { width = 1280, height = 800, slow } = {}) {
+async function visit(path, { nogl = false, width = 1280, height = 800, slow } = {}) {
   const context = await browser.createBrowserContext(),
     page = await context.newPage();
   page.errors = [];
   page.slow = slow;
   page.on("pageerror", (e) => page.errors.push(e.message));
   await page.setViewport({ width, height, isMobile: width < 800, hasTouch: width < 800 });
+  if (nogl)
+    await page.evaluateOnNewDocument(() => {
+      const real = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...a) {
+        return /webgl/.test(kind) ? null : real.call(this, kind, ...a);
+      };
+    });
   if (slow) {
     await page.setRequestInterception(true);
     page.on("request", (r) =>
@@ -436,4 +443,16 @@ test("Escape goes back to what opened the card", async () => {
   await p.keyboard.press("Escape");
   await sleep(500);
   assert.match(await p.evaluate(() => document.activeElement.className), /cell/);
+});
+
+test("a browser that can't draw the map still shows the figures", async () => {
+  const p = await visit("/nsw/marrickville/", { nogl: true, width: 390, height: 844 });
+  await until(() => text(p, "#veil"), /can't draw the map/);
+  assert.match(await text(p, "#lead"), /have or can order fibre/);
+  assert.match(await text(p, "#report"), /Biggest streets/);
+  const [wide, tall] = await p.evaluate(() => {
+    scrollTo(0, 1e6);
+    return [document.documentElement.scrollWidth - innerWidth, scrollY];
+  });
+  assert.ok(wide <= 0 && tall > 0, "the page scrolls down, not sideways");
 });

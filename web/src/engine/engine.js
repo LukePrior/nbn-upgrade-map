@@ -134,6 +134,44 @@ const slug = (label) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+const streetNames = (d) => (d.names ??= d.streets.map(titleCase));
+// The words are put together when they're asked for: a big suburb has 79,000 addresses, and a list shows a few of them
+class Address {
+  constructor(s, d, i, point) {
+    const j = i - d.from,
+      raw = d.raws[d.raw[j]];
+    this.key = s.key;
+    this.i = i;
+    this.point = point;
+    this.street = streetNames(d)[d.street[j]];
+    this.postcode = d.postcodes[d.postcode[j]];
+    this.lon = lonOf(s.mx + s.x[point]);
+    this.lat = latOf(s.my + s.y[point]);
+    this.kind = d.kind[j];
+    this.tech = TECHS[d.tech[j]];
+    this.quarter = d.quarters[d.quarter[j]] || null;
+    this.status = raw[0] || null;
+    this.programme = raw[1] || null;
+    this.upgrade = raw[2] || null;
+    this.match = raw[4] || null; // how well NBN's record fits, if not exactly (code/nbn.py)
+    this.classic = combine(d.tech[j], raw[3], d.kind[j]);
+    this.in = s;
+    this.from = d;
+    this.words = null;
+  }
+  get number() {
+    return (this.words ??= titleCase(rawNumber(this.from, this.i - this.from.from)).replace(
+      /\d[a-z]\b/g,
+      (x) => x.toUpperCase(),
+    ));
+  }
+  get label() {
+    return (this.number + " " + this.street).trim();
+  }
+  get full() {
+    return `${this.label}, ${this.in.name} ${this.in.state} ${this.postcode}`;
+  }
+}
 const defaults = {
   data: DATA,
   style: null,
@@ -661,6 +699,14 @@ export function createEngine(container, options = {}) {
       };
     });
   } catch {}
+  // The first view of Australia held back for a second font file (41 KB) because of one letter, the ā in Sāmoa
+  const withoutMacron = (l) => ({
+    ...l,
+    layout: {
+      ...l.layout,
+      "text-field": ["case", ["==", ["get", "name:en"], "Sāmoa"], "Samoa", l.layout["text-field"]],
+    },
+  });
   const plainStyle = {
       version: 8,
       sources: {},
@@ -677,7 +723,9 @@ export function createEngine(container, options = {}) {
           attribution: STREETS.attribution,
         },
       },
-      layers: STREETS.layers.filter((l) => !o.keepLayer || l.type === "background" || o.keepLayer(l)),
+      layers: STREETS.layers
+        .filter((l) => !o.keepLayer || l.type === "background" || o.keepLayer(l))
+        .map((l) => (l.id.startsWith("place_country") ? withoutMacron(l) : l)),
     });
   const map = new maplibregl.Map({
     container,
@@ -1201,34 +1249,7 @@ export function createEngine(container, options = {}) {
     }
     return a;
   };
-  function address(s, d, i, point = pointOf(s, i)) {
-    const j = i - d.from,
-      number = titleCase(rawNumber(d, j)).replace(/\d[a-z]\b/g, (x) => x.toUpperCase()),
-      street = titleCase(d.streets[d.street[j]]),
-      label = (number + " " + street).trim(),
-      postcode = d.postcodes[d.postcode[j]],
-      raw = d.raws[d.raw[j]];
-    return {
-      key: s.key,
-      i,
-      point,
-      number,
-      street,
-      label,
-      postcode,
-      full: `${label}, ${s.name} ${s.state} ${postcode}`,
-      lon: lonOf(s.mx + s.x[point]),
-      lat: latOf(s.my + s.y[point]),
-      kind: d.kind[j],
-      tech: TECHS[d.tech[j]],
-      quarter: d.quarters[d.quarter[j]] || null,
-      status: raw[0] || null,
-      programme: raw[1] || null,
-      upgrade: raw[2] || null,
-      match: raw[4] || null, // how well NBN's record fits, if not exactly (code/nbn.py)
-      classic: combine(d.tech[j], raw[3], d.kind[j]),
-    };
-  }
+  const address = (s, d, i, point = pointOf(s, i)) => new Address(s, d, i, point);
   async function unitsAt(key, point) {
     const s = await suburbReady(key),
       [d] = await Promise.all([blockAt(s, s.first[point]), day !== null && prepareTime(s)]),
@@ -1256,7 +1277,7 @@ export function createEngine(container, options = {}) {
   async function details(key) {
     const s = await suburbReady(key),
       d = await detail(key),
-      streets = d.streets.map((n) => ({ name: titleCase(n), total: 0, counts: new Array(K).fill(0) })),
+      streets = streetNames(d).map((name) => ({ name, total: 0, counts: new Array(K).fill(0) })),
       addresses = [];
     for (let p = 0; p < s.points; p++)
       for (let i = s.first[p]; i < s.first[p + 1]; i++) {
