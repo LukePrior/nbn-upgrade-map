@@ -1208,6 +1208,10 @@ div.opt:hover {
 .mini .bar {
   margin: 0;
   height: 7px;
+  gap: 0; /* so small, gaps would make it disagree with the figure beside it */
+}
+.mini .bar i {
+  min-width: 0;
 }
 #report .cells {
   margin-top: 8px;

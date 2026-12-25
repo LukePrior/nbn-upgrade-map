@@ -531,6 +531,7 @@ export function setupPanel(app) {
           "Check on NBN's site",
         ),
       ]);
+      if ($("results").hidden) card.querySelector("h1").focus({ preventScroll: true });
     },
   };
   // The suburb's own file brings its name and numbers a second or two before the map is ready

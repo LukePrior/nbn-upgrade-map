@@ -61,6 +61,7 @@ export function setupBox(app, parts) {
     };
   function hold(a) {
     held = a;
+    filtering = false;
     filled = "";
     more = few();
     if (tab === "place") pick("up");
@@ -71,6 +72,7 @@ export function setupBox(app, parts) {
     forget = () => {
       kept = null;
       held = null;
+      filtering = false;
     };
   function whose(v) {
     const k = e.near && (app.filters?.key || kept),
@@ -536,8 +538,11 @@ export function setupBox(app, parts) {
         : "",
     );
     // drawing the same list again would swallow a click that is halfway through
-    if (f || list.textContent !== report.textContent || !report.querySelector(".item"))
+    if (f || list.textContent !== report.textContent || !report.querySelector(".item")) {
+      const had = report.contains(document.activeElement);
       report.replaceChildren(...list.childNodes);
+      if (had) $("tab-" + tab).focus({ preventScroll: true }); // what they were on has gone
+    }
   }
 
   // ---- drawing ----
@@ -602,7 +607,7 @@ export function setupBox(app, parts) {
     }
     draw();
   }
-  const filtering = /[?&]only-/.test(location.search); // a filter in the link takes a moment longer
+  let filtering = /[?&]only-(status|date|tech|street)=[^&]/.test(location.search); // a filter in the link takes a moment longer
   const ready = () => document.documentElement.classList.remove("wait", "naming");
   let hist = null;
   function draw() {
@@ -742,6 +747,11 @@ export function setupBox(app, parts) {
     loadAll,
     forget,
     keep,
+    /** The filter in the link has been dealt with. If it matched nothing, that means the normal figures. */
+    unfiltered() {
+      filtering = false;
+      draw();
+    },
     overview() {
       if (tab !== "up") pick("up");
       else if (e.date) e.setDate(null);

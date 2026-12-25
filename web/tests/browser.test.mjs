@@ -206,6 +206,21 @@ test("a link to something the page doesn't have starts blank, not with other fig
   }
 });
 
+test("a link whose filter matches nothing shows the normal figures, not a blank box", async () => {
+  for (const [path, want] of [
+    ["/nsw/marrickville/?only-date=Sep+2020", /^Marrickville/],
+    ["/nsw/marrickville/?only-street=No+Such+Street", /^Marrickville/],
+    ["/nsw/marrickville/?only-status=", /^Marrickville/],
+    ["/nsw/greater-sydney/?only-date=Sep+2020", /^Greater Sydney/],
+    ["/?only-status=coming", /^Australia/],
+  ]) {
+    const p = await visit(path);
+    await p.waitForFunction(() => !document.documentElement.classList.contains("wait"), { timeout: 8000 }); // it gives up waiting at 15 s
+    assert.match(await text(p, "#name"), want, path);
+    assert.match(await text(p, "#lead"), /^\d+% have or can order fibre$/, path);
+  }
+});
+
 test("a tab tapped before the app is ready opens once it is", async () => {
   const p = await visit("/nsw/marrickville/", { slow: { pattern: /maplibre|\/data\/v3\//, ms: 1500 } });
   await tab(p, "Streets");
@@ -250,6 +265,21 @@ test("a house number we don't have offers its street, if we have that", async ()
     );
   assert.equal(await street("999 Zambezi St, Tarneit, VIC"), "Zambezi Street");
   assert.ok(!(await street("999 Old Zambezi St, Tarneit, VIC")));
+});
+
+test("an address NBN can't look up offers the suburb that was typed", async () => {
+  const p = await visit("/", {
+    before: () => {
+      const real = window.fetch;
+      window.fetch = (u, o) =>
+        /\/api\/address/.test(u) ? Promise.resolve(Response.json({}, { status: 503 })) : real(u, o);
+    },
+  });
+  await p.waitForFunction(() => window.engine?.map);
+  await p.type("#q", "8 march street richmond nsw 2753");
+  await until(() => text(p, "#results"), /^Richmond NSW 2753 Address search isn't working/);
+  await p.keyboard.press("Enter");
+  await name(p, /^Richmond NSW 2753/);
 });
 
 test("a slow address doesn't pull you back from where you went next", async () => {
@@ -610,6 +640,33 @@ test("Show the whole street leaves out nothing, whatever was filtered", async ()
   );
 });
 
+test("the keyboard's place isn't lost when what it was on goes away", async () => {
+  const p = await visit("/nsw/marrickville/"),
+    on = () => p.evaluate(() => document.activeElement.innerText.trim());
+  await drawn(p);
+  await tab(p, "Streets");
+  await p.waitForSelector("#report .item");
+  await p.focus("#report .item");
+  await p.keyboard.press("Enter");
+  await until(on, /All streets/);
+  await p.keyboard.press("Escape");
+  await until(on, /^Streets$/);
+  await tab(p, "Overview");
+  await p.waitForSelector("#report .checked button");
+  await p.focus("#report .checked button");
+  await p.keyboard.press("Enter");
+  await until(on, /^Sydney, /);
+  await p.evaluate(() => {
+    const address = "9999 Illawarra Road, Marrickville, NSW";
+    window.fetch = ((real) => (u, o) =>
+      /\/api\/address/.test(u)
+        ? Promise.resolve(Response.json({ suggestions: [{ address, suburb: "Marrickville", state: "NSW" }] }))
+        : real(u, o))(window.fetch);
+  });
+  await find(p, "9999 illawarra road marrickville");
+  await until(on, /^We don't have that address$/);
+});
+
 test("a browser that can't draw the map still shows the figures", async () => {
   const p = await visit("/nsw/marrickville/", { nogl: true, width: 390, height: 844 });
   await until(() => text(p, "#veil"), /can't draw the map/);
@@ -620,4 +677,12 @@ test("a browser that can't draw the map still shows the figures", async () => {
     return [document.documentElement.scrollWidth - innerWidth, scrollY];
   });
   assert.ok(wide <= 0 && tall > 0, "the page scrolls down, not sideways");
+});
+
+test("a map that didn't download says so and offers another try, with the figures", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=coming", {
+    before: () => Object.defineProperty(window, "maplibregl", { get() {}, set() {} }),
+  });
+  await until(() => text(p, "#veil"), /map didn't load.*Try again$/);
+  assert.match(await p.$eval("#lead", (l) => getComputedStyle(l).visibility + l.innerText), /^visible\d+%/);
 });
