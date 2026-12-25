@@ -137,7 +137,10 @@ export function findAreas(list, text, limit = 3) {
         .split(" "),
     typed = words(text);
   if (!typed[0] || typed.join("").length < 2) return [];
-  return list
+  const country = "australia".startsWith(typed.join(" "))
+    ? [{ name: "Australia", level: "country", side: "whole country", exact: typed[0] === "australia" }]
+    : [];
+  const found = list
     .map((a) => {
       const w = [
           ...words(a.name),
@@ -169,4 +172,5 @@ export function findAreas(list, text, limit = 3) {
     .sort((x, y) => y[1] - x[1] || y[0].total - x[0].total)
     .slice(0, limit)
     .map((x) => ({ ...x[0], exact: x[1] >= 8 }));
+  return [...country, ...found];
 }
