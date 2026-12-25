@@ -67,7 +67,9 @@ export const titleCase = (s) =>
   s
     .toLowerCase()
     .replace(/(^|[\s\-/])([a-z])/g, (m, a, b) => a + b.toUpperCase())
-    .replace(/\b([OD]'|Mc)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+    .replace(/\b([ODL]'|Mc)([a-z])/g, (m, a, b) => a + b.toUpperCase())
+    .replace(/ (Of( The)?|And)(?= )/g, (m) => m.toLowerCase()) // Bells Line of Road
+    .replace(/ I[iv]i?\b/g, (m) => m.toUpperCase()); // Queen Elizabeth II Avenue
 
 // The plain-English answer for one address. tone: yes | soon | maybe | no
 export function answer(a) {
