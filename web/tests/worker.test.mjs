@@ -40,6 +40,22 @@ test("no redirect leads to another one", async () => {
     assert.equal(await go(await go(from)), null, from);
 });
 
+test("a permanent redirect isn't kept by browsers, or going back wouldn't work", async () => {
+  const fetch = async ({ url }) => {
+    const { pathname } = new URL(url);
+    if (pathname === "/small.json") return Response.json([...small]);
+    return new Response("", { status: pages.has(pathname) ? 200 : 404 });
+  };
+  for (const [from, status] of [
+    ["/?suburb=marrickville&state=nsw", 301],
+    ["/stats", 301],
+    ["/wa/yuna/", 302],
+  ]) {
+    const reply = await worker.fetch(new Request("https://x.test" + from), { ASSETS: { fetch } });
+    assert.deepEqual([reply.status, reply.headers.get("cache-control")], [status, "no-store"], from);
+  }
+});
+
 const ask = async (q, { answer, status = 200, ip = "1.2.3.4", site, env = {} } = {}) => {
   const saved = [];
   globalThis.caches = {
