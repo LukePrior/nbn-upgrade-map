@@ -227,6 +227,21 @@ test("search: names, postcodes, spelling", async () => {
   }
 });
 
+test("an address NBN can't look up offers the suburb that was typed", async () => {
+  const p = await visit("/", {
+    before: () => {
+      const real = window.fetch;
+      window.fetch = (u, o) =>
+        /\/api\/address/.test(u) ? Promise.resolve(Response.json({}, { status: 503 })) : real(u, o);
+    },
+  });
+  await p.waitForFunction(() => window.engine?.map);
+  await p.type("#q", "8 march street richmond nsw 2753");
+  await until(() => text(p, "#results"), /^Richmond NSW 2753 Address search isn't working/);
+  await p.keyboard.press("Enter");
+  await name(p, /^Richmond NSW 2753/);
+});
+
 test("a slow address doesn't pull you back from where you went next", async () => {
   const p = await visit("/", { slow: { pattern: /\/data\/v3\/b\//, ms: 3000 } });
   await p.waitForFunction(() => window.engine?.map);
