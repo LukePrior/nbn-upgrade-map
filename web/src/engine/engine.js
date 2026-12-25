@@ -661,6 +661,14 @@ export function createEngine(container, options = {}) {
       };
     });
   } catch {}
+  // The first view of Australia held back for a second font file (41 KB) because of one letter, the ā in Sāmoa
+  const withoutMacron = (l) => ({
+    ...l,
+    layout: {
+      ...l.layout,
+      "text-field": ["case", ["==", ["get", "name:en"], "Sāmoa"], "Samoa", l.layout["text-field"]],
+    },
+  });
   const plainStyle = {
       version: 8,
       sources: {},
@@ -677,7 +685,9 @@ export function createEngine(container, options = {}) {
           attribution: STREETS.attribution,
         },
       },
-      layers: STREETS.layers.filter((l) => !o.keepLayer || l.type === "background" || o.keepLayer(l)),
+      layers: STREETS.layers
+        .filter((l) => !o.keepLayer || l.type === "background" || o.keepLayer(l))
+        .map((l) => (l.id.startsWith("place_country") ? withoutMacron(l) : l)),
     });
   const map = new maplibregl.Map({
     container,
