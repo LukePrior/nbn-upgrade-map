@@ -6,7 +6,7 @@ import { unsure } from "../lib/facts.js";
 import { headline } from "../lib/words.js";
 import { NONE as LINES, noneBy, SHORT, short, TECH } from "../lib/box.js";
 import { bar, announce, quarterName } from "./panel.js";
-import { nameView, allAreas, findAreas } from "./region.js";
+import { nameView, allAreas, findAreas, inArea } from "./region.js";
 import { shortDate } from "./filters.js";
 const QUARTERS = { Mar: 1, Jun: 2, Sep: 3, Dec: 4 },
   when = (q) => (q === "built" ? 0 : q === "none" ? 1e9 : +q.slice(4) * 4 + QUARTERS[q.slice(0, 3)]);
@@ -99,6 +99,7 @@ export function setupBox(app, parts) {
         level: held.level,
         ids: [held.id],
         held: true,
+        whole: true,
       };
     }
     const list = inView(),
@@ -115,11 +116,13 @@ export function setupBox(app, parts) {
               areas,
               list.map((s) => [s.i, s.total]),
             ) || { name: "No addresses here" };
-    if (n.level === "country") {
-      // a small screen can't show all of it, but the figures are for all of it
+    const country = n.level === "country",
+      inside = country ? () => true : !e.near && n.ids?.length === 1 && inArea(areas, n.level, n.ids[0]);
+    if (inside) {
+      // the screen may not show all of the country, or of the one area it's named after, but the figures are for all of it
       const c = new Array(11).fill(0);
-      for (const s of all) s.counts.forEach((x, i) => (c[i] += x));
-      return { list: all, total: whole, counts: c, name: n.name, level: n.level };
+      for (const s of all) if (inside(areas?.of[s.i])) s.counts.forEach((x, i) => (c[i] += x));
+      return { ...n, list: country ? all : list, total: sum(c), counts: c, whole: true };
     }
     return { list, total, counts: c, name: n.name, level: n.level, ids: n.ids };
   }
@@ -648,9 +651,7 @@ export function setupBox(app, parts) {
           ctx.r.name,
           null,
           ctx.r.total ? figure : "",
-          ctx.r.total
-            ? `${of}${ctx.r.name === "Australia" || ctx.r.held ? "" : "in view "}${says}`
-            : "Pan or zoom out to find some",
+          ctx.r.total ? `${of}${ctx.r.whole ? "" : "in view "}${says}` : "Pan or zoom out to find some",
           ctx.r.total ? fibreRows(ctx.r.counts) : null,
           ctx.r.total,
         );
@@ -665,7 +666,7 @@ export function setupBox(app, parts) {
       (tab === "hist"
         ? s
           ? JSON.stringify(f?.chosen.map((c) => c.value) || 0)
-          : ctx.r.name
+          : ctx.r.name + !!ctx.r.whole
         : s
           ? JSON.stringify(f?.chosen.map((c) => c.value) || 0) + s.date
           : tab === "place"

@@ -254,7 +254,7 @@ export function setupHistory(app, head) {
         ? `${homes(total)}: ${ctx.picked()}`
         : ctx.whole
           ? `All of ${s.name}`
-          : `${top ? top[2] : ""}${!s && r.level !== "country" && !r.held ? "of the whole area " : ""}${say}`,
+          : `${top ? top[2] : ""}${!s && !r.whole ? "of the whole area " : ""}${say}`,
       rows,
       total,
       undefined,
