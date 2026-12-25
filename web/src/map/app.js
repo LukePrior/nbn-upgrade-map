@@ -261,6 +261,7 @@ export var app = {
     if (sheet.phone.matches) sheet.set(0);
     try {
       await e.open(key);
+      panel.box.draw(); // its name and figures now, not when the map settles
       if ($("results").hidden) $("name").focus({ preventScroll: true });
     } catch {}
     arrive(move);
