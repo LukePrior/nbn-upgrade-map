@@ -60,7 +60,7 @@ const home = nbnHome,
 const areaPath = (l) => l.pathname === nbnPage.area || !!app?.panel?.box?.areaAt(l.pathname);
 function toURL(s) {
   const q = new URLSearchParams(),
-    k = s.on || s.suburb,
+    k = (!s.address && app.filters?.key) || s.on || s.suburb, // chosen homes can be centred outside their suburb
     at = s.at.join(",");
   if (fresh) opened = at;
   if (k) {
