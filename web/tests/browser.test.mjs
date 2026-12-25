@@ -522,6 +522,25 @@ test("Escape goes back to what opened the card", async () => {
   assert.match(await p.evaluate(() => document.activeElement.className), /cell/);
 });
 
+test("Show the whole street leaves out nothing, whatever was filtered", async () => {
+  const p = await visit("/nsw/newtown/?only-status=coming");
+  await until(() => text(p, "#lead"), /Fibre coming/);
+  await p.evaluate(async () => {
+    const { addresses } = await engine.details("NSW/newtown"),
+      a = addresses.find((x) => x.street === "King Street" && x.kind === 3);
+    engine.select({ key: a.key, point: a.point, unit: a.i });
+  });
+  const street = await until(() => text(p, "#pop"), /On King Street [\d,]+ of [\d,]+/),
+    all = /On King Street [\d,]+ of ([\d,]+)/.exec(street)[1];
+  await p.evaluate(() =>
+    [...document.querySelectorAll("#pop button")].find((b) => /whole street/.test(b.innerText)).click(),
+  );
+  await until(
+    () => text(p, "#lead"),
+    (t) => t.includes(`${all} addresses: King Street`),
+  );
+});
+
 test("a browser that can't draw the map still shows the figures", async () => {
   const p = await visit("/nsw/marrickville/", { nogl: true, width: 390, height: 844 });
   await until(() => text(p, "#veil"), /can't draw the map/);

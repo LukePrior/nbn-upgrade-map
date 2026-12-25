@@ -256,7 +256,8 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
           cls: "link small",
           onclick: () => {
             e.select(null);
-            app.filters.has("street", a.street) || app.filters.choose(a.key, "street", a.street);
+            app.filters.clear(true);
+            app.filters.choose(a.key, "street", a.street);
             app.panel.box.show("place");
           },
         },
