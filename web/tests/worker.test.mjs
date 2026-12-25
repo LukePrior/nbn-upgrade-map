@@ -72,6 +72,16 @@ test("address lookup", async () => {
   assert.deepEqual([busy.status, busy.asked], [429, 0]);
 });
 
+test("what people type never reaches the logs", async (t) => {
+  const log = t.mock.method(console, "warn", () => {});
+  t.mock.method(AbortSignal, "timeout", () => {
+    throw new Error("12 smith st"); // stands in for an error that quotes the request
+  });
+  assert.equal((await ask("12 smith st")).status, 502);
+  assert.equal(log.mock.callCount(), 1);
+  assert.doesNotMatch(log.mock.calls[0].arguments.join(" "), /smith/);
+});
+
 test("one IPv6 connection counts as one visitor", async () => {
   assert.equal(visitorOf("2001:db8:1:2:3:4:5:6"), visitorOf("2001:db8:1:2::9"));
   assert.notEqual(visitorOf("2001:db8:1:2::1"), visitorOf("2001:db8:1:3::1"));
