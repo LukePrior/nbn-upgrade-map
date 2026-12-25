@@ -239,7 +239,7 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
         ...(coming.length === same.length
           ? [h("b", {}, `All ${fmt(same.length)}`), " addresses have fibre coming."]
           : [h("b", {}, `${blank ? figure : fmt(yes)} of ${fmt(same.length)}`), ` addresses ${says}.`]),
-        blank && yes + coming.length ? ` ${fmt(yes)} have or can order fibre.` : "",
+        blank && yes + coming.length ? ` ${fmt(yes)} ${yes === 1 ? "has" : "have"} or can order fibre.` : "",
         coming.length && coming.length < same.length
           ? ` ${fmt(coming.length)} ${coming.length === 1 ? "has" : "have"} it coming${
               targets.length === 1 && targets[0][0]

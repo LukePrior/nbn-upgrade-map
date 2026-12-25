@@ -459,7 +459,8 @@ export function setupBox(app, parts) {
         ),
       );
     }
-    const l = [...ctx.r.list].sort((a, b) => b.total - a.total);
+    const l = [...ctx.r.list].sort((a, b) => b.total - a.total),
+      had = report.contains(document.activeElement);
     report.replaceChildren(
       caption(),
       h(
@@ -471,6 +472,7 @@ export function setupBox(app, parts) {
         ? h("button", { cls: "link small", onclick: next }, `Show more (${fmt(l.length - more)} left)`)
         : "",
     );
+    if (had) $("tab-" + tab).focus({ preventScroll: true });
   }
   async function streets(mine) {
     const s = ctx.s,

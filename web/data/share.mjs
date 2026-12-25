@@ -12,7 +12,9 @@ const [step, folder] = process.argv.slice(2),
   read = (f) => JSON.parse(fs.readFileSync(`${folder}/${f}`, "utf8")),
   write = (f, what) => fs.writeFileSync(`${folder}/${f}`, JSON.stringify(what)),
   r2 = (...args) => {
-    const r = spawnSync("npx", ["wrangler", "r2", ...args, "--remote"], { encoding: "utf8" });
+    const run = () => spawnSync("npx", ["wrangler", "r2", ...args, "--remote"], { encoding: "utf8" });
+    let r = run();
+    if (r.status !== 0 && !/key does not exist/.test(r.stderr + r.stdout)) r = run(); // Cloudflare has its moments
     return r.status === 0 ? "" : r.stderr + r.stdout || String(r.error || r.signal);
   };
 

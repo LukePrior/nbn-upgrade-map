@@ -378,7 +378,7 @@ export function setupHistory(app, head) {
         ),
         note ? h("p", { cls: "small soft" }, note) : "",
       );
-      let i = pts.length - 1;
+      let i = e.date ? 0 : pts.length - 1; // a date before this place's first check shows the first
       if (e.date) {
         pts.forEach((p, k) => {
           if (p.date <= e.date) i = k;

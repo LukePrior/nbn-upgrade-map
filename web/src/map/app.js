@@ -352,8 +352,8 @@ export var app = {
   country() {
     e.leave();
     panel.box.release();
+    map.once("moveend", atName); // the heading changes with the view
     map.easeTo({ center: home.center, zoom: home.zoom, duration: app.calm.matches ? 0 : 700 });
-    atName();
   },
   state(k) {
     e.leave();
