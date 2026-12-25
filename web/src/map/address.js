@@ -274,7 +274,6 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
   function address(s, a, units) {
     const r = e.rowOf(a),
       fr = F.rows[F.to[a.kind]],
-      raw = e.mode === "classic",
       then = a.kindThen !== undefined,
       sub = e.suburb(s.key),
       quiet = (t) => h("p", { cls: "small soft" }, t),
@@ -309,8 +308,8 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
       h(
         "p",
         { cls: "status" },
-        swatch(raw && !then ? r : fr.id === "none" ? MODES.fibre.rows[MODES.fibre.to[a.kind]] : fr),
-        h("span", {}, (then ? "Today: " : "") + (raw && !then ? r.label : fr.label) + comingWhen(a)),
+        swatch(fr.id === "none" ? MODES.fibre.rows[MODES.fibre.to[a.kind]] : fr),
+        h("span", {}, (then ? "Today: " : "") + fr.label + comingWhen(a)),
       ),
       h("p", { style: "margin-top:6px" }, says),
       unsure,
