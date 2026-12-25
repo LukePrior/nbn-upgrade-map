@@ -51,7 +51,9 @@ async function until(read, ok, ms = 12000) {
   const end = Date.now() + ms;
   let last;
   do {
-    last = await read();
+    last = await Promise.resolve(read()).catch((e) => {
+      if (!/context was destroyed/.test(e.message)) throw e; // Back was loading a page just then
+    });
     if (ok instanceof RegExp ? ok.test(last) : ok(last)) return last;
     await sleep(100);
   } while (Date.now() < end);
@@ -92,6 +94,18 @@ test("a suburb page opens on its suburb, with the same headline on every tab", a
   assert.deepEqual(p.errors, []);
 });
 
+test("where NBN gives few details, that is the headline on every tab, not a share", async () => {
+  const p = await visit("/qld/yarrabilba/", { before: watchBox });
+  await drawn(p);
+  for (const t of ["Streets", "History", "Overview"]) {
+    await tab(p, t);
+    await sleep(700);
+  }
+  const leads = new Set((await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1][1].replace(/\s+/g, " ")));
+  assert.equal(leads.size, 1, [...leads].join(" / "));
+  assert.match([...leads][0], /^[\d,]+ of [\d,]+ addresses have no details from NBN$/);
+});
+
 test("names with an apostrophe", async () => {
   const p = await visit("/act/o'connor/");
   await name(p, /^O'Connor ACT/);
@@ -113,6 +127,20 @@ test("Australia's figures are for all of it on any screen", async () => {
     seen.push([await text(p, "#lead"), await text(p, "#rows b")].join());
   }
   assert.equal(new Set(seen).size, 1, seen.join(" / "));
+});
+
+test("zoomed out to one region, every tab has that region's own figure", async () => {
+  const p = await visit("/?at=-33.85,151,10");
+  await drawn(p);
+  await name(p, /^Greater Sydney$/);
+  const lead = await until(() => text(p, "#lead"), /^\d+% have or can order fibre$/);
+  for (const t of ["Suburbs", "History"]) {
+    await tab(p, t);
+    await sleep(1200);
+    assert.equal(await text(p, "#lead"), lead, t);
+  }
+  await p.goto(SITE + "/nsw/greater-sydney/");
+  assert.equal(await text(p, "#lead"), lead);
 });
 
 test("a region adds up its suburbs, says what it is part of, and links up to Australia", async () => {
@@ -167,7 +195,7 @@ test("a link to something the page doesn't have starts blank, not with other fig
   for (const [path, want] of [
     ["/nsw/marrickville/?only-status=fibre", /Has fibre\s+of/],
     ["/nsw/marrickville/?date=2024-06-01", /have or can order fibre/],
-    ["/?at=-32.92,151.70,12", /in view/],
+    ["/?at=-36.08,146.9,10", /in view/],
   ]) {
     const p = await visit(path, { before: watchBox });
     await p.waitForFunction(() => !document.documentElement.classList.contains("wait"));
@@ -175,6 +203,21 @@ test("a link to something the page doesn't have starts blank, not with other fig
     const seen = (await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1]).filter(Boolean);
     assert.ok(seen.length, path);
     for (const [, lead] of seen) assert.match(lead, want, path);
+  }
+});
+
+test("a link whose filter matches nothing shows the normal figures, not a blank box", async () => {
+  for (const [path, want] of [
+    ["/nsw/marrickville/?only-date=Sep+2020", /^Marrickville/],
+    ["/nsw/marrickville/?only-street=No+Such+Street", /^Marrickville/],
+    ["/nsw/marrickville/?only-status=", /^Marrickville/],
+    ["/nsw/greater-sydney/?only-date=Sep+2020", /^Greater Sydney/],
+    ["/?only-status=coming", /^Australia/],
+  ]) {
+    const p = await visit(path);
+    await p.waitForFunction(() => !document.documentElement.classList.contains("wait"), { timeout: 8000 }); // it gives up waiting at 15 s
+    assert.match(await text(p, "#name"), want, path);
+    assert.match(await text(p, "#lead"), /^\d+% have or can order fibre$/, path);
   }
 });
 
@@ -212,6 +255,33 @@ test("search: names, postcodes, spelling", async () => {
   }
 });
 
+test("a house number we don't have offers its street, if we have that", async () => {
+  const p = await visit("/");
+  await p.waitForFunction(() => window.engine?.map);
+  const street = (address) =>
+    p.evaluate(
+      async (address) => (await engine.goTo({ address, suburb: "Tarneit", state: "VIC" })).street,
+      address,
+    );
+  assert.equal(await street("999 Zambezi St, Tarneit, VIC"), "Zambezi Street");
+  assert.ok(!(await street("999 Old Zambezi St, Tarneit, VIC")));
+});
+
+test("an address NBN can't look up offers the suburb that was typed", async () => {
+  const p = await visit("/", {
+    before: () => {
+      const real = window.fetch;
+      window.fetch = (u, o) =>
+        /\/api\/address/.test(u) ? Promise.resolve(Response.json({}, { status: 503 })) : real(u, o);
+    },
+  });
+  await p.waitForFunction(() => window.engine?.map);
+  await p.type("#q", "8 march street richmond nsw 2753");
+  await until(() => text(p, "#results"), /^Richmond NSW 2753 Address search isn't working/);
+  await p.keyboard.press("Enter");
+  await name(p, /^Richmond NSW 2753/);
+});
+
 test("a slow address doesn't pull you back from where you went next", async () => {
   const p = await visit("/", { slow: { pattern: /\/data\/v3\/b\//, ms: 3000 } });
   await p.waitForFunction(() => window.engine?.map);
@@ -243,6 +313,60 @@ test("Back to a past date shows History, not old figures as today's", async () =
   await p.goBack().catch(() => {});
   await sleep(1500);
   if (/date=/.test(p.url())) assert.equal(await text(p, "#tabs [aria-selected=true]"), "History");
+});
+
+test("a street that runs into the next suburb keeps its own suburb in the address", async () => {
+  const p = await visit("/nsw/newtown/?only-street=King+Street");
+  const full = await until(() => text(p, "#lead"), /addresses: King Street/);
+  await sleep(1500);
+  assert.equal(new URL(p.url()).pathname, "/nsw/newtown/");
+  await p.reload();
+  assert.equal(await until(() => text(p, "#lead"), /addresses: King Street/), full);
+  await p.click("#unlight");
+  await until(() => text(p, "#lead"), /^\d+% have or can order fibre$/);
+  await sleep(700);
+  assert.equal(new URL(p.url()).pathname, "/nsw/newtown/");
+});
+
+test("History says which date it's on, and doesn't pass its figures off as another date's", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=coming&date=2023-09-15");
+  const cells = (label) =>
+    p.evaluate((l) => {
+      const row = [...document.querySelectorAll(".then tr")].find((r) => r.innerText.includes(l));
+      return [...row.children].map((c) => c.innerText.trim());
+    }, label);
+  await name(p, /^Marrickville NSW, \d+ Sept? 2023$/);
+  await until(() => text(p, "#lead"), /^[\d,]+ Fibre coming of [\d,]+ addresses today/);
+  assert.match((await cells("Fibre coming"))[1], /^–/); // NBN didn't list these yet
+  assert.match(await text(p, "#report"), /until November 2023/);
+  await p.click("#unlight");
+  await until(() => text(p, "#lead"), /^\d+% have or can order fibre today$/);
+  await p.focus(".plot input");
+  await p.keyboard.press("End");
+  await name(p, /^Marrickville NSW 2204$/);
+  const spoken = await p.$eval(".plot input", (x) => x.getAttribute("aria-valuetext"));
+  assert.equal(spoken, `Today, ${(await cells("Full fibre"))[2]} on full fibre`);
+});
+
+test("the box keeps still while History's slider moves, even with a long name", async () => {
+  const p = await visit("/nsw/macquarie-park/", { width: 360, height: 740 });
+  await drawn(p);
+  await tab(p, "History");
+  await p.waitForSelector(".plot input");
+  await sleep(600);
+  const tops = await p.evaluate(async () => {
+    const at = (q) => document.querySelector(q).getBoundingClientRect().top,
+      seen = new Set();
+    for (let d = 0; d < 1200; d += 25) {
+      const range = document.querySelector(".plot input"); // it may have been drawn again
+      range.value = d;
+      range.dispatchEvent(new Event("input", { bubbles: true }));
+      await new Promise(requestAnimationFrame);
+      seen.add(Math.round(at(".plot input") - at("#name")));
+    }
+    return [...seen];
+  });
+  assert.equal(tops.length, 1, `the slider was at ${tops}`);
 });
 
 test("Back to a filtered suburb brings back the suburb and the filter, however slow", async () => {
@@ -486,6 +610,25 @@ test("on a phone, choosing a street shows all of it above the panel", async () =
   }
 });
 
+test("opening a home closes its hover label, until the next hover", async () => {
+  const p = await visit("/nsw/marrickville/?at=-33.9105,151.1575,17");
+  await p.waitForFunction(() => window.engine?.map?.loaded());
+  const [x, y] = await p.evaluate(async () => {
+      const { addresses } = await engine.details("NSW/marrickville"),
+        q = addresses.map((a) => engine.map.project([a.lon, a.lat]));
+      return q.filter((s) => s.x > 600 && s.x < 800 && s.y > 300 && s.y < 500).map((s) => [s.x, s.y])[0];
+    }),
+    label = () => p.evaluate(() => !document.querySelector("#tip").hidden);
+  await p.mouse.move(x, y, { steps: 3 });
+  await until(label, (on) => on);
+  await p.mouse.click(x, y);
+  await p.waitForSelector("#pop:not([hidden]) .status");
+  assert.equal(await label(), false);
+  await p.keyboard.press("Escape");
+  await p.mouse.move(x + 1, y);
+  await until(label, (on) => on);
+});
+
 test("Escape goes back to what opened the card", async () => {
   const p = await visit("/nsw/marrickville/");
   await drawn(p);
@@ -503,6 +646,52 @@ test("Escape goes back to what opened the card", async () => {
   assert.match(await p.evaluate(() => document.activeElement.className), /cell/);
 });
 
+test("Show the whole street leaves out nothing, whatever was filtered", async () => {
+  const p = await visit("/nsw/newtown/?only-status=coming");
+  await until(() => text(p, "#lead"), /Fibre coming/);
+  await p.evaluate(async () => {
+    const { addresses } = await engine.details("NSW/newtown"),
+      a = addresses.find((x) => x.street === "King Street" && x.kind === 3);
+    engine.select({ key: a.key, point: a.point, unit: a.i });
+  });
+  const street = await until(() => text(p, "#pop"), /On King Street [\d,]+ of [\d,]+/),
+    all = /On King Street [\d,]+ of ([\d,]+)/.exec(street)[1];
+  await p.evaluate(() =>
+    [...document.querySelectorAll("#pop button")].find((b) => /whole street/.test(b.innerText)).click(),
+  );
+  await until(
+    () => text(p, "#lead"),
+    (t) => t.includes(`${all} addresses: King Street`),
+  );
+});
+
+test("the keyboard's place isn't lost when what it was on goes away", async () => {
+  const p = await visit("/nsw/marrickville/"),
+    on = () => p.evaluate(() => document.activeElement.innerText.trim());
+  await drawn(p);
+  await tab(p, "Streets");
+  await p.waitForSelector("#report .item");
+  await p.focus("#report .item");
+  await p.keyboard.press("Enter");
+  await until(on, /All streets/);
+  await p.keyboard.press("Escape");
+  await until(on, /^Streets$/);
+  await tab(p, "Overview");
+  await p.waitForSelector("#report .checked button");
+  await p.focus("#report .checked button");
+  await p.keyboard.press("Enter");
+  await until(on, /^Sydney, /);
+  await p.evaluate(() => {
+    const address = "9999 Illawarra Road, Marrickville, NSW";
+    window.fetch = ((real) => (u, o) =>
+      /\/api\/address/.test(u)
+        ? Promise.resolve(Response.json({ suggestions: [{ address, suburb: "Marrickville", state: "NSW" }] }))
+        : real(u, o))(window.fetch);
+  });
+  await find(p, "9999 illawarra road marrickville");
+  await until(on, /^We don't have that address$/);
+});
+
 test("a browser that can't draw the map still shows the figures", async () => {
   const p = await visit("/nsw/marrickville/", { nogl: true, width: 390, height: 844 });
   await until(() => text(p, "#veil"), /can't draw the map/);
@@ -513,4 +702,12 @@ test("a browser that can't draw the map still shows the figures", async () => {
     return [document.documentElement.scrollWidth - innerWidth, scrollY];
   });
   assert.ok(wide <= 0 && tall > 0, "the page scrolls down, not sideways");
+});
+
+test("a map that didn't download says so and offers another try, with the figures", async () => {
+  const p = await visit("/nsw/marrickville/?only-status=coming", {
+    before: () => Object.defineProperty(window, "maplibregl", { get() {}, set() {} }),
+  });
+  await until(() => text(p, "#veil"), /map didn't load.*Try again$/);
+  assert.match(await p.$eval("#lead", (l) => getComputedStyle(l).visibility + l.innerText), /^visible\d+%/);
 });

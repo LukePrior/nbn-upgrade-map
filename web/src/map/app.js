@@ -60,7 +60,7 @@ const home = nbnHome,
 const areaPath = (l) => l.pathname === nbnPage.area || !!app?.panel?.box?.areaAt(l.pathname);
 function toURL(s) {
   const q = new URLSearchParams(),
-    k = s.on || s.suburb,
+    k = (!s.address && (app.filters?.key || app.panel?.box?.kept)) || s.on || s.suburb, // chosen homes can be centred outside their suburb
     at = s.at.join(",");
   if (fresh) opened = at;
   if (k) {
@@ -163,12 +163,17 @@ try {
 } catch (x) {
   console.error(x);
   document.documentElement.classList.add("nomap");
-  veil(
-    "This browser can't draw the map. It may be out of date, or have graphics acceleration turned off in its settings. The figures are below, and you can check one address on NBN Co's own site.",
-  );
-  $("veil").append(
-    h("a", { href: "https://www.nbnco.com.au/check-address", cls: "btn main" }, "NBN Co address check"),
-  );
+  document.documentElement.classList.remove("wait"); // the page's own figures are all there will be
+  if (!window.maplibregl)
+    veil("The map didn't load. Check your connection. The figures are below.", () => location.reload());
+  else {
+    veil(
+      "This browser can't draw the map. It may be out of date, or have graphics acceleration turned off in its settings. The figures are below, and you can check one address on NBN Co's own site.",
+    );
+    $("veil").append(
+      h("a", { href: "https://www.nbnco.com.au/check-address", cls: "btn main" }, "NBN Co address check"),
+    );
+  }
   throw x;
 }
 const map = e.map;
@@ -234,11 +239,17 @@ e.on("error", async ({ message, retry }) => {
     return toast(message, () => location.replace(url));
   } // the engine has no retry for this one
   toast(message, retry);
+  if (/that suburb/.test(message)) panel.box.unfiltered(); // a filter in the link has nothing to work on
   if (/connection/.test(message)) $("toast").dataset.net = 1;
 });
 
 // ---- places ----
 const smooth = () => (calm.matches ? 0 : 900);
+/** Somewhere new: its name and figures now, not when the map settles, and the keyboard and screen readers go to its name. */
+const atName = () => {
+  panel.box.draw();
+  if ($("results").hidden) $("name").focus({ preventScroll: true });
+};
 export var app = {
   e,
   map,
@@ -261,8 +272,7 @@ export var app = {
     if (sheet.phone.matches) sheet.set(0);
     try {
       await e.open(key);
-      panel.box.draw(); // its name and figures now, not when the map settles
-      if ($("results").hidden) $("name").focus({ preventScroll: true });
+      atName();
     } catch {}
     arrive(move);
   },
@@ -337,10 +347,12 @@ export var app = {
     history.pushState({ nbn: 1 }, "", e.url());
     panel.box.hold(a);
     history.replaceState({ nbn: 1 }, "", e.url());
+    atName();
   },
   country() {
     e.leave();
     panel.box.release();
+    map.once("moveend", atName); // the heading changes with the view
     map.easeTo({ center: home.center, zoom: home.zoom, duration: app.calm.matches ? 0 : 700 });
   },
   state(k) {
@@ -469,6 +481,8 @@ setupSearch({
 
 // ---- windows, Back, and things that can wait ----
 let backs = 0;
+/** Once a link's filter has been tried, the box needn't wait for it. If it's on, the map may still have to move there. */
+const tried = () => (app.filters.active ? map.once("idle", panel.box.unfiltered) : panel.box.unfiltered());
 /** Filters go back on once the suburb the link is about has loaded, however long that takes. */
 function filtersBack(link, suburb) {
   const me = ++backs,
@@ -476,8 +490,10 @@ function filtersBack(link, suburb) {
   if (link && suburb)
     (async function again() {
       if (me !== backs || app.filters.active || Date.now() - began > 30000) return;
-      const there = e.suburb(suburb) && e.here()?.key === suburb;
-      if (!there || !(await app.filters.restore(suburb, link))) setTimeout(again, 200);
+      const there = e.suburb(suburb) && e.here()?.key === suburb,
+        done = there && (await app.filters.restore(suburb, link));
+      if (there) tried();
+      if (!done) setTimeout(again, 200);
     })();
 }
 addEventListener("popstate", () => {
@@ -511,7 +527,11 @@ addEventListener("keydown", (ev) => {
   if (ev.key !== "Escape" || document.querySelector("dialog[open]")) return;
   if (e.selected || panel.special) panel.dismiss();
   else if (app.filters.active) app.filters.clear();
-  else if (panel.box.tab === "hist") panel.box.show("up");
+  else if (panel.box.tab === "hist") {
+    const had = $("report").contains(document.activeElement);
+    panel.box.show("up");
+    if (had) $("tab-up").focus({ preventScroll: true });
+  }
 });
 function asLink() {
   const p = new URLSearchParams(arrived),
@@ -585,9 +605,10 @@ $("share").onclick = async () => {
     suburb = suburbIn(location);
   if (q && suburb) filtersBack(q, suburb);
   else if (q)
-    e.revealed.then(() => {
+    e.revealed.then(async () => {
       const k = e.here()?.key;
-      k && app.filters.restore(k, q);
+      if (k) await app.filters.restore(k, q);
+      tried();
     });
 }
 if (nbnPage.missing) toast("That page doesn't exist. Search for an address or suburb, or move the map.");

@@ -95,22 +95,24 @@ export async function onRequestGet({ request, env, waitUntil }) {
     return reply(429, { error: "Too many searches, try again in a minute" });
   }
 
-  let data;
+  let data, status;
   try {
     const response = await fetch(LOOKUP_URL + encodeURIComponent(query), {
       headers: { referer: "https://www.nbnco.com.au/" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    if (response.status === 403 || response.status === 429) {
+    status = response.status;
+    if (status === 403 || status === 429) {
       pausedUntil = now + BLOCK_PAUSE_MS;
     }
     if (!response.ok) {
-      throw new Error(`NBN returned ${response.status}`);
+      throw new Error(`NBN returned ${status}`);
     }
     data = await response.json();
     if (!Array.isArray(data?.suggestions)) throw new Error("NBN sent something else"); // don't remember it as "no such address"
-  } catch (err) {
-    console.warn("Address lookup failed:", err.message);
+  } catch {
+    // Logs are kept, so only NBN's status goes in: an error's own message can quote the address someone typed
+    console.warn("Address lookup failed, NBN's answer:", status ?? "none");
     return reply(502, { error: "Address search isn't working right now" });
   }
 

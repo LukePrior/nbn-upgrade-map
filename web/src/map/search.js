@@ -109,18 +109,17 @@ export function setupSearch({ engine: e, areas, area, go, street, address, build
     q.setAttribute("aria-expanded", "true");
   };
   const inside = async (text) => {
-    const w = text
-      .toLowerCase()
-      .replace(/,/g, " ")
-      .replace(/\s(nsw|vic|qld|sa|wa|tas|nt|act)\b/, "")
-      .replace(/\s\d{4}$/, "")
-      .trim()
-      .split(/\s+/);
-    for (let i = 1; i < w.length; i++) {
-      const name = w.slice(i).join(" "),
-        hit = (await e.searchSuburbs(name, 3)).filter((s) => s.name.toLowerCase() === name);
-      if (hit.length) return hit;
-    }
+    const [, start, end] = /^(.*?)((?:\s+(?:nsw|vic|qld|sa|wa|tas|nt|act))?(?:\s+\d{4})?)$/.exec(
+        text.toLowerCase().replace(/,/g, " ").trim(),
+      ),
+      w = start.split(/\s+/);
+    // the right Richmond if they said which, or else any
+    for (const which of new Set([end, ""]))
+      for (let i = 1; i < w.length; i++) {
+        const name = w.slice(i).join(" "),
+          hit = (await e.searchSuburbs(name + which, 3)).filter((s) => s.name.toLowerCase() === name);
+        if (hit.length) return hit;
+      }
     return [];
   }; // the suburb at the end of an address we couldn't find
   async function look() {
@@ -231,11 +230,15 @@ export function setupSearch({ engine: e, areas, area, go, street, address, build
               : "NBN has no address matching that. Try the number and street name.",
         );
       } catch (x) {
-        if (me === run && x.name !== "AbortError")
-          show(
-            suburbs,
-            "Address search isn't working right now. You can still search for the suburb and tap the address on the map.",
-          );
+        if (me !== run || x.name === "AbortError") return;
+        const at = await inside(text).catch(() => []);
+        if (me !== run) return;
+        show(
+          [...suburbs, ...at.map(option)],
+          at.length
+            ? "Address search isn't working right now. You can open the suburb and tap the address on the map."
+            : "Address search isn't working right now. You can still search for the suburb and tap the address on the map.",
+        );
       }
     }, 350);
   }

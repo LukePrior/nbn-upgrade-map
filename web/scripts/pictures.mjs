@@ -20,16 +20,28 @@ const CSS = `body>*:not(#map):not(#shot){display:none!important}#map{position:fi
 #maker,.maplibregl-ctrl-top-right,.maplibregl-ctrl-attrib-button{display:none!important}.maplibregl-ctrl-bottom-right{bottom:0!important;transform:none!important}.maplibregl-ctrl-attrib{padding:2px 8px!important}
 #shot{position:fixed;left:26px;bottom:26px;min-width:300px;max-width:480px;width:max-content;background:#fff;border-radius:12px;padding:17px 22px 20px;box-shadow:0 2px 14px #0004;color:#1d1f1d;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 #shot .n{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.12}#shot .n small{font-size:16px;font-weight:400;letter-spacing:0;color:#5c635f}
-#shot .l{display:flex;align-items:baseline;gap:10px;margin:7px 0 11px;font-size:18px;white-space:nowrap}#shot .l b{font-size:50px;line-height:1;letter-spacing:-.03em}
+#shot .l{display:flex;align-items:baseline;gap:10px;margin:7px 0 11px;font-size:18px}#shot .l b{font-size:50px;line-height:1;letter-spacing:-.03em}
 #shot .r{display:flex;height:12px;gap:1.5px;border-radius:4px;overflow:hidden}#shot .r i{display:block;height:100%}`;
 
 // A browser each: Chrome stops drawing in tabs that aren't in front
 const launch = () =>
   puppeteer.launch({
-    executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    executablePath: process.env.CHROME,
+    channel: "chrome",
     userDataDir: fs.mkdtempSync(path.join(os.tmpdir(), "pictures-")),
-    args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--hide-scrollbars"],
+    args: [
+      "--hide-scrollbars",
+      ...(process.platform === "darwin"
+        ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"]
+        : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), // GitHub's computers have no graphics card
+    ],
   });
+
+// Just after an update the site can still give out the old page for a moment. Its picture would count as up to date
+const built = (place) => {
+  const file = `dist${place}index.html`;
+  return fs.existsSync(file) && /og:image:alt" content="([^"]*)"/.exec(fs.readFileSync(file, "utf8"))?.[1];
+};
 
 async function picture(page, place) {
   await page.goto(site + place, { waitUntil: "domcontentloaded" });
@@ -41,6 +53,12 @@ async function picture(page, place) {
       !(nbnPage.area && document.querySelector("#lead").textContent.includes("in view")),
     { timeout: 20000, polling: 100 },
   );
+  const says = await page.$eval(
+      "#lead",
+      (l) => `: ${l.querySelector("b").textContent} ${l.querySelector("span").textContent}`,
+    ),
+    want = built(place);
+  if (want && !want.endsWith(says)) throw new Error(`says "${says.slice(2)}", not what was built`);
   await page.addStyleTag({ content: CSS });
   await page.evaluate(() => {
     const card = document.createElement("div"),
@@ -103,4 +121,4 @@ console.log(
   `${made} of ${count} in ${Math.round((Date.now() - began) / 1000)} s, ${Math.round(bytes / made / 1024)} kB each, ${tiles} tile requests`,
   failed,
 );
-if (failed.length) process.exitCode = 1;
+process.exit(failed.length ? 1 : 0); // Chrome can keep Node waiting for minutes after it's closed

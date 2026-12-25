@@ -9,6 +9,8 @@
   // The route isn't listed here on purpose: it's added and removed in Cloudflare's dashboard, so that publishing can't bring it back after it was deleted.
   "r2_buckets": [{ "binding": "DATA", "bucket_name": "nbn-map-data" }],
   "ratelimits": [{ "name": "SEARCHES", "namespace_id": "4802", "simple": { "limit": 60, "period": 60 } }],
+  // Keeps the Worker's own messages for a week (Observability in the dashboard), such as NBN refusing address lookups. Never a list of requests, or anything after a "?": that's where typed addresses are.
+  "observability": { "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": false } },
   "triggers": { "crons": ["40 17 * * *"] }, // deletes old data files, see `scheduled` in the Worker
   "assets": {
     "directory": "dist",

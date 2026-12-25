@@ -101,8 +101,15 @@ export default {
     const exists = async (path) =>
       (await env.ASSETS.fetch(new Request(url.origin + path, { method: "HEAD" }))).status === 200;
     const to = await redirect(url, exists, (key) => small(env, url, key));
-    // 302: browsers keep a 301 for good, which would trap people if a suburb gains or loses its page, or the old site has to come back
-    if (to) return done(new Response(null, { status: 302, headers: { location: to } }));
+    // 301 tells search engines the page has moved for good. Browsers would keep that too, and be stuck if a suburb loses its page or the
+    // old site has to come back, so no-store. A suburb without a page may get one later: 302.
+    if (to)
+      return done(
+        new Response(null, {
+          status: to.startsWith("/?suburb=") ? 302 : 301,
+          headers: { location: to, "cache-control": "no-store" },
+        }),
+      );
     const page = await env.ASSETS.fetch(request);
     if (page.status !== 404) return done(page);
     const missing = await env.ASSETS.fetch(new Request(url.origin + "/404/"));

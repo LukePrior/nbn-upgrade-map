@@ -1,6 +1,7 @@
 // Everything in the panel: the place in view, the colours, and the card for whatever was tapped.
 import { $, h, fmt, big, pct, day, homes, sum, swatch, icon, ICONS, STATES } from "./util.js";
 import { segments } from "../lib/box.js";
+import { headline } from "../lib/words.js";
 import { setupBox } from "./box.js";
 import { NBN_CHECK_URL } from "../core.js";
 const QUARTER = {
@@ -87,8 +88,7 @@ export function setupPanel(app) {
     card = $("card"),
     place = $("place"),
     pop = $("pop"),
-    explore = $("explore"),
-    have = (c) => c[0] + c[1];
+    explore = $("explore");
   let special = null;
   const box = setupBox(app, () => loadParts());
 
@@ -378,9 +378,8 @@ export function setupPanel(app) {
           const s = suburbAt(p);
           map.getCanvas().style.cursor = s ? "pointer" : "";
           outline(s && map.getZoom() >= 8.8 ? s.key : null);
-          s && !e.date
-            ? tipAt(p, h("b", {}, s.name), ` ${pct(have(s.counts), s.total)} have or can order fibre`)
-            : hideTip();
+          const [figure, says, of] = s ? headline(s.counts) : [];
+          s && !e.date ? tipAt(p, h("b", {}, s.name), ` ${figure} ${of}${says}`) : hideTip();
         });
     });
     map.on("mouseout", () => {
@@ -423,6 +422,7 @@ export function setupPanel(app) {
         tip.style.top = (p.y - tip.offsetHeight - 14 < 8 ? p.y + 16 : p.y - tip.offsetHeight - 14) + "px";
       };
     map.on("movestart", () => (over = ""));
+    e.on("select", quietTip);
     e.on("hover", (d) => {
       const k = d ? d.key + d.point : "";
       if (k === over) return;
@@ -502,6 +502,11 @@ export function setupPanel(app) {
       const P = await loadParts().catch(() => null);
       if (special !== "busy") return;
       special = "missing";
+      const street = () => {
+        api.clear();
+        app.filters.choose(r.suburb.key, "street", r.street);
+        box.show("place");
+      };
       open([
         top("We don't have that address"),
         h("p", {}, a.address),
@@ -513,12 +518,20 @@ export function setupPanel(app) {
             : `It isn't in our data for ${r.suburb?.name || "that suburb"}. You can look nearby on the map.`,
         ),
         r.nearby.length && P ? P.cells(r.nearby, (u) => u.label, 40) : "",
+        r.street
+          ? h(
+              "p",
+              { style: "margin-bottom:12px" },
+              h("button", { cls: "btn", onclick: street }, `Show ${r.street}`),
+            )
+          : "",
         h(
           "a",
           { cls: "link small", href: NBN_CHECK_URL, target: "_blank", rel: "noopener" },
           "Check on NBN's site",
         ),
       ]);
+      if ($("results").hidden) card.querySelector("h1").focus({ preventScroll: true });
     },
   };
   // The suburb's own file brings its name and numbers a second or two before the map is ready

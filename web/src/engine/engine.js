@@ -1,14 +1,13 @@
 /* NBN map engine. One MapLibre map that shows every Australian suburb's addresses as dots, loads what's in view and drops it again as you pan.
-   Needs /vendor/maplibre-gl.js (a normal script) on the page first. No other libraries.
+   Needs MapLibre (vendor/maplibre-gl.js, a normal script) on the page first. No other libraries.
 
-   import { createEngine, KINDS, answer } from "/engine/engine.js";
+   import { createEngine, KINDS, answer } from "../engine/engine.js";
    const e = createEngine(document.querySelector("#map"), { open: "NSW/marrickville" });   // or leave `open` out: the page address decides
    e.on("change", () => showCounts(e.viewCounts()));                       // files arrived, the map moved, or the filter or date changed
    e.on("select", async (s) => s && showUnits(await s.units));             // someone tapped a dot
    button.onclick = () => e.play();                                        // time playback from June 2023
 
    Fastest start: see first.js. Three lines in <head> ask for the suburb, its street tiles and the font before MapLibre arrives, and hand back the suburb's name and numbers to show meanwhile.
-   Add <link rel="modulepreload"> for engine.js, modes.js, dots.js, changes.js and shared/core.js as well (test.html does all of it).
 
    STREETS     Dots never show without streets. The map stays invisible until both can appear in the same frame, so put the suburb's name and numbers there until then. After a jump the dots
                wait for the streets under them. If some tiles are still missing after `patience` (5 s), the rest are shown.
@@ -19,9 +18,9 @@
    OPENING     open(key, {fit, push})    show a suburb, e.g. "VIC/werribee" -> its summary. Neighbours load by themselves once zoomed in.
                middle(), setPadding(p)   the middle of the part that can be seen, when `padding` {top, bottom, left, right} says a card covers some of the map. homeLabels: false leaves out the "181 homes" labels
                here()                    the suburb under that middle (null when zoomed out)     loaded()  keys on the map now
-               goTo(suggestion)          open an address search result -> {suburb, address, nearby} (address is null if we don't have it; nearby then lists
-                                         addresses at the same street number, which may be the same building: say so, don't present one as the answer)
-   COLOURS     setMode("fibre" | "classic", {remember})   mode     what the dots mean. Remembered for next time unless remember is false, and kept in the address bar.
+               goTo(suggestion)          open an address search result -> {suburb, address, nearby, street} (address is null if we don't have it; nearby then lists
+                                         addresses at the same street number, which may be the same building: say so, don't present one as the answer; street is its street, if we have that)
+   COLOURS     mode                      what the dots mean: always "fibre" on this site. setMode("classic") is the old site's colours, tried and dropped: nothing offers it.
                MODES                     each mode's name and rows: {id, label, colour, outline (or null), help}. Draw your own swatches from these.
                legend()                  {mode, name, rows: [{id, label, colour, outline, help, count (addresses in view, at the date shown), on (false = filtered out)}],
                                          cue (a line explaining the blue centre, or null), noHistory (suburbs in view greyed out for lack of history),
@@ -29,8 +28,7 @@
                                          rows and areas can both be there: a big suburb opens before its neighbours' dots load.
                rowOf(address)            the row an address from unitsAt() belongs to, at the date shown (null = not in NBN's data yet)
                A building is one dot in the colour most of its homes have. In Fibre, a small blue centre means some can order fibre but most can't.
-               Classic is the live site's own rules and colours, with plain names, FTTB split from FTTN and satellite from fixed wireless. Dot size means number of addresses in both modes. On a past date it applies today's rules to that day's data, so "Upgrade Soon" is what was
-               due within three months then. The site's own rules may have been different at the time. Suburbs without address history turn grey in every mode.
+               Dot size means number of addresses. Suburbs without address history turn grey on past dates.
                Zoomed out, every mode shows the same thing: how much of each suburb has fibre or can order it, today or on the date shown.
    COUNTS      suburb(key)               {key, name, state, date, counts (KINDS order), total, points, history, rows (counts in the order of the mode's rows)} for a loaded suburb, at the date shown
                viewCounts()              {counts, rows, total, points, suburbs, waiting (files still loading), failed (files that will be tried again), noHistory: [keys]} for what's on screen (only when dots are showing)
@@ -53,17 +51,16 @@
                                          connection, status and target date in plain words; the last entry (first: true) is our oldest record. null when we have no address history there.
                history(address)          Promise: [{date, kind, from, target}] changes for one address, or null when we have a single check
                series(key, units)        Promise: [{date, counts (KINDS order), techs (TECHS order), missing}] at every check of the suburb, for all of it or for the addresses whose numbers (`i` from details() or
-                                         unitsAt()) you give, e.g. one street. missing = not in NBN's data yet. null if `units` is given and we have a single check. suburbHistory(key) and totals(key) are the same thing without `units`
+                                         unitsAt()) you give, e.g. one street. missing = not in NBN's data yet. null if `units` is given and we have a single check.
                kindsThen(key)            Promise: status (KINDS index) of every address of a loaded suburb on the date shown, by `i`; -1 = not in the data yet; null when we have none
-               setOnly(key, units)       on past dates, draw and count only these addresses of a suburb; null for all of it. Today isn't affected
                Before 20 Nov 2023 NBN's data had no build status, so "Building can apply" and "being built" can't appear earlier (DETAIL_FROM).
                Suburbs without address history turn grey in time mode.
-   GONE        Low-data mode. lowData is always false and setLowData() does nothing, so older pages don't break.
    EVENTS      change, loading {busy}, select, hover, filter, mode {mode}, time {date, playing}, here {key}, basemap {ok}, error {message, retry (a function, only when trying again could help)}     on(name, fn) -> function that stops listening
    ADDRESS BAR ?suburb=marrickville&state=NSW&address=5-12-smith-street&date=2024-05-01&mode=classic&show=fttn&at=-33.91,151.15,15   (old links keep working; mode is left out for Fibre)
                Opening and selecting add a Back step; panning, filtering, colours and time replace the current one. Going Back keeps the colours in use. Pass url: false to turn this off, or toURL/fromURL to change it. */
 import { TECHS, answer, titleCase } from "../core.js";
 import { SHARE_COLOURS, SHARE_STEPS } from "../lib/box.js";
+import { unsure } from "../lib/facts.js";
 import { MODES, KINDS, GROWTH, combine, radiusOf, outlineOf, growthOf } from "./modes.js";
 import { mercX, mercY, lonOf, latOf, toDate, toDay, rawNumber, idAt, NOT_RECORDED } from "./format.js";
 import * as format from "./format.js";
@@ -190,7 +187,7 @@ const defaults = {
   mode: null,
   ramp: SHARE_COLOURS,
   background: "#f2f3f1",
-  noData: "#c9ced8",
+  noData: "#d3cabd", // warm, or it looks like water
   theme: { ink: [0.15, 0.14, 0.12] },
 }; // lookAhead: how far ahead of a moving map to fetch, in ms of travel (0 = off). patience: how long to wait for every street tile before showing the ones that have arrived
 
@@ -782,7 +779,7 @@ export function createEngine(container, options = {}) {
     look: lookAt,
     veiled: () => veiled,
     fresh,
-    ramp: new Float32Array(o.ramp.flatMap(rgb)),
+    ramp: new Float32Array([...o.ramp, o.noData].flatMap(rgb)),
     suburbs: () => subs.values(),
     isGrey: (s) => day !== null && !s.live && day < lastDay(),
     alphaOf: () => nearness(), // every suburb is dots or every suburb is a shape, never a mix
@@ -1123,17 +1120,18 @@ export function createEngine(container, options = {}) {
     if (areasShow !== showing()) colourSuburbs();
   }
   function colourSuburbs() {
-    // share that has or can order fibre, at the date shown
+    // share that has or can order fibre, at the date shown. -1: NBN gives no details for much of it (grey), -2: no records yet (grey, and no circle)
     if (!index || !bubble) return;
     let at = -1;
     if (day !== null && shares) while (at + 1 < shares.days.length && shares.days[at + 1] <= day) at++;
     const value = (i) => {
+      if (index.list[i].blank) return -1;
       if (day === null || !shares) return index.list[i].yes;
       for (let a = Math.max(0, at); a >= 0; a--) {
         const v = shares.share[i * shares.days.length + a];
         if (v) return v - 1;
       }
-      return -1;
+      return -2;
     };
     index.list.forEach((s, i) => (bubble.look[i * 2 + 1] = value(i) / 100));
     bubble.dirty = true;
@@ -1604,6 +1602,8 @@ export function createEngine(container, options = {}) {
   }
   const national = async () => {
     const [i, c] = await Promise.all([needIndex(), fetchOnce("counts.bin", "readCounts")]);
+    i.list.forEach((s, j) => (s.blank = unsure(c[j].counts)));
+    colourSuburbs();
     return i.list.map((s, j) => ({ ...s, ...c[j] }));
   };
 
@@ -1831,11 +1831,14 @@ export function createEngine(container, options = {}) {
       if (no && (text.match(/\d+/g) || []).includes(no)) unit = same[0];
     }
     if (unit === null) {
-      const nearby = near.slice(0, 200);
+      const nearby = near.slice(0, 200),
+        want = plain(text),
+        // the number has to come right before it: 5 Old North Road isn't on North Road
+        street = !near.length && streetNames(d).find((n) => new RegExp(`\\d[a-z]? ${plain(n)}$`).test(want));
       await open(key, { push: false, fit: !nearby.length });
       if (nearby.length) jump({ center: [nearby[0].lon, nearby[0].lat], zoom: 17.5 });
       saveURL(push);
-      return { suburb: suburb(key), address: null, nearby };
+      return { suburb: suburb(key), address: null, nearby, street };
     }
     const p = pointOf(s, unit);
     jump({ center: [lonOf(s.mx + s.x[p]), latOf(s.my + s.y[p])], zoom: 17.5 });
@@ -1887,8 +1890,7 @@ export function createEngine(container, options = {}) {
 
   // ---- time ----
   // Past records come from past/<pack>.bin, read by past.js. `at` is the check a suburb's dots are showing; `live` counts each dot's addresses by status, technology and Classic colour on that check.
-  const preparing = new Map(),
-    only = new Map(); // only: suburb -> Uint8Array, 1 for each address that setOnly lets through
+  const preparing = new Map();
   async function past(s) {
     // rejects if the records belong to another version of the map file, after asking for a fresh copy once
     const file = `past/${s.pack}.bin`;
@@ -1930,28 +1932,10 @@ export function createEngine(container, options = {}) {
   function recount(s) {
     s.live = new Uint16Array(s.points * WIDTH);
     s.at = dateIndex(s.time, day);
-    const keep = only.get(s.key);
     eachRow(s.time, s.at, (u, row) => {
-      if (row >= 0 && (!keep || keep[u])) tally(s, u, row, 1);
+      if (row >= 0) tally(s, u, row, 1);
     });
     s.stale = true;
-  }
-  function setOnly(key, units) {
-    // on past dates, count and draw only these addresses of a suburb (numbers as in details()); null for all
-    if (units) {
-      const s = subs.get(key),
-        keep = new Uint8Array(s ? s.units : Math.max(0, ...units) + 1);
-      for (const u of units) keep[u] = 1;
-      only.set(key, keep);
-    } else if (!only.delete(key)) return;
-    const s = subs.get(key);
-    if (s?.live) {
-      recount(s);
-      s.was = null;
-      fadeStart = 0;
-      map.triggerRepaint();
-      changed();
-    }
   }
   const prepareView = () =>
     Promise.all(
@@ -1964,8 +1948,7 @@ export function createEngine(container, options = {}) {
   let marks = new Uint8Array(0);
   function moveTo(s, day) {
     // apply only what differs between the two dates
-    const to = dateIndex(s.time, day),
-      keep = only.get(s.key);
+    const to = dateIndex(s.time, day);
     if (to === s.at) {
       if (s.was) {
         s.was = null;
@@ -1976,7 +1959,6 @@ export function createEngine(container, options = {}) {
     if (marks.length < s.points) marks = new Uint8Array(s.points);
     dots.length = 0;
     eachChange(s.time, s.at, to, (u, from, now) => {
-      if (keep && !keep[u]) return;
       if (from >= 0) tally(s, u, from, -1);
       if (now >= 0) tally(s, u, now, 1);
       const p = s.whichPoint[u];
@@ -2131,8 +2113,6 @@ export function createEngine(container, options = {}) {
     eachRow(s.time, s.at, (u, row) => (out[u] = row < 0 ? -1 : s.time.table[row][0]));
     return out;
   } // the status of every address in a loaded suburb on the date shown, by its `i`; -1 = not in the data yet
-  const suburbHistory = (key) => series(key),
-    totals = (key) => series(key);
 
   // ---- address bar ----
   const state = () => {
@@ -2354,11 +2334,7 @@ export function createEngine(container, options = {}) {
     timeline,
     history,
     series,
-    setOnly,
     kindsThen,
-    suburbHistory,
-    totals,
-    setLowData() {},
     middle,
     setPadding: (p) => {
       o.padding = p;
@@ -2398,7 +2374,6 @@ export function createEngine(container, options = {}) {
     get dates() {
       return dates();
     },
-    lowData: false,
     get filter() {
       return filterIds;
     },

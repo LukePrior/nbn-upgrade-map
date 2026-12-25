@@ -2,6 +2,7 @@
 import { STATUS } from "../engine/modes.js";
 import { h, fmt, day, homes, sum, swatch } from "./util.js";
 import { bar, drawer, quarterName } from "./panel.js";
+import { headline } from "../lib/words.js";
 import { KINDS, TECH_NAMES, NBN_CHECK_URL } from "../core.js";
 import { MODES } from "../engine/engine.js";
 const F = STATUS,
@@ -218,7 +219,10 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
     const d = await e.details(a.key),
       same = d.addresses.filter((b) => b.street === a.street && b.postcode === a.postcode);
     if (same.length < 2) return "";
-    const yes = same.filter((b) => b.kind <= 1).length,
+    const kinds = new Array(11).fill(0);
+    for (const b of same) kinds[b.kind]++;
+    const yes = kinds[0] + kinds[1],
+      [figure, says, blank] = headline(kinds),
       rows = MODES[e.mode].rows.map((r) => ({
         ...r,
         count: same.filter((b) => e.rowOf(b)?.id === r.id).length,
@@ -234,7 +238,8 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
         { cls: "small" },
         ...(coming.length === same.length
           ? [h("b", {}, `All ${fmt(same.length)}`), " addresses have fibre coming."]
-          : [h("b", {}, `${fmt(yes)} of ${fmt(same.length)}`), " addresses have or can order fibre."]),
+          : [h("b", {}, `${blank ? figure : fmt(yes)} of ${fmt(same.length)}`), ` addresses ${says}.`]),
+        blank && yes + coming.length ? ` ${fmt(yes)} ${yes === 1 ? "has" : "have"} or can order fibre.` : "",
         coming.length && coming.length < same.length
           ? ` ${fmt(coming.length)} ${coming.length === 1 ? "has" : "have"} it coming${
               targets.length === 1 && targets[0][0]
@@ -256,7 +261,8 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
           cls: "link small",
           onclick: () => {
             e.select(null);
-            app.filters.has("street", a.street) || app.filters.choose(a.key, "street", a.street);
+            app.filters.clear(true);
+            app.filters.choose(a.key, "street", a.street);
             app.panel.box.show("place");
           },
         },
@@ -268,7 +274,6 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
   function address(s, a, units) {
     const r = e.rowOf(a),
       fr = F.rows[F.to[a.kind]],
-      raw = e.mode === "classic",
       then = a.kindThen !== undefined,
       sub = e.suburb(s.key),
       quiet = (t) => h("p", { cls: "small soft" }, t),
@@ -303,14 +308,8 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
       h(
         "p",
         { cls: "status" },
-        swatch(raw && !then ? r : fr.id === "none" ? MODES.fibre.rows[MODES.fibre.to[a.kind]] : fr),
-        h(
-          "span",
-          {},
-          (then ? "Today: " : "") +
-            (raw && !then ? r.label : fr.id === "none" ? "No fibre upgrade listed yet" : fr.label) +
-            comingWhen(a),
-        ),
+        swatch(fr.id === "none" ? MODES.fibre.rows[MODES.fibre.to[a.kind]] : fr),
+        h("span", {}, (then ? "Today: " : "") + fr.label + comingWhen(a)),
       ),
       h("p", { style: "margin-top:6px" }, says),
       unsure,
@@ -320,18 +319,14 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
       h(
         "div",
         { style: "margin-top:12px" },
-        drawer(
-          "NBN's own record",
-          async () => [
-            await rawFields(a),
-            h(
-              "a",
-              { cls: "link small", href: NBN_CHECK_URL, target: "_blank", rel: "noopener" },
-              "Check on NBN's site",
-            ),
-          ],
-          raw,
-        ),
+        drawer("NBN's own record", async () => [
+          await rawFields(a),
+          h(
+            "a",
+            { cls: "link small", href: NBN_CHECK_URL, target: "_blank", rel: "noopener" },
+            "Check on NBN's site",
+          ),
+        ]),
       ),
     ]);
     if (units.length > 2)
@@ -416,8 +411,12 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
               ? "Most"
               : "One",
       many = who === "One" ? 1 : 2,
-      today = TECH_NAMES[[...tech][0]];
-    return `${id === "none" && tech.size === 1 ? `${who} ${many === 1 ? "uses" : "use"} ${today} today, with no fibre upgrade listed` : `${who} ${PHRASE[id](many)}${(id === "ready" || id === "coming") && tech.size === 1 ? ` and ${many === 1 ? "uses" : "use"} ${today} today` : ""}`}.${id === "coming" && q.size === 1 && l[0].quarter ? ` The target is ${quarterName(l[0].quarter)}, and it can change.` : ""}${can && id !== "apartment" ? ` ${fmt(can)} can only get it if the owners corporation or building manager applies.` : id === "apartment" ? " Nothing is scheduled." : ""}`;
+      today = TECH_NAMES[[...tech][0]],
+      better =
+        n > t / 2 &&
+        ["none", "apartment", "unknown"].includes(id) &&
+        groups.find(([g, m]) => ["fibre", "ready", "coming"].includes(g) && m >= 0.1 * t);
+    return `${id === "none" && tech.size === 1 ? `${who} ${many === 1 ? "uses" : "use"} ${today} today, with no fibre upgrade listed` : `${who} ${PHRASE[id](many)}${(id === "ready" || id === "coming") && tech.size === 1 ? ` and ${many === 1 ? "uses" : "use"} ${today} today` : ""}`}.${id === "coming" && q.size === 1 && l[0].quarter ? ` The target is ${quarterName(l[0].quarter)}, and it can change.` : ""}${can && id !== "apartment" ? ` ${fmt(can)} can only get it if the owners corporation or building manager applies.` : id === "apartment" && better?.[0] !== "coming" ? " Nothing is scheduled." : ""}${better ? ` ${fmt(better[1])} ${PHRASE[better[0]](better[1])}.` : ""}`;
   }
   function building(s, units) {
     const rows = s.rows,

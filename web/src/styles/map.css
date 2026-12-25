@@ -465,6 +465,15 @@ h1:focus {
   color: var(--soft);
   white-space: nowrap;
 }
+/* As wide for "7 July" as for "12 Sept", or a long name jumps between one line and two while the slider moves */
+.top h1 .day,
+.top h1 .month {
+  display: inline-block;
+  min-width: 6.5em;
+}
+.top h1 .month {
+  min-width: 5em;
+}
 .lead {
   display: flex;
   align-items: center;
@@ -1015,6 +1024,10 @@ dialog::backdrop {
   display: block;
   font-size: 14px;
 }
+/* History doesn't show the choices anywhere else, so none of them are cut off */
+#scroll:has(#tab-hist[aria-selected="true"]) .sel {
+  -webkit-line-clamp: none;
+}
 .row.nil,
 .opt:disabled {
   opacity: 0.45;
@@ -1204,6 +1217,10 @@ div.opt:hover {
 .mini .bar {
   margin: 0;
   height: 7px;
+  gap: 0; /* so small, gaps would make it disagree with the figure beside it */
+}
+.mini .bar i {
+  min-width: 0;
 }
 #report .cells {
   margin-top: 8px;
