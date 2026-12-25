@@ -55,15 +55,15 @@ const TECH = [
 ];
 
 // The headline, in the page and in the app: [figure, what it says, what it's out of if that has to be said]
-export const headline = (counts) => {
+export const headline = (counts, past) => {
   const n = counts.at(-1);
   return unsure(counts)
     ? [
         fmt(n),
-        `${n === 1 ? "has" : "have"} no details from NBN`,
+        `${past ? "had" : n === 1 ? "has" : "have"} no details from NBN`,
         `of ${many(sum(counts), "address", "addresses")} `,
       ]
-    : [pct(share(counts)), "have or can order fibre", ""];
+    : [pct(share(counts)), past ? "had or could order fibre" : "have or can order fibre", ""];
 };
 // One line under the suburb's name
 export function lead(name, counts) {
