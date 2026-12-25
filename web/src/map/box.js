@@ -1,14 +1,15 @@
 // The box: one place, one sentence, one bar, then three tabs. Every row in Overview and Streets can be chosen, and choices stack. The colours mean the same thing everywhere.
 import { DATA, named as fileName } from "../engine/first.js";
 import { STATUS, statusRows } from "../engine/modes.js";
-import { $, h, fmt, big, brief, pct, day, homes, sum, swatch, STATES } from "./util.js";
+import { $, h, fmt, big, brief, day, homes, sum, swatch, STATES } from "./util.js";
+import { unsure } from "../lib/facts.js";
+import { headline } from "../lib/words.js";
 import { NONE as LINES, noneBy, SHORT, short, TECH } from "../lib/box.js";
 import { bar, announce, quarterName } from "./panel.js";
 import { nameView, allAreas, findAreas } from "./region.js";
 import { shortDate } from "./filters.js";
 const QUARTERS = { Mar: 1, Jun: 2, Sep: 3, Dec: 4 },
-  when = (q) => (q === "built" ? 0 : q === "none" ? 1e9 : +q.slice(4) * 4 + QUARTERS[q.slice(0, 3)]),
-  have = (c) => c[0] + c[1];
+  when = (q) => (q === "built" ? 0 : q === "none" ? 1e9 : +q.slice(4) * 4 + QUARTERS[q.slice(0, 3)]);
 const TABS = [
   ["up", "Overview"],
   ["place", "Streets"],
@@ -402,7 +403,7 @@ export function setupBox(app, parts) {
       { cls: "item small", onclick: run },
       h("span", {}, name, h("span", { cls: "soft" }, ` ${n >= 1e6 ? big(n) : fmt(n)}`)),
       h("span", { cls: "mini", "aria-hidden": "true" }, bar(rows, n)),
-      h("b", { cls: "n" }, brief(rows[0].count + rows[1].count, n)),
+      h("b", { cls: "n" }, unsure(rows.map((r) => r.count)) ? "?" : brief(rows[0].count + rows[1].count, n)),
     );
   const caption = () => h("p", { cls: "small soft" }, "With the share that has or can order fibre"),
     states = () => ctx.r.level === "country",
@@ -623,39 +624,37 @@ export function setupBox(app, parts) {
         if (f) {
           const c = tally(f.list);
           const road =
-            f.list.length &&
-            !f.chosen.some((c) => c.kind === "status" || c.kind === "date") &&
-            f.chosen.find((c) => c.kind === "street");
+              f.list.length &&
+              !f.chosen.some((c) => c.kind === "status" || c.kind === "date") &&
+              f.chosen.find((c) => c.kind === "street"),
+            [figure, says] = headline(c);
           head(
             s.name,
             `${s.state} ${s.postcode || ""}`,
-            road ? pct(c[0] + c[1], f.list.length) : fmt(f.list.length),
+            road ? figure : fmt(f.list.length),
             road ? `${homes(f.list.length)}: ${picked()}` : `of ${homes(s.total)}`,
             fibreRows(c),
             road ? f.list.length : s.total,
             f.list.length,
-            road ? "have or can order fibre" : picked(),
+            road ? says : picked(),
           );
-        } else
-          head(
-            s.name,
-            `${s.state} ${s.postcode || ""}`,
-            pct(have(c), s.total),
-            "have or can order fibre",
-            fibreRows(c),
-            s.total,
-          );
-      } else
+        } else {
+          const [figure, says, of] = headline(c);
+          head(s.name, `${s.state} ${s.postcode || ""}`, figure, of + says, fibreRows(c), s.total);
+        }
+      } else {
+        const [figure, says, of] = headline(ctx.r.counts);
         head(
           ctx.r.name,
           null,
-          ctx.r.total ? pct(have(ctx.r.counts), ctx.r.total) : "",
+          ctx.r.total ? figure : "",
           ctx.r.total
-            ? `${ctx.r.name === "Australia" || ctx.r.held ? "" : "in view "}have or can order fibre`
+            ? `${of}${ctx.r.name === "Australia" || ctx.r.held ? "" : "in view "}${says}`
             : "Pan or zoom out to find some",
           ctx.r.total ? fibreRows(ctx.r.counts) : null,
           ctx.r.total,
         );
+      }
     }
     const l = e.legend(v);
     ramp(tab !== "place" ? l.areas : null);
@@ -685,9 +684,11 @@ export function setupBox(app, parts) {
       about = page;
       app.at = key || null;
       if (s) {
+        const [figure, says, of] = headline(s.counts),
+          where = `in ${s.name} ${s.state}`;
         app.title(
           [s.name, s.state, s.postcode].filter(Boolean).join(" "),
-          `${pct(have(s.counts), s.total)} of ${homes(s.total)} in ${s.name} ${s.state} have full fibre or can order it. See each address, its upgrade status and NBN's target date. Checked ${day(s.date)}.`,
+          `${of ? `${figure} ${of}${where} ${says}` : `${figure} of ${homes(s.total)} ${where} have full fibre or can order it`}. See each address, its upgrade status and NBN's target date. Checked ${day(s.date)}.`,
         );
       } else app.title(null);
     }
@@ -768,15 +769,10 @@ export function setupBox(app, parts) {
       app.panel.later();
     },
     early(s) {
-      if (!ctx && s.key !== nbnPage.key)
-        head(
-          s.name,
-          s.state,
-          pct(have(s.counts), s.total),
-          "have or can order fibre",
-          fibreRows(s.counts),
-          s.total,
-        );
+      if (!ctx && s.key !== nbnPage.key) {
+        const [figure, says, of] = headline(s.counts);
+        head(s.name, s.state, figure, of + says, fibreRows(s.counts), s.total);
+      }
     },
   };
 }

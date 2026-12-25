@@ -1,7 +1,7 @@
 ---
 import Map from "../layouts/Map.astro";
 import { areas, areasOf, sums, zones, type Area } from "../lib/data.ts";
-import { MIN_PAGE, share } from "../lib/facts.js";
+import { MIN_PAGE, share, unsure } from "../lib/facts.js";
 import { box, nameOf, summary } from "../lib/regions.ts";
 import { fmt, pct } from "../lib/words.js";
 interface Props { area: Area }
@@ -35,7 +35,7 @@ const up = wider.find((x) => nameOf(x) !== name);
   <div class="spare">
     {parts.length > 0 && <Fragment><h3>{regions.length ? "Regions" : "Local areas"}</h3><p>{parts.map((x, i) => <Fragment>{i ? ", " : ""}<a href={x.path}>{x.name}</a></Fragment>)}.</p></Fragment>}
     <h3>{parts.length ? "Biggest suburbs" : "Suburbs"}</h3>
-    <p>{shown.map((s, i) => <Fragment>{i ? ", " : ""}<a href={`/${s.key.toLowerCase()}/`}>{s.name}</a> {pct(share(s.counts))}</Fragment>)}.</p>
+    <p>{shown.map((s, i) => <Fragment>{i ? ", " : ""}<a href={`/${s.key.toLowerCase()}/`}>{s.name}</a>{!unsure(s.counts) && ` ${pct(share(s.counts))}`}</Fragment>)}.</p>
     {wider.length > 0 && <Fragment><h3>Part of</h3><p>{wider.map((x, i) => <Fragment>{i ? ", " : ""}<a href={x.path}>{nameOf(x)}</a></Fragment>)}.</p></Fragment>}
   </div>
 </Map>

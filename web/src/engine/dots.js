@@ -23,8 +23,8 @@ void main() { float d = length((gl_PointCoord - .5) * side - off), t = r + w; if
   if (cue > 0. && r > 3.2) { float q = max(1.4, r * .34); c = mix(c, vec4(1.), IN(q + .9) * cue); c = mix(c, vec4(hint, 1.), IN(q) * cue); }
   if (grey > 0.) c = vec4(vec3(.72), 1.) * .3;
   gl_FragColor = c * IN(t) * alpha; }`;
-const BUBBLE_V = `precision highp float; attribute vec2 p; attribute vec2 a; uniform mat4 M; uniform float z, dpr; varying float s, r; void main() { gl_Position = M * vec4(p, 0., 1.); s = a.y; r = max(1.1, a.x * z); gl_PointSize = (r * 2. + 1.) * dpr; if (a.y < 0.) gl_Position = vec4(2., 2., 2., 1.); }`;
-const BUBBLE_F = `precision highp float; varying float s, r; uniform vec3 ramp[4]; uniform float alpha; void main() { float d = length(gl_PointCoord - .5) * (2. * r + 1.); vec3 c = s < .25 ? ramp[0] : s < .5 ? ramp[1] : s < .75 ? ramp[2] : ramp[3]; gl_FragColor = vec4(c, 1.) * smoothstep(r + .5, r - .5, d) * alpha; }`;
+const BUBBLE_V = `precision highp float; attribute vec2 p; attribute vec2 a; uniform mat4 M; uniform float z, dpr; varying float s, r; void main() { gl_Position = M * vec4(p, 0., 1.); s = a.y; r = max(1.1, a.x * z); gl_PointSize = (r * 2. + 1.) * dpr; if (a.y < -.015) gl_Position = vec4(2., 2., 2., 1.); }`;
+const BUBBLE_F = `precision highp float; varying float s, r; uniform vec3 ramp[5]; uniform float alpha; void main() { float d = length(gl_PointCoord - .5) * (2. * r + 1.); vec3 c = s < 0. ? ramp[4] : s < .25 ? ramp[0] : s < .5 ? ramp[1] : s < .75 ? ramp[2] : ramp[3]; gl_FragColor = vec4(c, 1.) * smoothstep(r + .5, r - .5, d) * alpha; }`;
 export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 function program(gl, v, f) {
   const p = gl.createProgram();

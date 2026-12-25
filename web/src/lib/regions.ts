@@ -1,6 +1,6 @@
 // The written part of a region's page. Every sentence is left out unless it says something about that region.
 import { zones, history, type Area, type Facts, type Suburb, facts } from "./data.ts";
-import { byRow, quarterOrder, share, STATES, sum } from "./facts.js";
+import { byRow, quarterOrder, share, STATES, sum, unsure } from "./facts.js";
 import { fmt, lead, month, pct, quarter } from "./words.js";
 
 const SMALL = 500; // suburbs too small to be called the furthest along
@@ -54,7 +54,7 @@ export function summary(a: Area, australia: number[], state: number[]) {
   if (was && mine - was.share > 0.02) s += ` It was ${pct(was.share)} in ${month(was.date)}.`;
   if (fibre + ready) out.push(s);
   const ranked = a.list
-    .filter((x) => x.total >= SMALL)
+    .filter((x) => x.total >= SMALL && !unsure(x.counts))
     .sort((x, y) => share(y.counts) - share(x.counts) || y.total - x.total);
   if (ranked.length > 3) {
     const hi = ranked[0],

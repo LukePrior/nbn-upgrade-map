@@ -20,7 +20,7 @@ const CSS = `body>*:not(#map):not(#shot){display:none!important}#map{position:fi
 #maker,.maplibregl-ctrl-top-right,.maplibregl-ctrl-attrib-button{display:none!important}.maplibregl-ctrl-bottom-right{bottom:0!important;transform:none!important}.maplibregl-ctrl-attrib{padding:2px 8px!important}
 #shot{position:fixed;left:26px;bottom:26px;min-width:300px;max-width:480px;width:max-content;background:#fff;border-radius:12px;padding:17px 22px 20px;box-shadow:0 2px 14px #0004;color:#1d1f1d;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 #shot .n{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.12}#shot .n small{font-size:16px;font-weight:400;letter-spacing:0;color:#5c635f}
-#shot .l{display:flex;align-items:baseline;gap:10px;margin:7px 0 11px;font-size:18px;white-space:nowrap}#shot .l b{font-size:50px;line-height:1;letter-spacing:-.03em}
+#shot .l{display:flex;align-items:baseline;gap:10px;margin:7px 0 11px;font-size:18px}#shot .l b{font-size:50px;line-height:1;letter-spacing:-.03em}
 #shot .r{display:flex;height:12px;gap:1.5px;border-radius:4px;overflow:hidden}#shot .r i{display:block;height:100%}`;
 
 // A browser each: Chrome stops drawing in tabs that aren't in front

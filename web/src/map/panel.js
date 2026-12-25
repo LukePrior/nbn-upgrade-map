@@ -1,6 +1,7 @@
 // Everything in the panel: the place in view, the colours, and the card for whatever was tapped.
 import { $, h, fmt, big, pct, day, homes, sum, swatch, icon, ICONS, STATES } from "./util.js";
 import { segments } from "../lib/box.js";
+import { headline } from "../lib/words.js";
 import { setupBox } from "./box.js";
 import { NBN_CHECK_URL } from "../core.js";
 const QUARTER = {
@@ -87,8 +88,7 @@ export function setupPanel(app) {
     card = $("card"),
     place = $("place"),
     pop = $("pop"),
-    explore = $("explore"),
-    have = (c) => c[0] + c[1];
+    explore = $("explore");
   let special = null;
   const box = setupBox(app, () => loadParts());
 
@@ -378,9 +378,8 @@ export function setupPanel(app) {
           const s = suburbAt(p);
           map.getCanvas().style.cursor = s ? "pointer" : "";
           outline(s && map.getZoom() >= 8.8 ? s.key : null);
-          s && !e.date
-            ? tipAt(p, h("b", {}, s.name), ` ${pct(have(s.counts), s.total)} have or can order fibre`)
-            : hideTip();
+          const [figure, says, of] = s ? headline(s.counts) : [];
+          s && !e.date ? tipAt(p, h("b", {}, s.name), ` ${figure} ${of}${says}`) : hideTip();
         });
     });
     map.on("mouseout", () => {

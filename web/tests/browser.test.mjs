@@ -92,6 +92,18 @@ test("a suburb page opens on its suburb, with the same headline on every tab", a
   assert.deepEqual(p.errors, []);
 });
 
+test("where NBN gives few details, that is the headline on every tab, not a share", async () => {
+  const p = await visit("/qld/yarrabilba/", { before: watchBox });
+  await drawn(p);
+  for (const t of ["Streets", "History", "Overview"]) {
+    await tab(p, t);
+    await sleep(700);
+  }
+  const leads = new Set((await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1][1].replace(/\s+/g, " ")));
+  assert.equal(leads.size, 1, [...leads].join(" / "));
+  assert.match([...leads][0], /^[\d,]+ of [\d,]+ addresses have no details from NBN$/);
+});
+
 test("names with an apostrophe", async () => {
   const p = await visit("/act/o'connor/");
   await name(p, /^O'Connor ACT/);

@@ -19,6 +19,8 @@ export const share = (counts) => {
   const t = sum(counts);
   return t ? (counts[0] + counts[1]) / t : 0;
 }; // has fibre or can order it
+// NBN gives no details for so many of them that the share would mislead: over 30%, and more than have or can order fibre. Takes counts by kind or by row: unknown is last in both
+export const unsure = (counts) => counts.at(-1) > 0.3 * sum(counts) && counts.at(-1) > counts[0] + counts[1];
 export const quarterOrder = (q) => {
   const [m, y] = q.split(" ");
   return +y * 4 + ["Mar", "Jun", "Sep", "Dec"].indexOf(m);
