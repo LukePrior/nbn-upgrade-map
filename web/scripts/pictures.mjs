@@ -26,9 +26,15 @@ const CSS = `body>*:not(#map):not(#shot){display:none!important}#map{position:fi
 // A browser each: Chrome stops drawing in tabs that aren't in front
 const launch = () =>
   puppeteer.launch({
-    executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    executablePath: process.env.CHROME,
+    channel: "chrome",
     userDataDir: fs.mkdtempSync(path.join(os.tmpdir(), "pictures-")),
-    args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--hide-scrollbars"],
+    args: [
+      "--hide-scrollbars",
+      ...(process.platform === "darwin"
+        ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"]
+        : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]), // GitHub's computers have no graphics card
+    ],
   });
 
 async function picture(page, place) {
@@ -103,4 +109,4 @@ console.log(
   `${made} of ${count} in ${Math.round((Date.now() - began) / 1000)} s, ${Math.round(bytes / made / 1024)} kB each, ${tiles} tile requests`,
   failed,
 );
-if (failed.length) process.exitCode = 1;
+process.exit(failed.length ? 1 : 0); // Chrome can keep Node waiting for minutes after it's closed
