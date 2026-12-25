@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-24T10:07:37.505171",
+ "generated": "2026-12-25T23:28:19.313419",
  "suburb": "BUDDEROO",
+ "matches_rechecked": "2026-12-25",
  "features": [
   {
    "type": "Feature",
@@ -14,13 +15,11 @@
    },
    "properties": {
     "name": "2 BUDDEROO MOUNTAIN ROAD BUDDEROO 2535",
-    "locID": "LOC000108562853",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW720784009",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -35,12 +34,13 @@
    "properties": {
     "name": "1 BUDDEROO MOUNTAIN ROAD BUDDEROO 2535",
     "locID": "LOC000108562853",
-    "tech": "WIRELESS",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANSW720788063",
-    "tech_change_status": "Not Planned",
+    "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -60,7 +60,8 @@
     "gnaf_pid": "GANSW721500306",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   }
  ]
