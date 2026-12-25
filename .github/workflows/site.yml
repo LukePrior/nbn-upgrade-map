@@ -138,7 +138,7 @@ jobs:
         env:
           SITE: ${{ vars.SITE_CHECK || 'https://nbn.lukeprior.com' }}
           CHROME: /usr/bin/google-chrome
-          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader
+          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader # GitHub's computers have no graphics card
           TESTS: ^(a suburb page opens|search. names|searching for Australia|leaving a filtered suburb|History says which date)
         run: |
           try() { node --test --test-force-exit --test-timeout=60000 --test-name-pattern="$TESTS" tests/browser.test.mjs; }

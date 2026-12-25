@@ -124,4 +124,5 @@ jobs:
         env:
           NBN_DATA: .data
           CHROME: /usr/bin/google-chrome
-          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader # GitHub's computers have no graphics card
+          # GitHub's computers have no graphics card and no mouse
+          CHROME_ARGS: --use-angle=swiftshader --enable-unsafe-swiftshader --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4

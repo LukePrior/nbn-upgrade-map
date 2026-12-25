@@ -67,6 +67,18 @@ const tab = (page, label) =>
   );
 /** The page arrives with its tabs and rows in place. This waits until the app has replaced them with working ones. */
 const drawn = (page) => page.waitForSelector("#tabs[data-k]");
+/** Waits until `q` has been the same element for a second: a list is drawn again when the map stops, and takes the focus when it opens. */
+const steady = (page, q) =>
+  page.waitForFunction(
+    (q) => {
+      const el = document.querySelector(q),
+        now = performance.now();
+      if (el !== window.steady?.el || engine.map.isMoving()) window.steady = { el, since: now };
+      return el && now - window.steady.since > 1000;
+    },
+    {},
+    q,
+  );
 const find = async (page, words) => {
   await page.click("#q", { clickCount: 3 });
   await page.type("#q", words);
@@ -205,9 +217,10 @@ test("a link to something the page doesn't have starts blank, not with other fig
   ]) {
     const p = await visit(path, { before: watchBox });
     await p.waitForFunction(() => !document.documentElement.classList.contains("wait"));
-    await sleep(300);
-    const seen = (await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1]).filter(Boolean);
-    assert.ok(seen.length, path);
+    const seen = await until(
+      async () => (await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1]).filter(Boolean),
+      (l) => l.length,
+    );
     for (const [, lead] of seen) assert.match(lead, want, path);
   }
 });
@@ -475,8 +488,7 @@ test("closing a card goes back to what opened it", async () => {
   await p.focus("#report .item");
   await p.keyboard.press("Enter");
   await until(() => p.evaluate(() => document.activeElement.innerText), /All streets/);
-  await p.waitForSelector("#report .cell");
-  await sleep(500); // the street's list takes the focus when it opens
+  await steady(p, "#report .cell");
   await p.focus("#report .cell");
   await p.keyboard.press("Enter");
   await p.waitForSelector("#pop:not([hidden]) h1");
@@ -665,8 +677,7 @@ test("Escape goes back to what opened the card", async () => {
   await tab(p, "Streets");
   await p.waitForSelector("#report .item");
   await p.click("#report .item");
-  await p.waitForSelector("#report .cell");
-  await sleep(500); // the street's list takes the focus when it opens
+  await steady(p, "#report .cell");
   await p.focus("#report .cell");
   await p.keyboard.press("Enter");
   await p.waitForSelector("#pop:not([hidden]) h1");
