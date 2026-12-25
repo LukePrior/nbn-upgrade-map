@@ -212,6 +212,18 @@ test("search: names, postcodes, spelling", async () => {
   }
 });
 
+test("a house number we don't have offers its street, if we have that", async () => {
+  const p = await visit("/");
+  await p.waitForFunction(() => window.engine?.map);
+  const street = (address) =>
+    p.evaluate(
+      async (address) => (await engine.goTo({ address, suburb: "Tarneit", state: "VIC" })).street,
+      address,
+    );
+  assert.equal(await street("999 Zambezi St, Tarneit, VIC"), "Zambezi Street");
+  assert.ok(!(await street("999 Old Zambezi St, Tarneit, VIC")));
+});
+
 test("a slow address doesn't pull you back from where you went next", async () => {
   const p = await visit("/", { slow: { pattern: /\/data\/v3\/b\//, ms: 3000 } });
   await p.waitForFunction(() => window.engine?.map);

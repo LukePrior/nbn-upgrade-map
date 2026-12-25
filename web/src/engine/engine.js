@@ -19,8 +19,8 @@
    OPENING     open(key, {fit, push})    show a suburb, e.g. "VIC/werribee" -> its summary. Neighbours load by themselves once zoomed in.
                middle(), setPadding(p)   the middle of the part that can be seen, when `padding` {top, bottom, left, right} says a card covers some of the map. homeLabels: false leaves out the "181 homes" labels
                here()                    the suburb under that middle (null when zoomed out)     loaded()  keys on the map now
-               goTo(suggestion)          open an address search result -> {suburb, address, nearby} (address is null if we don't have it; nearby then lists
-                                         addresses at the same street number, which may be the same building: say so, don't present one as the answer)
+               goTo(suggestion)          open an address search result -> {suburb, address, nearby, street} (address is null if we don't have it; nearby then lists
+                                         addresses at the same street number, which may be the same building: say so, don't present one as the answer; street is its street, if we have that)
    COLOURS     setMode("fibre" | "classic", {remember})   mode     what the dots mean. Remembered for next time unless remember is false, and kept in the address bar.
                MODES                     each mode's name and rows: {id, label, colour, outline (or null), help}. Draw your own swatches from these.
                legend()                  {mode, name, rows: [{id, label, colour, outline, help, count (addresses in view, at the date shown), on (false = filtered out)}],
@@ -1831,11 +1831,14 @@ export function createEngine(container, options = {}) {
       if (no && (text.match(/\d+/g) || []).includes(no)) unit = same[0];
     }
     if (unit === null) {
-      const nearby = near.slice(0, 200);
+      const nearby = near.slice(0, 200),
+        want = plain(text),
+        // the number has to come right before it: 5 Old North Road isn't on North Road
+        street = !near.length && streetNames(d).find((n) => new RegExp(`\\d[a-z]? ${plain(n)}$`).test(want));
       await open(key, { push: false, fit: !nearby.length });
       if (nearby.length) jump({ center: [nearby[0].lon, nearby[0].lat], zoom: 17.5 });
       saveURL(push);
-      return { suburb: suburb(key), address: null, nearby };
+      return { suburb: suburb(key), address: null, nearby, street };
     }
     const p = pointOf(s, unit);
     jump({ center: [lonOf(s.mx + s.x[p]), latOf(s.my + s.y[p])], zoom: 17.5 });
