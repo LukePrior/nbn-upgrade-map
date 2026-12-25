@@ -50,6 +50,7 @@ jobs:
           python code/sitemap.py
 
       - name: Commit changes
+        id: commit
         # main.py exits non-zero if it abandoned a suburb because the NBN API was failing; that suburb's file is left
         # untouched, so still commit the suburbs that completed earlier in the run.
         if: ${{ !cancelled() }}
@@ -61,7 +62,7 @@ jobs:
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -q -m "Updated regions & results"
           for attempt in 1 2 3 4 5; do
-            git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git push origin "HEAD:$GITHUB_REF_NAME" && { echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; }
             echo "push attempt $attempt failed, rebasing"
             git pull --rebase origin "$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
             sleep $((attempt * 5))
@@ -69,7 +70,8 @@ jobs:
           exit 1
 
       - name: Push sitemap
-        if: success()
+        # also after a run that had to leave some suburbs out: the ones it finished are saved
+        if: ${{ !cancelled() && steps.commit.outputs.pushed == 'true' }}
         uses: peter-evans/repository-dispatch@v4
         with:
           event-type: static-deploy

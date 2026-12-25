@@ -35,13 +35,15 @@ SITE=http://127.0.0.1:8600 node --test --test-force-exit tests/browser.test.mjs 
 
 ## How it's updated
 
-`.github/workflows/site.yml` runs after each successful run of the updater (`auto.yml`, about hourly), while the repository variable `PUBLISH_SITE` is `true` (`SITE_CHECK` holds the Worker's own workers.dev address, where each update is checked):
+`.github/workflows/site.yml` runs whenever the updater (`auto.yml`, about hourly) has saved new results, while the repository variable `PUBLISH_SITE` is `true` (`SITE_CHECK` holds the Worker's own workers.dev address, where each update is checked):
 
 1. `data/checks.py` adds the checks made since the last run to the saved history.
 2. `suburbs.py`, `files.mjs`, `areas.mjs`, `past.py` and `totals.mjs` build all the data files.
 3. `check.mjs` stops the run if anything doesn't add up, or if suburbs or addresses have gone missing.
 4. `scripts/build.mjs` gives every data file a name with its version in it, and builds the pages.
 5. `publish.mjs` uploads the new data files, then the pages, checks that the site works (or goes back to the version before) and saves the state.
+
+If a run fails, it opens an issue, unless one is still open.
 
 A data file never changes once it's published, so browsers keep it for good, and `npx wrangler rollback` takes the data back along with the pages. Replaced files are deleted after 30 days.
 

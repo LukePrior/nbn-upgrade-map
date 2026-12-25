@@ -1,8 +1,8 @@
 name: Update the site
 # Rebuilds the map from the latest results and publishes it: after each run of the updater, or by hand. See web/README.md.
 on:
-  # Sent by the updater (auto.yml) after a successful run, and what the old site is published on too. "workflow_run" doesn't
-  # work here: GitHub never fires it for runs its own bot started, and the updater restarts itself that way.
+  # Sent by the updater (auto.yml) after each run that saved results, and what the old site is published on too. "workflow_run"
+  # doesn't work here: GitHub never fires it for runs its own bot started, and the updater restarts itself that way.
   repository_dispatch:
     types: [static-deploy]
   workflow_dispatch:
@@ -64,3 +64,24 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_SITE_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: node data/publish.mjs "$RUNNER_TEMP/state" "$RUNNER_TEMP/data"
+
+  # Its own job, so that nothing the update runs can write issues. One issue is enough: it says nothing more until that's closed.
+  report:
+    needs: site
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue, unless one is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: The site didn't update
+        run: |
+          open=$(gh api --paginate "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" --jq '.[] | select(.title == env.TITLE) | .number')
+          [ -n "$open" ] && { echo "already open: $open"; exit 0; }
+          gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "This run failed: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID
+
+          Close this once the site updates again. While it's open, later failures aren't reported."
