@@ -35,7 +35,7 @@ SITE=http://127.0.0.1:8600 node --test --test-force-exit tests/browser.test.mjs 
 
 ## How it's updated
 
-`.github/workflows/site.yml` runs four times a day, once the repository variable `PUBLISH_SITE` is `true` (`SITE_CHECK` holds the Worker's own workers.dev address, where each update is checked):
+`.github/workflows/site.yml` runs after each successful run of the updater (`auto.yml`, about hourly), while the repository variable `PUBLISH_SITE` is `true` (`SITE_CHECK` holds the Worker's own workers.dev address, where each update is checked):
 
 1. `data/checks.py` adds the checks made since the last run to the saved history.
 2. `suburbs.py`, `files.mjs`, `areas.mjs`, `past.py` and `totals.mjs` build all the data files.
