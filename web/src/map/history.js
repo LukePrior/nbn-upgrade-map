@@ -1,7 +1,7 @@
 // The History tab: how far fibre has got at each date since 2023, with any date beside today. Loaded when first opened.
 import { DATA, named as fileName } from "../engine/first.js";
 import { STATUS, statusRows } from "../engine/modes.js";
-import { fmt, h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
+import { day, fmt, h, homes, pct as share, sum, swatch, icon, ICONS } from "./util.js";
 const pct = (n, t) => share(n, t).replace("under ", "<").replace("over ", ">"),
   month = (d) => new Date(d + "T00:00").toLocaleDateString("en-AU", { month: "short", year: "numeric" }),
   GAP = 120 * 864e5,
@@ -173,14 +173,15 @@ export function setupHistory(app, head) {
       p = pts[last ? 0 : i],
       now = pts.at(-1),
       a = sum(p.techs),
-      z = sum(now.techs);
+      z = sum(now.techs),
+      when = ctx.s ? day(p.date) : month(p.date); // a region's figures come from many checks
     ui.range.value = days(i);
     ui.mark.style.left = `${(100 * (ms(pts[i]) - ms(pts[0]))) / (ms(now) - ms(pts[0]) || 1)}%`;
     ui.range.setAttribute(
       "aria-valuetext",
-      `${last ? "Today" : month(p.date)}, ${last ? pct(now.techs[0], z) : pct(p.techs[0], a)} on full fibre`,
+      `${last ? "Today" : when}, ${last ? pct(now.techs[0], z) : pct(p.techs[0], a)} on full fibre`,
     );
-    ui.then.textContent = month(p.date);
+    ui.then.textContent = when;
     const unlisted = (r) => p.date < LISTED && (r === UP[2] || r === UP[3]),
       line = ([r, x, y]) =>
         h(
