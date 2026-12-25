@@ -1,11 +1,15 @@
 // The map in a real browser. Start a preview first (npm run preview), then:  SITE=http://127.0.0.1:8600 node --test --test-force-exit tests/browser.test.mjs
 import assert from "node:assert/strict";
-import { after, before, test } from "node:test";
+import { after, before, test as run } from "node:test";
 import puppeteer from "puppeteer-core";
 
 const SITE = process.env.SITE || "http://127.0.0.1:8600";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let browser;
+// PART=2/4 runs every fourth test, starting with the second, so that several computers can share them
+const [part, parts] = (process.env.PART || "1/1").split("/").map(Number);
+let count = 0,
+  browser;
+const test = (name, body) => count++ % parts === part - 1 && run(name, body);
 before(async () => {
   browser = await puppeteer.launch({
     executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -67,6 +71,18 @@ const tab = (page, label) =>
   );
 /** The page arrives with its tabs and rows in place. This waits until the app has replaced them with working ones. */
 const drawn = (page) => page.waitForSelector("#tabs[data-k]");
+/** Waits until `q` has been the same element for a second: a list is drawn again when the map stops, and takes the focus when it opens. */
+const steady = (page, q) =>
+  page.waitForFunction(
+    (q) => {
+      const el = document.querySelector(q),
+        now = performance.now();
+      if (el !== window.steady?.el || engine.map.isMoving()) window.steady = { el, since: now };
+      return el && now - window.steady.since > 1000;
+    },
+    {},
+    q,
+  );
 const find = async (page, words) => {
   await page.click("#q", { clickCount: 3 });
   await page.type("#q", words);
@@ -205,9 +221,10 @@ test("a link to something the page doesn't have starts blank, not with other fig
   ]) {
     const p = await visit(path, { before: watchBox });
     await p.waitForFunction(() => !document.documentElement.classList.contains("wait"));
-    await sleep(300);
-    const seen = (await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1]).filter(Boolean);
-    assert.ok(seen.length, path);
+    const seen = await until(
+      async () => (await p.evaluate(() => shown)).map((s) => JSON.parse(s)[1]).filter(Boolean),
+      (l) => l.length,
+    );
     for (const [, lead] of seen) assert.match(lead, want, path);
   }
 });
@@ -475,8 +492,7 @@ test("closing a card goes back to what opened it", async () => {
   await p.focus("#report .item");
   await p.keyboard.press("Enter");
   await until(() => p.evaluate(() => document.activeElement.innerText), /All streets/);
-  await p.waitForSelector("#report .cell");
-  await sleep(500); // the street's list takes the focus when it opens
+  await steady(p, "#report .cell");
   await p.focus("#report .cell");
   await p.keyboard.press("Enter");
   await p.waitForSelector("#pop:not([hidden]) h1");
@@ -618,8 +634,10 @@ test("on a phone, choosing a street shows all of it above the panel", async () =
     await drawn(p);
     await tab(p, "Streets");
     await p.waitForSelector("#report .item");
+    const zoom = () => p.evaluate(() => (engine.map.isMoving() ? null : engine.map.getZoom())),
+      before = await until(zoom, (z) => z);
     await p.click("#report .item");
-    await sleep(1800);
+    await until(zoom, (z) => z && Math.abs(z - before) > 0.1); // the map has gone there and stopped
     const [seen, all] = await p.evaluate(async () => {
       const top = document.querySelector("#panel").getBoundingClientRect().top,
         l = (await engine.details("NSW/marrickville")).addresses.filter((a) => a.street === "Illawarra Road"),
@@ -642,8 +660,13 @@ test("opening a home closes its hover label, until the next hover", async () => 
       return q.filter((s) => s.x > 600 && s.x < 800 && s.y > 300 && s.y < 500).map((s) => [s.x, s.y])[0];
     }),
     label = () => p.evaluate(() => !document.querySelector("#tip").hidden);
-  await p.mouse.move(x, y, { steps: 3 });
-  await until(label, (on) => on);
+  await until(
+    async () => {
+      await p.mouse.move(x, y, { steps: 3 }); // again if the dots weren't ready
+      return label();
+    },
+    (on) => on,
+  );
   await p.mouse.click(x, y);
   await p.waitForSelector("#pop:not([hidden]) .status");
   assert.equal(await label(), false);
@@ -658,8 +681,7 @@ test("Escape goes back to what opened the card", async () => {
   await tab(p, "Streets");
   await p.waitForSelector("#report .item");
   await p.click("#report .item");
-  await p.waitForSelector("#report .cell");
-  await sleep(500); // the street's list takes the focus when it opens
+  await steady(p, "#report .cell");
   await p.focus("#report .cell");
   await p.keyboard.press("Enter");
   await p.waitForSelector("#pop:not([hidden]) h1");

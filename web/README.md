@@ -33,6 +33,8 @@ python -m pytest tests/test_data.py
 SITE=http://127.0.0.1:8600 node --test --test-force-exit tests/browser.test.mjs   # needs a preview and Chrome
 ```
 
+`.github/workflows/web.yml` runs all of them on every pull request that changes `web/`. For the browser it builds the site with a copy of the data that was last published, so a change to how the data is made (`data/`) is covered only by `test_data.py` there and by `check.mjs` when it's published.
+
 ## How it's updated
 
 `.github/workflows/site.yml` runs whenever the updater (`auto.yml`, about hourly) has saved new results, while the repository variable `PUBLISH_SITE` is `true` (`SITE_CHECK` holds the Worker's own workers.dev address, where each update is checked):
@@ -43,7 +45,7 @@ SITE=http://127.0.0.1:8600 node --test --test-force-exit tests/browser.test.mjs 
 4. `scripts/build.mjs` gives every data file a name with its version in it, and builds the pages.
 5. `publish.mjs` uploads the new data files, then the pages, checks that the site works (or goes back to the version before) and saves the state.
 
-If a run fails, it opens an issue, unless one is still open.
+After that, a few of the browser tests run on what was just published. If a run or one of those tests fails, it opens an issue, unless one is still open.
 
 A data file never changes once it's published, so browsers keep it for good, and `npx wrangler rollback` takes the data back along with the pages. Replaced files are deleted after 30 days.
 
