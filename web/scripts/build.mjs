@@ -2,6 +2,7 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 
 const run = (...args) => execFileSync(process.execPath, args, { stdio: "inherit" });
 const web = path.resolve(import.meta.dirname, "..");
@@ -14,6 +15,15 @@ fs.cpSync(path.join(process.env.NBN_DATA, "out/site"), "dist/data/v3", {
 });
 // People who opened the old site in the last few hours still have its page, which asks for these. Remove a month after the switch.
 for (const f of ["main.js", "main.css"]) fs.copyFileSync(`../site/${f}`, `dist/${f}`);
+
+// The map library is the biggest thing a visit waits for. Cloudflare compresses in a hurry, so it gets a copy that's a fifth smaller (worker/index.mjs sends it).
+const libraries = fs.readdirSync("dist/_astro").filter((f) => /^maplibre-gl\..*\.js$/.test(f));
+if (libraries.length !== 1) throw new Error("Expected one maplibre-gl file in dist/_astro");
+const library = fs.readFileSync(`dist/_astro/${libraries[0]}`);
+const small = zlib.brotliCompressSync(library, {
+  params: { [zlib.constants.BROTLI_PARAM_SIZE_HINT]: library.length }, // the default quality is the highest
+});
+fs.writeFileSync(`dist/_astro/${libraries[0]}.br`, small);
 
 const test = process.env.NBN_PICTURES; // set only for the test copy
 if (test) fs.appendFileSync("dist/_headers", "/*\n  X-Robots-Tag: noindex, nofollow\n");
