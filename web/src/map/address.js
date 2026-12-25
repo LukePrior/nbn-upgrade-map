@@ -256,7 +256,8 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
           cls: "link small",
           onclick: () => {
             e.select(null);
-            app.filters.has("street", a.street) || app.filters.choose(a.key, "street", a.street);
+            app.filters.clear(true);
+            app.filters.choose(a.key, "street", a.street);
             app.panel.box.show("place");
           },
         },
@@ -304,13 +305,7 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
         "p",
         { cls: "status" },
         swatch(raw && !then ? r : fr.id === "none" ? MODES.fibre.rows[MODES.fibre.to[a.kind]] : fr),
-        h(
-          "span",
-          {},
-          (then ? "Today: " : "") +
-            (raw && !then ? r.label : fr.id === "none" ? "No fibre upgrade listed yet" : fr.label) +
-            comingWhen(a),
-        ),
+        h("span", {}, (then ? "Today: " : "") + (raw && !then ? r.label : fr.label) + comingWhen(a)),
       ),
       h("p", { style: "margin-top:6px" }, says),
       unsure,
@@ -416,8 +411,12 @@ export function setupAddress({ e, app, open, top, bringIntoView }) {
               ? "Most"
               : "One",
       many = who === "One" ? 1 : 2,
-      today = TECH_NAMES[[...tech][0]];
-    return `${id === "none" && tech.size === 1 ? `${who} ${many === 1 ? "uses" : "use"} ${today} today, with no fibre upgrade listed` : `${who} ${PHRASE[id](many)}${(id === "ready" || id === "coming") && tech.size === 1 ? ` and ${many === 1 ? "uses" : "use"} ${today} today` : ""}`}.${id === "coming" && q.size === 1 && l[0].quarter ? ` The target is ${quarterName(l[0].quarter)}, and it can change.` : ""}${can && id !== "apartment" ? ` ${fmt(can)} can only get it if the owners corporation or building manager applies.` : id === "apartment" ? " Nothing is scheduled." : ""}`;
+      today = TECH_NAMES[[...tech][0]],
+      better =
+        n > t / 2 &&
+        ["none", "apartment", "unknown"].includes(id) &&
+        groups.find(([g, m]) => ["fibre", "ready", "coming"].includes(g) && m >= 0.1 * t);
+    return `${id === "none" && tech.size === 1 ? `${who} ${many === 1 ? "uses" : "use"} ${today} today, with no fibre upgrade listed` : `${who} ${PHRASE[id](many)}${(id === "ready" || id === "coming") && tech.size === 1 ? ` and ${many === 1 ? "uses" : "use"} ${today} today` : ""}`}.${id === "coming" && q.size === 1 && l[0].quarter ? ` The target is ${quarterName(l[0].quarter)}, and it can change.` : ""}${can && id !== "apartment" ? ` ${fmt(can)} can only get it if the owners corporation or building manager applies.` : id === "apartment" && better?.[0] !== "coming" ? " Nothing is scheduled." : ""}${better ? ` ${fmt(better[1])} ${PHRASE[better[0]](better[1])}.` : ""}`;
   }
   function building(s, units) {
     const rows = s.rows,

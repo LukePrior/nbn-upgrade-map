@@ -212,6 +212,18 @@ test("search: names, postcodes, spelling", async () => {
   }
 });
 
+test("a house number we don't have offers its street, if we have that", async () => {
+  const p = await visit("/");
+  await p.waitForFunction(() => window.engine?.map);
+  const street = (address) =>
+    p.evaluate(
+      async (address) => (await engine.goTo({ address, suburb: "Tarneit", state: "VIC" })).street,
+      address,
+    );
+  assert.equal(await street("999 Zambezi St, Tarneit, VIC"), "Zambezi Street");
+  assert.ok(!(await street("999 Old Zambezi St, Tarneit, VIC")));
+});
+
 test("a slow address doesn't pull you back from where you went next", async () => {
   const p = await visit("/", { slow: { pattern: /\/data\/v3\/b\//, ms: 3000 } });
   await p.waitForFunction(() => window.engine?.map);
@@ -486,6 +498,25 @@ test("on a phone, choosing a street shows all of it above the panel", async () =
   }
 });
 
+test("opening a home closes its hover label, until the next hover", async () => {
+  const p = await visit("/nsw/marrickville/?at=-33.9105,151.1575,17");
+  await p.waitForFunction(() => window.engine?.map?.loaded());
+  const [x, y] = await p.evaluate(async () => {
+      const { addresses } = await engine.details("NSW/marrickville"),
+        q = addresses.map((a) => engine.map.project([a.lon, a.lat]));
+      return q.filter((s) => s.x > 600 && s.x < 800 && s.y > 300 && s.y < 500).map((s) => [s.x, s.y])[0];
+    }),
+    label = () => p.evaluate(() => !document.querySelector("#tip").hidden);
+  await p.mouse.move(x, y, { steps: 3 });
+  await until(label, (on) => on);
+  await p.mouse.click(x, y);
+  await p.waitForSelector("#pop:not([hidden]) .status");
+  assert.equal(await label(), false);
+  await p.keyboard.press("Escape");
+  await p.mouse.move(x + 1, y);
+  await until(label, (on) => on);
+});
+
 test("Escape goes back to what opened the card", async () => {
   const p = await visit("/nsw/marrickville/");
   await drawn(p);
@@ -501,6 +532,25 @@ test("Escape goes back to what opened the card", async () => {
   await p.keyboard.press("Escape");
   await sleep(500);
   assert.match(await p.evaluate(() => document.activeElement.className), /cell/);
+});
+
+test("Show the whole street leaves out nothing, whatever was filtered", async () => {
+  const p = await visit("/nsw/newtown/?only-status=coming");
+  await until(() => text(p, "#lead"), /Fibre coming/);
+  await p.evaluate(async () => {
+    const { addresses } = await engine.details("NSW/newtown"),
+      a = addresses.find((x) => x.street === "King Street" && x.kind === 3);
+    engine.select({ key: a.key, point: a.point, unit: a.i });
+  });
+  const street = await until(() => text(p, "#pop"), /On King Street [\d,]+ of [\d,]+/),
+    all = /On King Street [\d,]+ of ([\d,]+)/.exec(street)[1];
+  await p.evaluate(() =>
+    [...document.querySelectorAll("#pop button")].find((b) => /whole street/.test(b.innerText)).click(),
+  );
+  await until(
+    () => text(p, "#lead"),
+    (t) => t.includes(`${all} addresses: King Street`),
+  );
 });
 
 test("a browser that can't draw the map still shows the figures", async () => {

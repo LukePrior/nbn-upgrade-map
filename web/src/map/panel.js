@@ -423,6 +423,7 @@ export function setupPanel(app) {
         tip.style.top = (p.y - tip.offsetHeight - 14 < 8 ? p.y + 16 : p.y - tip.offsetHeight - 14) + "px";
       };
     map.on("movestart", () => (over = ""));
+    e.on("select", quietTip);
     e.on("hover", (d) => {
       const k = d ? d.key + d.point : "";
       if (k === over) return;
@@ -502,6 +503,11 @@ export function setupPanel(app) {
       const P = await loadParts().catch(() => null);
       if (special !== "busy") return;
       special = "missing";
+      const street = () => {
+        api.clear();
+        app.filters.choose(r.suburb.key, "street", r.street);
+        box.show("place");
+      };
       open([
         top("We don't have that address"),
         h("p", {}, a.address),
@@ -513,6 +519,13 @@ export function setupPanel(app) {
             : `It isn't in our data for ${r.suburb?.name || "that suburb"}. You can look nearby on the map.`,
         ),
         r.nearby.length && P ? P.cells(r.nearby, (u) => u.label, 40) : "",
+        r.street
+          ? h(
+              "p",
+              { style: "margin-bottom:12px" },
+              h("button", { cls: "btn", onclick: street }, `Show ${r.street}`),
+            )
+          : "",
         h(
           "a",
           { cls: "link small", href: NBN_CHECK_URL, target: "_blank", rel: "noopener" },
