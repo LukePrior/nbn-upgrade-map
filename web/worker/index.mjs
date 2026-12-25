@@ -55,6 +55,21 @@ async function tidy(env) {
   if (names.length) await env.DATA.delete("state/remove.json");
 }
 
+/** The map library, already compressed as tightly as it goes (scripts/build.mjs). Cloudflare unpacks it for a browser that can't. */
+async function library(env, url) {
+  const packed = await env.ASSETS.fetch(new Request(`${url.origin}${url.pathname}.br`));
+  if (packed.status !== 200) return null;
+  return new Response(packed.body, {
+    encodeBody: "manual",
+    headers: {
+      "content-type": "text/javascript; charset=utf-8",
+      "content-encoding": "br",
+      "cache-control": "public, max-age=31536000, immutable",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
 export default {
   scheduled: (event, env, ctx) => ctx.waitUntil(tidy(env)),
   async fetch(request, env, ctx) {
@@ -76,6 +91,10 @@ export default {
       );
     if (url.pathname === "/api/address")
       return done(await onRequestGet({ request, env, waitUntil: (p) => ctx.waitUntil(p) }));
+    if (/^\/_astro\/maplibre-gl\.[^/]+\.js$/.test(url.pathname)) {
+      const packed = await library(env, url);
+      if (packed) return packed;
+    }
     if (url.pathname.startsWith("/data/v3/"))
       return done(await dataFile(request, env, url.pathname.slice(6)));
 

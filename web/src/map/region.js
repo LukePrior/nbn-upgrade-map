@@ -68,10 +68,15 @@ export const inArea = (areas, level, id) => {
 export function allAreas(areas, all) {
   const out = [],
     seen = new Set(),
+    within = { area: new Map(), region: new Map(), city: new Map(), state: new Map() },
+    file = (level, id, s) => {
+      const list = within[level].get(id);
+      if (list) list.push(s);
+      else within[level].set(id, [s]);
+    },
     put = (name, level, id) => {
-      const mine = inArea(areas, level, id),
-        list = all.filter((s) => mine(areas.of[s.i]));
-      if (!list.length) return;
+      const list = within[level].get(id);
+      if (!list) return;
       const state = CODE[areas.areas[areas.of[list[0].i]][3]],
         key = `${name.toLowerCase()} ${state}`;
       if (seen.has(key) || state === "OT") return;
@@ -91,6 +96,13 @@ export function allAreas(areas, all) {
             : `${KINDS[level]}, ${state}`,
       });
     };
+  // Once through the suburbs, not once for every area: this runs while the page is opening
+  for (const s of all) {
+    const k = areas.of[s.i],
+      a = areas.areas[k];
+    file("area", k, s);
+    if (a) (file("region", a[1], s), file("city", a[2], s), file("state", a[3], s));
+  }
   areas.states.forEach((n, i) => put(n, "state", i));
   areas.cities.forEach((n, i) => put(tidy(n), "city", i));
   areas.regions.forEach((n, i) => put(tidy(n), "region", i));
