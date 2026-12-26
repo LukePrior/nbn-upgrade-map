@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-24T16:48:04.929919",
+ "generated": "2026-12-26T02:48:24.042478",
  "suburb": "SOUTH TREES",
+ "matches_rechecked": "2026-12-26",
  "features": [
   {
    "type": "Feature",
@@ -232,7 +233,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160878765",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -246,13 +248,11 @@
    },
    "properties": {
     "name": "34 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC100055341514",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160878766",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -266,12 +266,13 @@
    },
    "properties": {
     "name": "3 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC000128974085",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000128946699",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160878768",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -305,13 +306,11 @@
    },
    "properties": {
     "name": "55 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC000128978191",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160878770",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -351,7 +350,8 @@
     "gnaf_pid": "GAQLD160878772",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -391,7 +391,8 @@
     "gnaf_pid": "GAQLD160901724",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -411,7 +412,8 @@
     "gnaf_pid": "GAQLD160903168",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -431,7 +433,8 @@
     "gnaf_pid": "GAQLD160906453",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -451,7 +454,8 @@
     "gnaf_pid": "GAQLD160906454",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -497,50 +501,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     151.28059439,
-     -23.88364737
-    ]
-   },
-   "properties": {
-    "name": "LOT 16 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454279"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      151.27728384,
      -23.87378005
     ]
    },
    "properties": {
     "name": "LOT 1 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695532",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454280"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.29568315,
-     -23.86592337
-    ]
-   },
-   "properties": {
-    "name": "LOT 234 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454281"
+    "gnaf_pid": "GAQLD161454280",
+    "match": "unknown"
    }
   },
   {
@@ -554,10 +525,11 @@
    },
    "properties": {
     "name": "LOT 24 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695079",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454282"
+    "gnaf_pid": "GAQLD161454282",
+    "match": "unknown"
    }
   },
   {
@@ -571,78 +543,11 @@
    },
    "properties": {
     "name": "LOT 2 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454283"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.28833749,
-     -23.85746559
-    ]
-   },
-   "properties": {
-    "name": "LOT 320 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454285"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.29379834,
-     -23.86070128
-    ]
-   },
-   "properties": {
-    "name": "LOT 321 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454286"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.29808038,
-     -23.87084349
-    ]
-   },
-   "properties": {
-    "name": "LOT 348 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454287"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.27934391,
-     -23.87145944
-    ]
-   },
-   "properties": {
-    "name": "LOT 3 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161454290"
+    "gnaf_pid": "GAQLD161454283",
+    "match": "unknown"
    }
   },
   {
@@ -656,13 +561,14 @@
    },
    "properties": {
     "name": "2 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC000128970605",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000128962223",
+    "tech": "FTTN",
+    "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD161458670",
-    "tech_change_status": "Previous Tech Disconnected",
+    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -696,53 +602,11 @@
    },
    "properties": {
     "name": "LOT 46 WAPENTAKE ROAD SOUTH TREES 4680",
-    "locID": "LOC100055341551",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161462701",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.29274037,
-     -23.90235683
-    ]
-   },
-   "properties": {
-    "name": "LOT 5 WAPENTAKE ROAD SOUTH TREES 4680",
-    "locID": "LOC100055341551",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD161462702",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.29240825,
-     -23.90239767
-    ]
-   },
-   "properties": {
-    "name": "LOT 6 WAPENTAKE ROAD SOUTH TREES 4680",
-    "locID": "LOC100055341551",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD161462703",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -756,13 +620,11 @@
    },
    "properties": {
     "name": "LOT 2 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC000128970605",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161715210",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -782,7 +644,8 @@
     "gnaf_pid": "GAQLD161715211",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -796,13 +659,11 @@
    },
    "properties": {
     "name": "36 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC000128977789",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162634204",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -816,12 +677,11 @@
    },
    "properties": {
     "name": "LOT 1 GLADSTONE - BENARABY ROAD SOUTH TREES 4680",
-    "locID": "LOC000128958610",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162955171",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -854,12 +714,11 @@
    },
    "properties": {
     "name": "LOT 4 GLADSTONE - BENARABY ROAD SOUTH TREES 4680",
-    "locID": "LOC000128958610",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162955177",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -873,13 +732,11 @@
    },
    "properties": {
     "name": "4 BOYS ROAD SOUTH TREES 4680",
-    "locID": "LOC100055341546",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163099659",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -899,7 +756,8 @@
     "gnaf_pid": "GAQLD163099660",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -919,7 +777,8 @@
     "gnaf_pid": "GAQLD163116918",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -939,7 +798,8 @@
     "gnaf_pid": "GAQLD424935922",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -953,13 +813,14 @@
    },
    "properties": {
     "name": "18 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC000079839964",
+    "locID": "LOC000195165827",
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD425867042",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -973,27 +834,11 @@
    },
    "properties": {
     "name": "LOT 5 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719275676"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.28699455,
-     -23.87190088
-    ]
-   },
-   "properties": {
-    "name": "LOT 4 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719277507"
+    "gnaf_pid": "GAQLD719275676",
+    "match": "unknown"
    }
   },
   {
@@ -1007,10 +852,11 @@
    },
    "properties": {
     "name": "LOT 194 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719279493"
+    "gnaf_pid": "GAQLD719279493",
+    "match": "unknown"
    }
   },
   {
@@ -1030,7 +876,8 @@
     "gnaf_pid": "GAQLD719338498",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1044,10 +891,11 @@
    },
    "properties": {
     "name": "LOT 83 QAL ACCESS SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719446730"
+    "gnaf_pid": "GAQLD719446730",
+    "match": "unknown"
    }
   },
   {
@@ -1061,10 +909,11 @@
    },
    "properties": {
     "name": "LOT 82 QAL ACCESS ROAD SOUTH TREES 4680",
-    "locID": "LOC000178695521",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565375"
+    "gnaf_pid": "GAQLD719565375",
+    "match": "unknown"
    }
   },
   {
@@ -1078,12 +927,13 @@
    },
    "properties": {
     "name": "SHOP 1, 24 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC000128974085",
+    "locID": "LOC100055402678",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720336530",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -1097,12 +947,13 @@
    },
    "properties": {
     "name": "SHOP 2, 24 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC100055402684",
+    "locID": "LOC100055402700",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720338471",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -1121,7 +972,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720338590",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -1135,12 +987,13 @@
    },
    "properties": {
     "name": "SHOP 4, 24 SOUTH TREES DRIVE SOUTH TREES 4680",
-    "locID": "LOC100055402684",
+    "locID": "LOC100055402697",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720338859",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -1200,7 +1053,8 @@
     "gnaf_pid": "GAQLD721559875",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   }
  ]
