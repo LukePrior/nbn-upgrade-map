@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-24T18:56:48.067857",
+ "generated": "2026-12-26T04:21:37.416895",
  "suburb": "TOLL",
+ "matches_rechecked": "2026-12-26",
  "features": [
   {
    "type": "Feature",
@@ -34,13 +35,11 @@
    },
    "properties": {
     "name": "7 HARTLEY STREET TOLL 4820",
-    "locID": "LOC000030710136",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155153835",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -60,7 +59,8 @@
     "gnaf_pid": "GAQLD155154874",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -173,12 +173,11 @@
    },
    "properties": {
     "name": "19 DALRYMPLE ROAD TOLL 4820",
-    "locID": "LOC000153858151",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155168311",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -238,7 +237,8 @@
     "gnaf_pid": "GAQLD155168317",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -351,13 +351,13 @@
    },
    "properties": {
     "name": "11 HARTLEY STREET TOLL 4820",
-    "locID": "LOC000024391212",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155171241",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -391,13 +391,11 @@
    },
    "properties": {
     "name": "5 KIRRIMA COURT TOLL 4820",
-    "locID": "LOC000098796498",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155174546",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -417,7 +415,8 @@
     "gnaf_pid": "GAQLD155174548",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -437,7 +436,8 @@
     "gnaf_pid": "GAQLD155174550",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -457,7 +457,8 @@
     "gnaf_pid": "GAQLD155175640",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -477,7 +478,8 @@
     "gnaf_pid": "GAQLD155175641",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -497,7 +499,8 @@
     "gnaf_pid": "GAQLD155175642",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -517,7 +520,8 @@
     "gnaf_pid": "GAQLD155175643",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -531,33 +535,11 @@
    },
    "properties": {
     "name": "LOT 504 JAMES ROAD TOLL 4820",
-    "locID": "LOC000129574016",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155176361",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.26150983,
-     -20.04530676
-    ]
-   },
-   "properties": {
-    "name": "LOT 11 BURDEKIN ROAD TOLL 4820",
-    "locID": "LOC000103957684",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD155177279",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -597,7 +579,8 @@
     "gnaf_pid": "GAQLD156412133",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -617,7 +600,8 @@
     "gnaf_pid": "GAQLD156413548",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -657,7 +641,8 @@
     "gnaf_pid": "GAQLD156418149",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -733,7 +718,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD156430212",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -753,7 +739,8 @@
     "gnaf_pid": "GAQLD156430214",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -773,7 +760,8 @@
     "gnaf_pid": "GAQLD156430215",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -830,7 +818,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD156431547",
-    "tech_change_status": "Previous Tech Disconnected"
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -864,12 +854,11 @@
    },
    "properties": {
     "name": "4 STUBLEY STREET TOLL 4820",
-    "locID": "LOC000116133986",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD156433277",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -928,7 +917,8 @@
     "gnaf_pid": "GAQLD157222142",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1020,12 +1010,11 @@
    },
    "properties": {
     "name": "3 HARTLEY STREET TOLL 4820",
-    "locID": "LOC000074902168",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157236278",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -1084,7 +1073,8 @@
     "gnaf_pid": "GAQLD157240040",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1104,7 +1094,8 @@
     "gnaf_pid": "GAQLD157240041",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1124,7 +1115,8 @@
     "gnaf_pid": "GAQLD157240043",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1144,7 +1136,8 @@
     "gnaf_pid": "GAQLD157240045",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1159,12 +1152,12 @@
    "properties": {
     "name": "4 MORRIS STREET TOLL 4820",
     "locID": "LOC000073117589",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157240053",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1204,7 +1197,8 @@
     "gnaf_pid": "GAQLD157240082",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1224,7 +1218,8 @@
     "gnaf_pid": "GAQLD157240099",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1242,7 +1237,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161319867",
-    "tech_change_status": "Previous Tech Disconnected"
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1282,7 +1279,8 @@
     "gnaf_pid": "GAQLD161822488",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1302,7 +1300,8 @@
     "gnaf_pid": "GAQLD161834198",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1321,7 +1320,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161834199",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1341,7 +1341,8 @@
     "gnaf_pid": "GAQLD161834200",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1361,7 +1362,8 @@
     "gnaf_pid": "GAQLD161834201",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1381,7 +1383,8 @@
     "gnaf_pid": "GAQLD161834202",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1420,7 +1423,8 @@
     "gnaf_pid": "GAQLD161841055",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1440,7 +1444,8 @@
     "gnaf_pid": "GAQLD161841056",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1460,7 +1465,8 @@
     "gnaf_pid": "GAQLD161841057",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1480,7 +1486,8 @@
     "gnaf_pid": "GAQLD161841058",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1500,7 +1507,8 @@
     "gnaf_pid": "GAQLD161841059",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1520,7 +1528,8 @@
     "gnaf_pid": "GAQLD161841060",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1540,7 +1549,8 @@
     "gnaf_pid": "GAQLD161852198",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1560,7 +1570,8 @@
     "gnaf_pid": "GAQLD161852200",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1579,7 +1590,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161852201",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1599,7 +1611,8 @@
     "gnaf_pid": "GAQLD161852202",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1659,7 +1672,8 @@
     "gnaf_pid": "GAQLD161859211",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1679,7 +1693,8 @@
     "gnaf_pid": "GAQLD161859212",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1699,7 +1714,8 @@
     "gnaf_pid": "GAQLD161859213",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1719,7 +1735,8 @@
     "gnaf_pid": "GAQLD161859214",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1739,7 +1756,8 @@
     "gnaf_pid": "GAQLD161859215",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1759,7 +1777,8 @@
     "gnaf_pid": "GAQLD161859216",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1779,7 +1798,8 @@
     "gnaf_pid": "GAQLD161859217",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1799,7 +1819,8 @@
     "gnaf_pid": "GAQLD161859218",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1819,7 +1840,8 @@
     "gnaf_pid": "GAQLD161859219",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1839,7 +1861,8 @@
     "gnaf_pid": "GAQLD161859220",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1859,7 +1882,8 @@
     "gnaf_pid": "GAQLD161866814",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1879,7 +1903,8 @@
     "gnaf_pid": "GAQLD161866815",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1899,7 +1924,8 @@
     "gnaf_pid": "GAQLD161866816",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1919,7 +1945,8 @@
     "gnaf_pid": "GAQLD162098870",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1939,7 +1966,8 @@
     "gnaf_pid": "GAQLD162098871",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1959,7 +1987,8 @@
     "gnaf_pid": "GAQLD162098872",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1979,7 +2008,8 @@
     "gnaf_pid": "GAQLD162098873",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -1999,7 +2029,8 @@
     "gnaf_pid": "GAQLD162098874",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2019,7 +2050,8 @@
     "gnaf_pid": "GAQLD162098875",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2039,7 +2071,8 @@
     "gnaf_pid": "GAQLD162098876",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2059,7 +2092,8 @@
     "gnaf_pid": "GAQLD162098877",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2079,7 +2113,8 @@
     "gnaf_pid": "GAQLD162098878",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2099,7 +2134,8 @@
     "gnaf_pid": "GAQLD162098879",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2119,7 +2155,8 @@
     "gnaf_pid": "GAQLD162098880",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2193,13 +2230,11 @@
    },
    "properties": {
     "name": "1A KIRRIMA COURT TOLL 4820",
-    "locID": "LOC000004980186",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162103391",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -2259,7 +2294,8 @@
     "gnaf_pid": "GAQLD162106380",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2279,7 +2315,8 @@
     "gnaf_pid": "GAQLD162106381",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2299,7 +2336,8 @@
     "gnaf_pid": "GAQLD162106382",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2319,7 +2357,8 @@
     "gnaf_pid": "GAQLD162106383",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2339,7 +2378,8 @@
     "gnaf_pid": "GAQLD162106384",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2359,7 +2399,8 @@
     "gnaf_pid": "GAQLD162106385",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2379,7 +2420,8 @@
     "gnaf_pid": "GAQLD162106387",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2394,10 +2436,11 @@
    "properties": {
     "name": "141 RANGE ROAD TOLL 4820",
     "locID": "LOC000077741939",
-    "tech": "SATELLITE",
+    "tech": "WIRELESS",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162106388",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -2417,7 +2460,8 @@
     "gnaf_pid": "GAQLD162106389",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2437,7 +2481,8 @@
     "gnaf_pid": "GAQLD162106390",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2457,7 +2502,8 @@
     "gnaf_pid": "GAQLD162106391",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2477,7 +2523,8 @@
     "gnaf_pid": "GAQLD162106392",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2497,7 +2544,8 @@
     "gnaf_pid": "GAQLD162106394",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2517,7 +2565,8 @@
     "gnaf_pid": "GAQLD162106395",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2537,7 +2586,8 @@
     "gnaf_pid": "GAQLD162106396",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2557,7 +2607,8 @@
     "gnaf_pid": "GAQLD162106397",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2577,7 +2628,8 @@
     "gnaf_pid": "GAQLD162106398",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2597,7 +2649,8 @@
     "gnaf_pid": "GAQLD162106399",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2617,7 +2670,8 @@
     "gnaf_pid": "GAQLD162106400",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2637,7 +2691,8 @@
     "gnaf_pid": "GAQLD162106401",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2657,7 +2712,8 @@
     "gnaf_pid": "GAQLD162106402",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2677,7 +2733,8 @@
     "gnaf_pid": "GAQLD162106403",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2697,7 +2754,8 @@
     "gnaf_pid": "GAQLD162107266",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2750,13 +2808,11 @@
    },
    "properties": {
     "name": "6 STUBLEY STREET TOLL 4820",
-    "locID": "LOC000107179796",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162107269",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -2809,13 +2865,11 @@
    },
    "properties": {
     "name": "1-3 KING STREET TOLL 4820",
-    "locID": "LOC000050848901",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162160884",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -2835,7 +2889,8 @@
     "gnaf_pid": "GAQLD162181238",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2855,7 +2910,8 @@
     "gnaf_pid": "GAQLD162181239",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2875,7 +2931,8 @@
     "gnaf_pid": "GAQLD162181240",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2895,27 +2952,8 @@
     "gnaf_pid": "GAQLD162188560",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.26819946,
-     -20.04239337
-    ]
-   },
-   "properties": {
-    "name": "LOT 1 WEIR ROAD TOLL 4820",
-    "locID": "LOC000129581114",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD162206004",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -2973,7 +3011,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162365453",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2991,9 +3030,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162365454",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3032,7 +3071,8 @@
     "gnaf_pid": "GAQLD162735492",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3092,7 +3132,8 @@
     "gnaf_pid": "GAQLD162879949",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3112,7 +3153,8 @@
     "gnaf_pid": "GAQLD162879950",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3151,7 +3193,8 @@
     "gnaf_pid": "GAQLD162879953",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3171,7 +3214,8 @@
     "gnaf_pid": "GAQLD162920801",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3191,7 +3235,8 @@
     "gnaf_pid": "GAQLD162920802",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3211,7 +3256,8 @@
     "gnaf_pid": "GAQLD162920803",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3231,7 +3277,8 @@
     "gnaf_pid": "GAQLD162920804",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3251,7 +3298,8 @@
     "gnaf_pid": "GAQLD162920805",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3271,7 +3319,8 @@
     "gnaf_pid": "GAQLD162920806",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3311,7 +3360,8 @@
     "gnaf_pid": "GAQLD162920808",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3350,7 +3400,8 @@
     "gnaf_pid": "GAQLD162920810",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3370,7 +3421,8 @@
     "gnaf_pid": "GAQLD162920811",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3390,7 +3442,8 @@
     "gnaf_pid": "GAQLD162920812",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3430,7 +3483,8 @@
     "gnaf_pid": "GAQLD162920815",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3450,7 +3504,8 @@
     "gnaf_pid": "GAQLD162920816",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3487,9 +3542,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163068750",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3529,7 +3584,8 @@
     "gnaf_pid": "GAQLD163099987",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3549,7 +3605,8 @@
     "gnaf_pid": "GAQLD163103842",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3569,7 +3626,8 @@
     "gnaf_pid": "GAQLD163103843",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3589,7 +3647,8 @@
     "gnaf_pid": "GAQLD163103844",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3609,7 +3668,8 @@
     "gnaf_pid": "GAQLD163103845",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3629,7 +3689,8 @@
     "gnaf_pid": "GAQLD163103846",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3649,7 +3710,8 @@
     "gnaf_pid": "GAQLD163103847",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3669,7 +3731,8 @@
     "gnaf_pid": "GAQLD163103850",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3689,7 +3752,8 @@
     "gnaf_pid": "GAQLD163103851",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3709,7 +3773,8 @@
     "gnaf_pid": "GAQLD163103852",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3729,7 +3794,8 @@
     "gnaf_pid": "GAQLD163103853",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3749,7 +3815,8 @@
     "gnaf_pid": "GAQLD163103854",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3769,7 +3836,8 @@
     "gnaf_pid": "GAQLD163103855",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3789,7 +3857,8 @@
     "gnaf_pid": "GAQLD163103857",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3809,7 +3878,8 @@
     "gnaf_pid": "GAQLD163103858",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3829,7 +3899,8 @@
     "gnaf_pid": "GAQLD163103859",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3849,7 +3920,8 @@
     "gnaf_pid": "GAQLD163103860",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3869,7 +3941,8 @@
     "gnaf_pid": "GAQLD163103861",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3889,7 +3962,8 @@
     "gnaf_pid": "GAQLD163103862",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3909,7 +3983,8 @@
     "gnaf_pid": "GAQLD163103863",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -3988,7 +4063,8 @@
     "gnaf_pid": "GAQLD163106474",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4028,7 +4104,8 @@
     "gnaf_pid": "GAQLD163107644",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4068,7 +4145,8 @@
     "gnaf_pid": "GAQLD163115258",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4088,7 +4166,8 @@
     "gnaf_pid": "GAQLD163115259",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4102,13 +4181,11 @@
    },
    "properties": {
     "name": "9 ESTATE AVENUE TOLL 4820",
-    "locID": "LOC000129612162",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163136608",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -4128,7 +4205,8 @@
     "gnaf_pid": "GAQLD163158159",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4148,7 +4226,8 @@
     "gnaf_pid": "GAQLD163158160",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4168,7 +4247,8 @@
     "gnaf_pid": "GAQLD163167644",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4202,13 +4282,11 @@
    },
    "properties": {
     "name": "21 MCKENZIE LANE TOLL 4820",
-    "locID": "LOC000153028906",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163169585",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -4248,7 +4326,8 @@
     "gnaf_pid": "GAQLD163171714",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4262,13 +4341,11 @@
    },
    "properties": {
     "name": "LOT 3 KEARY ROAD TOLL 4820",
-    "locID": "LOC000009101685",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163250059",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -4288,7 +4365,8 @@
     "gnaf_pid": "GAQLD163281286",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4302,13 +4380,11 @@
    },
    "properties": {
     "name": "LOT 2 MILNER ROAD TOLL 4820",
-    "locID": "LOC000041280586",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163283515",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -4328,7 +4404,8 @@
     "gnaf_pid": "GAQLD163290889",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4348,7 +4425,8 @@
     "gnaf_pid": "GAQLD163301872",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4368,7 +4446,8 @@
     "gnaf_pid": "GAQLD163301873",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4427,7 +4506,8 @@
     "gnaf_pid": "GAQLD163301876",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4505,7 +4585,8 @@
     "gnaf_pid": "GAQLD163301880",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4525,7 +4606,8 @@
     "gnaf_pid": "GAQLD163301881",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4545,7 +4627,8 @@
     "gnaf_pid": "GAQLD163301882",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4565,7 +4648,8 @@
     "gnaf_pid": "GAQLD163301883",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4585,7 +4669,8 @@
     "gnaf_pid": "GAQLD163301884",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4605,7 +4690,8 @@
     "gnaf_pid": "GAQLD163301885",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4644,7 +4730,8 @@
     "gnaf_pid": "GAQLD163303621",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4664,7 +4751,8 @@
     "gnaf_pid": "GAQLD163303622",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4684,7 +4772,8 @@
     "gnaf_pid": "GAQLD163306772",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4742,7 +4831,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163309916",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4776,12 +4866,11 @@
    },
    "properties": {
     "name": "9 HILLTOP COURT TOLL 4820",
-    "locID": "LOC000129561918",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163309920",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -4819,7 +4908,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163313599",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4897,7 +4987,8 @@
     "gnaf_pid": "GAQLD425121977",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4917,7 +5008,8 @@
     "gnaf_pid": "GAQLD425121978",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4937,7 +5029,8 @@
     "gnaf_pid": "GAQLD425121979",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4957,7 +5050,8 @@
     "gnaf_pid": "GAQLD425121980",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4977,7 +5071,8 @@
     "gnaf_pid": "GAQLD425121981",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -4991,13 +5086,14 @@
    },
    "properties": {
     "name": "2 GOLF LINKS DRIVE TOLL 4820",
-    "locID": "LOC000144700617",
+    "locID": "LOC000195133829",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425121982",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5017,7 +5113,8 @@
     "gnaf_pid": "GAQLD425121984",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5037,7 +5134,8 @@
     "gnaf_pid": "GAQLD425121986",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5057,7 +5155,8 @@
     "gnaf_pid": "GAQLD425121987",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5077,7 +5176,8 @@
     "gnaf_pid": "GAQLD425121989",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5097,7 +5197,8 @@
     "gnaf_pid": "GAQLD425121990",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5111,13 +5212,11 @@
    },
    "properties": {
     "name": "4 GOLF LINKS DRIVE TOLL 4820",
-    "locID": "LOC000144700638",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425121992",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -5137,7 +5236,8 @@
     "gnaf_pid": "GAQLD425121993",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5157,7 +5257,8 @@
     "gnaf_pid": "GAQLD425121994",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5177,7 +5278,8 @@
     "gnaf_pid": "GAQLD425121995",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5197,7 +5299,8 @@
     "gnaf_pid": "GAQLD425121996",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5217,7 +5320,8 @@
     "gnaf_pid": "GAQLD425121997",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5237,7 +5341,8 @@
     "gnaf_pid": "GAQLD425121998",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5251,13 +5356,14 @@
    },
    "properties": {
     "name": "6 GOLF LINKS DRIVE TOLL 4820",
-    "locID": "LOC000189003468",
+    "locID": "LOC000196128555",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425122001",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5277,7 +5383,8 @@
     "gnaf_pid": "GAQLD425122002",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5297,7 +5404,8 @@
     "gnaf_pid": "GAQLD425124635",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5317,7 +5425,8 @@
     "gnaf_pid": "GAQLD425130160",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5337,7 +5446,8 @@
     "gnaf_pid": "GAQLD425130161",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5357,7 +5467,8 @@
     "gnaf_pid": "GAQLD425130162",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5377,7 +5488,8 @@
     "gnaf_pid": "GAQLD425130163",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5397,7 +5509,8 @@
     "gnaf_pid": "GAQLD425130164",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5417,7 +5530,8 @@
     "gnaf_pid": "GAQLD425178785",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5431,13 +5545,11 @@
    },
    "properties": {
     "name": "1 DALRYMPLE ROAD TOLL 4820",
-    "locID": "LOC000093996642",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425178786",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -5470,33 +5582,11 @@
    },
    "properties": {
     "name": "7 WEIR ROAD TOLL 4820",
-    "locID": "LOC000129595424",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425180524",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.26819946,
-     -20.04239337
-    ]
-   },
-   "properties": {
-    "name": "LOT 6 WEIR ROAD TOLL 4820",
-    "locID": "LOC000129595344",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
-    "gnaf_pid": "GAQLD425180525",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -5516,7 +5606,8 @@
     "gnaf_pid": "GAQLD425208382",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5556,7 +5647,8 @@
     "gnaf_pid": "GAQLD425378334",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5576,7 +5668,8 @@
     "gnaf_pid": "GAQLD425379312",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5590,13 +5683,13 @@
    },
    "properties": {
     "name": "30 READ ROAD TOLL 4820",
-    "locID": "LOC000144700923",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425379348",
     "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "nearby"
    }
   },
   {
@@ -5616,7 +5709,8 @@
     "gnaf_pid": "GAQLD425379349",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5636,7 +5730,8 @@
     "gnaf_pid": "GAQLD425379350",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5656,7 +5751,8 @@
     "gnaf_pid": "GAQLD425410413",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5676,7 +5772,8 @@
     "gnaf_pid": "GAQLD425478176",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5696,7 +5793,8 @@
     "gnaf_pid": "GAQLD425646668",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5716,7 +5814,8 @@
     "gnaf_pid": "GAQLD425699448",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5736,7 +5835,8 @@
     "gnaf_pid": "GAQLD425699449",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5756,7 +5856,8 @@
     "gnaf_pid": "GAQLD425745929",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5776,7 +5877,8 @@
     "gnaf_pid": "GAQLD425750205",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5796,7 +5898,8 @@
     "gnaf_pid": "GAQLD425750206",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5816,7 +5919,8 @@
     "gnaf_pid": "GAQLD425750207",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5836,7 +5940,8 @@
     "gnaf_pid": "GAQLD425750209",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5856,7 +5961,8 @@
     "gnaf_pid": "GAQLD425750210",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5876,7 +5982,8 @@
     "gnaf_pid": "GAQLD425750211",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5896,7 +6003,8 @@
     "gnaf_pid": "GAQLD425750212",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5916,7 +6024,8 @@
     "gnaf_pid": "GAQLD425750213",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -5936,7 +6045,8 @@
     "gnaf_pid": "GAQLD425750214",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5956,7 +6066,8 @@
     "gnaf_pid": "GAQLD425750215",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -6015,7 +6126,8 @@
     "gnaf_pid": "GAQLD425840440",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -6035,7 +6147,8 @@
     "gnaf_pid": "GAQLD719085355",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6049,13 +6162,11 @@
    },
    "properties": {
     "name": "LOT 50 DALRYMPLE ROAD TOLL 4820",
-    "locID": "LOC000129599378",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719088997",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -6069,13 +6180,11 @@
    },
    "properties": {
     "name": "LOT 213 DALRYMPLE ROAD TOLL 4820",
-    "locID": "LOC000144699907",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719089275",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -6094,7 +6203,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719091216",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6108,13 +6218,11 @@
    },
    "properties": {
     "name": "LOT 3 DALRYMPLE ROAD TOLL 4820",
-    "locID": "LOC000045241246",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719092978",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -6128,13 +6236,11 @@
    },
    "properties": {
     "name": "6 READ ROAD TOLL 4820",
-    "locID": "LOC000144716000",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719128726",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -6148,13 +6254,13 @@
    },
    "properties": {
     "name": "8 READ ROAD TOLL 4820",
-    "locID": "LOC000035714890",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719131559",
     "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "nearby"
    }
   },
   {
@@ -6168,13 +6274,11 @@
    },
    "properties": {
     "name": "LOT 5 BURDEKIN ROAD TOLL 4820",
-    "locID": "LOC000129588375",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719343595",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -6188,13 +6292,11 @@
    },
    "properties": {
     "name": "2 HARTLEY STREET TOLL 4820",
-    "locID": "LOC000075294586",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719484208",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -6214,7 +6316,8 @@
     "gnaf_pid": "GAQLD719485694",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -6228,13 +6331,11 @@
    },
    "properties": {
     "name": "LOT 146 BURDEKIN ROAD TOLL 4820",
-    "locID": "LOC000103957684",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719485786",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -6248,13 +6349,11 @@
    },
    "properties": {
     "name": "49-53 BURDEKIN ROAD TOLL 4820",
-    "locID": "LOC000103957684",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719486112",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -6268,13 +6367,11 @@
    },
    "properties": {
     "name": "55-61 BURDEKIN ROAD TOLL 4820",
-    "locID": "LOC000103957684",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719486845",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "match": "unknown"
    }
   },
   {
@@ -6288,13 +6385,14 @@
    },
    "properties": {
     "name": "LOT 8 WEIR ROAD TOLL 4820",
-    "locID": "LOC000129570499",
+    "locID": "LOC000129599004",
     "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD719487133",
-    "tech_change_status": "In Design",
+    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6308,13 +6406,13 @@
    },
    "properties": {
     "name": "10 READ ROAD TOLL 4820",
-    "locID": "LOC000152873559",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719823898",
     "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "nearby"
    }
   },
   {
@@ -6334,7 +6432,8 @@
     "gnaf_pid": "GAQLD720501383",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -6354,7 +6453,8 @@
     "gnaf_pid": "GAQLD720739561",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Mar 2028",
+    "match": "exact"
    }
   },
   {
@@ -6368,11 +6468,11 @@
    },
    "properties": {
     "name": "LOT 10 GREGORY DEVELOPMENTAL ROAD TOLL 4820",
-    "locID": "LOC000129485398",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721653430",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   }
  ]
