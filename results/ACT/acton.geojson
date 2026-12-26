@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-25T03:49:25.236505",
+ "generated": "2026-12-26T08:07:55.879454",
  "suburb": "ACTON",
+ "matches_rechecked": "2026-12-26",
  "features": [
   {
    "type": "Feature",
@@ -18,7 +19,8 @@
     "tech": "FTTN",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAACT714878821",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -38,7 +40,8 @@
     "gnaf_pid": "GAACT714882275",
     "tech_change_status": "In Design",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "Jun 2029"
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -86,11 +89,14 @@
    },
    "properties": {
     "name": "2 CLUNIES ROSS STREET ACTON 2601",
-    "locID": "LOC000170875381",
+    "locID": "LOC000112455943",
     "tech": "FTTN",
-    "upgrade": "NULL_NA",
+    "upgrade": "FTTP_NA",
     "gnaf_pid": "GAACT714966595",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "In Design",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -110,7 +116,8 @@
     "gnaf_pid": "GAACT714966596",
     "tech_change_status": "In Design",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "Jun 2029"
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -175,10 +182,11 @@
    },
    "properties": {
     "name": "23B BRIAN LEWIS CRESCENT ACTON 2601",
-    "locID": "LOC000135677062",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT715101809"
+    "gnaf_pid": "GAACT715101809",
+    "match": "unknown"
    }
   },
   {
@@ -226,30 +234,11 @@
    },
    "properties": {
     "name": "27A BRIAN LEWIS CRESCENT ACTON 2601",
-    "locID": "LOC000135675612",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT715101812"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     149.11039908,
-     -35.27984799
-    ]
-   },
-   "properties": {
-    "name": "50 CLUNIES ROSS STREET ACTON 2601",
-    "locID": "LOC000110658317",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAACT715101815",
-    "tech_change_status": "In Design",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2029"
+    "gnaf_pid": "GAACT715101812",
+    "match": "unknown"
    }
   },
   {
@@ -297,10 +286,11 @@
    },
    "properties": {
     "name": "25A BRIAN LEWIS CRESCENT ACTON 2601",
-    "locID": "LOC000135677070",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT715225580"
+    "gnaf_pid": "GAACT715225580",
+    "match": "unknown"
    }
   },
   {
@@ -331,10 +321,11 @@
    },
    "properties": {
     "name": "1 BALMAIN CRESCENT ACTON 2601",
-    "locID": "LOC000136940460",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT716244321"
+    "gnaf_pid": "GAACT716244321",
+    "match": "unknown"
    }
   },
   {
@@ -369,7 +360,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAACT716910086",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -417,10 +409,11 @@
    },
    "properties": {
     "name": "2 KINGSLEY STREET ACTON 2601",
-    "locID": "LOC000144531547",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717882364"
+    "gnaf_pid": "GAACT717882364",
+    "match": "unknown"
    }
   },
   {
@@ -437,7 +430,8 @@
     "locID": "LOC000135677101",
     "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717882373"
+    "gnaf_pid": "GAACT717882373",
+    "match": "exact"
    }
   },
   {
@@ -451,10 +445,11 @@
    },
    "properties": {
     "name": "1 MCCOY CIRCUIT ACTON 2601",
-    "locID": "LOC000135675649",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717882459"
+    "gnaf_pid": "GAACT717882459",
+    "match": "unknown"
    }
   },
   {
@@ -468,10 +463,11 @@
    },
    "properties": {
     "name": "1A BALMAIN CRESCENT ACTON 2601",
-    "locID": "LOC000136940460",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717936764"
+    "gnaf_pid": "GAACT717936764",
+    "match": "unknown"
    }
   },
   {
@@ -621,10 +617,11 @@
    },
    "properties": {
     "name": "26 KINGSLEY STREET ACTON 2601",
-    "locID": "LOC000144531547",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937062"
+    "gnaf_pid": "GAACT717937062",
+    "match": "unknown"
    }
   },
   {
@@ -641,7 +638,8 @@
     "locID": "LOC000114951216",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937069"
+    "gnaf_pid": "GAACT717937069",
+    "match": "exact"
    }
   },
   {
@@ -655,10 +653,11 @@
    },
    "properties": {
     "name": "73A LENNOX CROSSING ACTON 2601",
-    "locID": "LOC000114951216",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937070"
+    "gnaf_pid": "GAACT717937070",
+    "match": "unknown"
    }
   },
   {
@@ -675,7 +674,8 @@
     "locID": "LOC000114987689",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937072"
+    "gnaf_pid": "GAACT717937072",
+    "match": "exact"
    }
   },
   {
@@ -689,10 +689,11 @@
    },
    "properties": {
     "name": "75A LENNOX CROSSING ACTON 2601",
-    "locID": "LOC000114987689",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937073"
+    "gnaf_pid": "GAACT717937073",
+    "match": "unknown"
    }
   },
   {
@@ -726,7 +727,8 @@
     "locID": "LOC000135675649",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937098"
+    "gnaf_pid": "GAACT717937098",
+    "match": "exact"
    }
   },
   {
@@ -794,7 +796,8 @@
     "locID": "LOC000115076643",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937301"
+    "gnaf_pid": "GAACT717937301",
+    "match": "exact"
    }
   },
   {
@@ -808,10 +811,11 @@
    },
    "properties": {
     "name": "46B SULLIVANS CREEK ROAD ACTON 2601",
-    "locID": "LOC000115076643",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT717937302"
+    "gnaf_pid": "GAACT717937302",
+    "match": "unknown"
    }
   },
   {
@@ -848,7 +852,8 @@
     "gnaf_pid": "GAACT717938994",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2029"
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -899,7 +904,8 @@
     "locID": "LOC000135675581",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT718294359"
+    "gnaf_pid": "GAACT718294359",
+    "match": "exact"
    }
   },
   {
@@ -930,10 +936,11 @@
    },
    "properties": {
     "name": "3 KINGSLEY STREET ACTON 2601",
-    "locID": "LOC000144531547",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT718878565"
+    "gnaf_pid": "GAACT718878565",
+    "match": "unknown"
    }
   },
   {
@@ -947,10 +954,11 @@
    },
    "properties": {
     "name": "25 BRIAN LEWIS CRESCENT ACTON 2601",
-    "locID": "LOC000135677070",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720002510"
+    "gnaf_pid": "GAACT720002510",
+    "match": "unknown"
    }
   },
   {
@@ -1015,10 +1023,11 @@
    },
    "properties": {
     "name": "27 BRIAN LEWIS CRESCENT ACTON 2601",
-    "locID": "LOC000135675612",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720002709"
+    "gnaf_pid": "GAACT720002709",
+    "match": "unknown"
    }
   },
   {
@@ -1052,7 +1061,8 @@
     "locID": "LOC000136940460",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720002941"
+    "gnaf_pid": "GAACT720002941",
+    "match": "exact"
    }
   },
   {
@@ -1117,10 +1127,11 @@
    },
    "properties": {
     "name": "23 BRIAN LEWIS CRESCENT ACTON 2601",
-    "locID": "LOC000135677062",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003467"
+    "gnaf_pid": "GAACT720003467",
+    "match": "unknown"
    }
   },
   {
@@ -1134,10 +1145,11 @@
    },
    "properties": {
     "name": "13T UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717190",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003561"
+    "gnaf_pid": "GAACT720003561",
+    "match": "unknown"
    }
   },
   {
@@ -1151,10 +1163,11 @@
    },
    "properties": {
     "name": "14 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717208",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003562"
+    "gnaf_pid": "GAACT720003562",
+    "match": "unknown"
    }
   },
   {
@@ -1168,10 +1181,11 @@
    },
    "properties": {
     "name": "27 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000155086995",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003585"
+    "gnaf_pid": "GAACT720003585",
+    "match": "unknown"
    }
   },
   {
@@ -1185,10 +1199,11 @@
    },
    "properties": {
     "name": "26B UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC100059942642",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003586"
+    "gnaf_pid": "GAACT720003586",
+    "match": "unknown"
    }
   },
   {
@@ -1202,10 +1217,11 @@
    },
    "properties": {
     "name": "15 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717212",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003592"
+    "gnaf_pid": "GAACT720003592",
+    "match": "unknown"
    }
   },
   {
@@ -1219,10 +1235,11 @@
    },
    "properties": {
     "name": "22 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717283",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003593"
+    "gnaf_pid": "GAACT720003593",
+    "match": "unknown"
    }
   },
   {
@@ -1236,10 +1253,11 @@
    },
    "properties": {
     "name": "23 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717277",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003601"
+    "gnaf_pid": "GAACT720003601",
+    "match": "unknown"
    }
   },
   {
@@ -1253,10 +1271,11 @@
    },
    "properties": {
     "name": "21 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717296",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003603"
+    "gnaf_pid": "GAACT720003603",
+    "match": "unknown"
    }
   },
   {
@@ -1270,10 +1289,11 @@
    },
    "properties": {
     "name": "16 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717220",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003604"
+    "gnaf_pid": "GAACT720003604",
+    "match": "unknown"
    }
   },
   {
@@ -1287,10 +1307,11 @@
    },
    "properties": {
     "name": "13 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717190",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003615"
+    "gnaf_pid": "GAACT720003615",
+    "match": "unknown"
    }
   },
   {
@@ -1304,10 +1325,11 @@
    },
    "properties": {
     "name": "24 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717334",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003625"
+    "gnaf_pid": "GAACT720003625",
+    "match": "unknown"
    }
   },
   {
@@ -1321,10 +1343,11 @@
    },
    "properties": {
     "name": "12 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717188",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003638"
+    "gnaf_pid": "GAACT720003638",
+    "match": "unknown"
    }
   },
   {
@@ -1338,10 +1361,11 @@
    },
    "properties": {
     "name": "13A UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717190",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003639"
+    "gnaf_pid": "GAACT720003639",
+    "match": "unknown"
    }
   },
   {
@@ -1355,10 +1379,11 @@
    },
    "properties": {
     "name": "20 UNIVERSITY AVENUE ACTON 2601",
-    "locID": "LOC000135717265",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720003640"
+    "gnaf_pid": "GAACT720003640",
+    "match": "unknown"
    }
   },
   {
@@ -1392,7 +1417,8 @@
     "locID": "LOC000135675581",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAACT720028321"
+    "gnaf_pid": "GAACT720028321",
+    "match": "exact"
    }
   },
   {
@@ -1410,7 +1436,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAACT721534976",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   }
  ]
