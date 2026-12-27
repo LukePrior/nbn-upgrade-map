@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../data"))
 import checks  # noqa: E402
 import colours  # noqa: E402
+import past  # noqa: E402
 import suburbs  # noqa: E402
 
 
@@ -118,3 +119,35 @@ def test_statuses():
     assert colours.kind(dict(tech="FTTN", upgrade="FTTP_NA", tech_change_status="In Design")) == 3
     assert colours.kind(dict(tech="SATELLITE", upgrade="WIRELESS_SA", tech_change_status="Eligible to Order")) == 9
     assert colours.kind(dict(tech="NULL", upgrade="NULL_NA")) == 10
+
+
+def test_a_false_cancellation_is_left_out():
+    rows = [
+        ["FTTN", "FTTP_NA", "Committed", "Dec 2026", True],
+        ["FTTN", "NULL_NA", "Not Planned", None, True],
+        ["FTTP", "NULL_NA", "New Tech Connected", None, True],
+        ["NULL", "NULL_NA", None, None, True],
+    ]
+    said = np.array(
+        [
+            [1, 2, 1, 1],  # gone for one check: a blip
+            [1, 2, 0, 3],  # the next check that has this home says fibre
+            [1, 2, 2, 1],  # still gone at the next check: a real change
+            [1, 1, 1, 2],  # nothing later to tell by
+            [2, 2, 1, 1],  # never had one before
+            [1, 0, 2, 1],
+            [1, 4, 1, 1],  # a blank record
+        ]
+    )
+    use = np.ones(4, bool)
+    assert past.hide_blips(said, rows, use).tolist() == [
+        [1, 0, 1, 1],
+        [1, 0, 0, 3],
+        [1, 2, 2, 1],
+        [1, 1, 1, 2],
+        [2, 2, 1, 1],
+        [1, 0, 0, 1],
+        [1, 0, 1, 1],
+    ]
+    # a check that isn't used doesn't count as the next one
+    assert past.hide_blips(said, rows, np.array([True, True, False, True]))[2].tolist() == [1, 0, 2, 1]
