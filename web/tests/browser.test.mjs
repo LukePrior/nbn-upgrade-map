@@ -737,6 +737,25 @@ test("the keyboard's place isn't lost when what it was on goes away", async () =
   await until(on, /^We don't have that address$/);
 });
 
+test("the streets still come if CARTO refuses our key", async () => {
+  const p = await visit("/about/", { slow: { pattern: /nothing/, ms: 0 } });
+  let refused = 0;
+  p.removeAllListeners("request");
+  p.on("request", (r) =>
+    /cartocdn.*[?&]key=/.test(r.url())
+      ? (refused++, r.respond({ status: 403, headers: { "access-control-allow-origin": "*" } }))
+      : r.continue(),
+  );
+  await p.goto(SITE + "/nsw/marrickville/", { waitUntil: "domcontentloaded" });
+  await until(
+    () => p.evaluate(() => engine.map.queryRenderedFeatures().filter((f) => f.layer.id !== "areas").length),
+    (n) => n > 50,
+    20000,
+  );
+  assert.ok(refused > 0, "the key is sent");
+  assert.deepEqual(p.errors, []);
+});
+
 test("a browser that can't draw the map still shows the figures", async () => {
   const p = await visit("/nsw/marrickville/", { nogl: true, width: 390, height: 844 });
   await until(() => text(p, "#veil"), /can't draw the map/);
