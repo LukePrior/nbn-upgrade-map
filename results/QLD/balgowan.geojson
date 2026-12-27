@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-28T17:58:12.181010",
+ "generated": "2026-12-27T04:46:23.651362",
  "suburb": "BALGOWAN",
+ "matches_rechecked": "2026-12-27",
  "features": [
   {
    "type": "Feature",
@@ -20,7 +21,8 @@
     "gnaf_pid": "GAQLD163302034",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -40,7 +42,8 @@
     "gnaf_pid": "GAQLD163314425",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -54,13 +57,11 @@
    },
    "properties": {
     "name": "LOT 2 MULDU PLAINVIEW ROAD BALGOWAN 4401",
-    "locID": "LOC000021732204",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD424847670",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -74,33 +75,11 @@
    },
    "properties": {
     "name": "LOT 4 MULDU PLAINVIEW ROAD BALGOWAN 4401",
-    "locID": "LOC000021732204",
-    "tech": "WIRELESS",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD424847671",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     151.70808033,
-     -27.25160702
-    ]
-   },
-   "properties": {
-    "name": "2252 OAKEY-COOYAR ROAD BALGOWAN 4401",
-    "locID": "LOC000030855570",
-    "tech": "WIRELESS",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721077725",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -113,14 +92,36 @@
     ]
    },
    "properties": {
-    "name": "2082 OAKEY-COOYAR ROAD BALGOWAN 4401",
+    "name": "2082 OAKEY - COOYAR ROAD BALGOWAN 4401",
     "locID": "LOC000093035848",
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721078061",
+    "gnaf_pid": "GAQLD721932549",
     "tech_change_status": "Eligible to Order",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     151.70808033,
+     -27.25160702
+    ]
+   },
+   "properties": {
+    "name": "2252 OAKEY - COOYAR ROAD BALGOWAN 4401",
+    "locID": "LOC000030855570",
+    "tech": "WIRELESS",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GAQLD721933426",
+    "tech_change_status": "Not Planned",
+    "program_type": "Fixed Wireless and Satellite Upgrade Program",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   }
  ]
