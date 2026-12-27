@@ -53,7 +53,7 @@ A data file never changes once it's published, so browsers keep it for good, and
 
 **Switching over** from the old site (`site/`, on Cloudflare Pages) to this one:
 
-1. Before: get a free key for the street map from <https://carto.com/basemaps>, allowed on `nbn.lukeprior.com`, the beta and the workers.dev address, and add it to CARTO's addresses in `src/engine/streets.js`.
+1. Before: in CARTO's Basemaps dashboard, allow the street map's key (`?key=` in `src/engine/streets.js`) only on `nbn.lukeprior.com`, `beta.nbn.lukeprior.com` and `nbn-map-site.lukeprior3.workers.dev`. Where it's refused, the map asks again without it.
 2. On the day: in Cloudflare's dashboard, add the route `nbn.lukeprior.com/*` to the Worker `nbn-map-site`. Leave the Pages site alone.
 3. Search for an address there in a browser. Updates are only checked at the workers.dev address, so also look with `curl -sI`: `/` and `/nsw/marrickville/` answer 200 with `max-age=0` and no `x-robots-tag`; `/?suburb=marrickville&state=nsw` answers 301 with `no-store`; `/nsw/nowhere/` answers 404; and `/robots.txt` names the sitemap. Browsers can show someone the old home page for up to 4 hours more.
 4. Delete the variable `PICTURES_AT` and run `site.yml` by hand, or shared links keep fetching their pictures from the beta.

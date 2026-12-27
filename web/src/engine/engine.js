@@ -711,7 +711,7 @@ export function createEngine(container, options = {}) {
     },
     streetsStyle = (tiles = STREETS.tiles) => ({
       version: 8,
-      glyphs: STREETS.glyphs,
+      glyphs: tiles === STREETS.tiles ? STREETS.glyphs : STREETS.glyphs.split("?")[0], // no key, like the new tiles
       sources: {
         [STREETS.id]: {
           type: "vector",
@@ -1003,7 +1003,8 @@ export function createEngine(container, options = {}) {
     if (done) streetsAre(1);
   });
   async function renewStreets() {
-    // every tile failed: the address in streets.js may have expired, so ask CARTO for today's before giving up
+    // every tile failed: the address in streets.js may have expired or its key been refused (a browser that hides which site
+    // it's on, a used-up allowance), so ask CARTO for today's, which has no key, before giving up
     renewed = renewing = true;
     const now = await fetch(STREETS.latest, { signal: AbortSignal.timeout?.(8000) })
       .then((r) => r.json())
