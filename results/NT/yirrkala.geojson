@@ -1,27 +1,9 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-28T15:19:22.223861",
+ "generated": "2026-12-27T03:41:18.001003",
  "suburb": "YIRRKALA",
+ "matches_rechecked": "2026-12-27",
  "features": [
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     136.89071392,
-     -12.2531836
-    ]
-   },
-   "properties": {
-    "name": "5 KOLINIO ROAD YIRRKALA 880",
-    "locID": "LOC100080969427",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_718488023",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
-   }
-  },
   {
    "type": "Feature",
    "geometry": {
@@ -71,12 +53,13 @@
    },
    "properties": {
     "name": "33 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
+    "locID": "LOC100081682538",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719600947",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -90,12 +73,11 @@
    },
    "properties": {
     "name": "2 WARRAMIRI COURT YIRRKALA 880",
-    "locID": "LOC100071882918",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719600948",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -172,7 +154,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719600967",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -186,12 +169,13 @@
    },
    "properties": {
     "name": "12 RANKINE ROAD YIRRKALA 880",
-    "locID": "LOC100071882372",
+    "locID": "LOC100081682322",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719600988",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -206,12 +190,12 @@
    "properties": {
     "name": "7 RANKINE ROAD YIRRKALA 880",
     "locID": "LOC000181438628",
-    "tech": "SATELLITE",
-    "upgrade": "FTTP",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719600989",
-    "tech_change_status": "New Tech Connected",
     "program_type": "Regional Area Flip",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -302,11 +286,12 @@
    "properties": {
     "name": "6 GURRUMURU ROAD YIRRKALA 880",
     "locID": "LOC100071882431",
-    "tech": "NULL",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601016",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -377,12 +362,13 @@
    },
    "properties": {
     "name": "12 MANGALILI ROAD YIRRKALA 880",
-    "locID": "LOC100081682253",
+    "locID": "LOC100081682276",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601026",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -415,12 +401,13 @@
    },
    "properties": {
     "name": "31 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
+    "locID": "LOC000118971373",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601032",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -457,8 +444,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601038",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -534,7 +522,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601071",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -548,12 +537,11 @@
    },
    "properties": {
     "name": "9 RANKINE ROAD YIRRKALA 880",
-    "locID": "LOC100071882372",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601072",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -567,12 +555,11 @@
    },
    "properties": {
     "name": "9 WARRAMIRI COURT YIRRKALA 880",
-    "locID": "LOC100080969709",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601073",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -624,12 +611,11 @@
    },
    "properties": {
     "name": "4 LOTU ROAD YIRRKALA 880",
-    "locID": "LOC100081682248",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601091",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -643,12 +629,11 @@
    },
    "properties": {
     "name": "24 GAMARRWA ROAD YIRRKALA 880",
-    "locID": "LOC100081682139",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601094",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -738,12 +723,13 @@
    },
    "properties": {
     "name": "24 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
+    "locID": "LOC100081682517",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601111",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -776,12 +762,13 @@
    },
    "properties": {
     "name": "26 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
+    "locID": "LOC100081682461",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601122",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -819,7 +806,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601124",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -890,12 +878,13 @@
    },
    "properties": {
     "name": "18 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
+    "locID": "LOC100081682092",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601152",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1009,7 +998,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601182",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1028,7 +1018,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601188",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1099,12 +1090,11 @@
    },
    "properties": {
     "name": "18 LAMAMIRRI ROAD YIRRKALA 880",
-    "locID": "LOC100081682173",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601198",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -1137,12 +1127,31 @@
    },
    "properties": {
     "name": "7 MANGALILI ROAD YIRRKALA 880",
-    "locID": "LOC100081682253",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601200",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     136.88915039,
+     -12.25322347
+    ]
+   },
+   "properties": {
+    "name": "13 GALPU ROAD YIRRKALA 880",
+    "locID": "LOC000186794671",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_719601202",
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1175,12 +1184,13 @@
    },
    "properties": {
     "name": "1 RIRRATJINGU COURT YIRRKALA 880",
-    "locID": "LOC100071882902",
+    "locID": "LOC100091036917",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601204",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1213,12 +1223,11 @@
    },
    "properties": {
     "name": "13 RANKINE ROAD YIRRKALA 880",
-    "locID": "LOC100071882301",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601209",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -1270,12 +1279,11 @@
    },
    "properties": {
     "name": "21 GALPU ROAD YIRRKALA 880",
-    "locID": "LOC100071882579",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601212",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -1290,11 +1298,12 @@
    "properties": {
     "name": "3 MARRAKULU ROAD YIRRKALA 880",
     "locID": "LOC100071882329",
-    "tech": "NULL",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601244",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1312,8 +1321,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601245",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1327,12 +1337,13 @@
    },
    "properties": {
     "name": "12 LAMAMIRRI ROAD YIRRKALA 880",
-    "locID": "LOC100081682173",
+    "locID": "LOC100080969436",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601246",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1370,7 +1381,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601255",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1389,7 +1401,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601256",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1403,12 +1416,11 @@
    },
    "properties": {
     "name": "8 RANKINE ROAD YIRRKALA 880",
-    "locID": "LOC100071882372",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601274",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -1427,7 +1439,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601275",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1441,12 +1454,11 @@
    },
    "properties": {
     "name": "24 BALNAMA ROAD YIRRKALA 880",
-    "locID": "LOC100081682044",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601277",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -1460,12 +1472,13 @@
    },
    "properties": {
     "name": "4 GUMATJ ROAD YIRRKALA 880",
-    "locID": "LOC100081682141",
+    "locID": "LOC100081682156",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601284",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1498,12 +1511,11 @@
    },
    "properties": {
     "name": "3 RIRRATJINGU COURT YIRRKALA 880",
-    "locID": "LOC100071882885",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601291",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -1579,7 +1591,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601303",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1593,12 +1606,13 @@
    },
    "properties": {
     "name": "13 MARRAKULU ROAD YIRRKALA 880",
-    "locID": "LOC100081682305",
+    "locID": "LOC100081682295",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601305",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1631,12 +1645,31 @@
    },
    "properties": {
     "name": "2 RIRRATJINGU COURT YIRRKALA 880",
-    "locID": "LOC100071882902",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601321",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     136.88964188,
+     -12.25465432
+    ]
+   },
+   "properties": {
+    "name": "23 GALPU ROAD YIRRKALA 880",
+    "locID": "LOC100080966759",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_719601324",
+    "tech_change_status": "Eligible to Order",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1650,12 +1683,13 @@
    },
    "properties": {
     "name": "29 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
+    "locID": "LOC000185603128",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601325",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1688,12 +1722,13 @@
    },
    "properties": {
     "name": "16 BALNAMA ROAD YIRRKALA 880",
-    "locID": "LOC100081682044",
+    "locID": "LOC100081681935",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601327",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1712,7 +1747,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601328",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1726,12 +1762,11 @@
    },
    "properties": {
     "name": "11 RANKINE ROAD YIRRKALA 880",
-    "locID": "LOC100071882372",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601346",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -1822,12 +1857,13 @@
    },
    "properties": {
     "name": "1 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
+    "locID": "LOC100080968959",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601367",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1841,12 +1877,13 @@
    },
    "properties": {
     "name": "8 MANGALILI ROAD YIRRKALA 880",
-    "locID": "LOC100081682253",
+    "locID": "LOC100071882204",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601368",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1955,12 +1992,13 @@
    },
    "properties": {
     "name": "12 BALNAMA ROAD YIRRKALA 880",
-    "locID": "LOC100081682044",
+    "locID": "LOC100081681961",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601401",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -1993,12 +2031,11 @@
    },
    "properties": {
     "name": "18 GAMARRWA ROAD YIRRKALA 880",
-    "locID": "LOC100081682139",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601405",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2036,7 +2073,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601407",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2050,12 +2088,13 @@
    },
    "properties": {
     "name": "7 GUMATJ ROAD YIRRKALA 880",
-    "locID": "LOC100081682141",
+    "locID": "LOC100082666753",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601414",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2069,12 +2108,11 @@
    },
    "properties": {
     "name": "5 WARRAMIRI COURT YIRRKALA 880",
-    "locID": "LOC100080969709",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601422",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2088,12 +2126,11 @@
    },
    "properties": {
     "name": "17 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601424",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2112,7 +2149,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601426",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2126,12 +2164,11 @@
    },
    "properties": {
     "name": "7 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601435",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2150,7 +2187,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601437",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2188,7 +2226,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601440",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2221,12 +2260,11 @@
    },
    "properties": {
     "name": "6 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601450",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2240,12 +2278,11 @@
    },
    "properties": {
     "name": "7 WARRAMIRI COURT YIRRKALA 880",
-    "locID": "LOC100080969709",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601451",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2316,12 +2353,13 @@
    },
    "properties": {
     "name": "22 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
+    "locID": "LOC100081682501",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601483",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2358,8 +2396,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601495",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2412,12 +2451,11 @@
    },
    "properties": {
     "name": "14 GUMATJ ROAD YIRRKALA 880",
-    "locID": "LOC100081682141",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601505",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2431,12 +2469,11 @@
    },
    "properties": {
     "name": "6 WARRAMIRI COURT YIRRKALA 880",
-    "locID": "LOC100071882918",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601517",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2450,12 +2487,11 @@
    },
    "properties": {
     "name": "20 LAMAMIRRI ROAD YIRRKALA 880",
-    "locID": "LOC100081682173",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601518",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2469,12 +2505,13 @@
    },
    "properties": {
     "name": "15 GURRUMURU ROAD YIRRKALA 880",
-    "locID": "LOC100071882420",
+    "locID": "LOC100080968971",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601519",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2493,7 +2530,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601524",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2602,12 +2640,11 @@
    },
    "properties": {
     "name": "3 WARRAMIRI COURT YIRRKALA 880",
-    "locID": "LOC100080969709",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601557",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2621,12 +2658,11 @@
    },
    "properties": {
     "name": "20 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601558",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2659,12 +2695,13 @@
    },
    "properties": {
     "name": "14 BALNAMA ROAD YIRRKALA 880",
-    "locID": "LOC100081682044",
+    "locID": "LOC100081681942",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601560",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2683,7 +2720,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601561",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2716,12 +2754,13 @@
    },
    "properties": {
     "name": "16 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
+    "locID": "LOC100081682085",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_719601574",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2767,56 +2806,19 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     136.89070316,
-     -12.25117701
-    ]
-   },
-   "properties": {
-    "name": "13 KOLINIO ROAD YIRRKALA 880",
-    "locID": "LOC100080969415",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720275025",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     136.89118088,
-     -12.25303715
-    ]
-   },
-   "properties": {
-    "name": "8 KOLINIO ROAD YIRRKALA 880",
-    "locID": "LOC100080969055",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720275036",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      136.89194193,
      -12.25343523
     ]
    },
    "properties": {
     "name": "LOT 101 BALNAMA ROAD YIRRKALA 880",
-    "locID": "LOC100081682044",
+    "locID": "LOC100081681942",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721012840",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -2824,18 +2826,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     136.89157725,
-     -12.26286247
+     136.89157724,
+     -12.2628632
     ]
    },
    "properties": {
     "name": "LOT 249 GALPU ROAD YIRRKALA 880",
-    "locID": "LOC100071882546",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142374",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2843,18 +2844,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     136.89157725,
-     -12.26286247
+     136.89157724,
+     -12.2628632
     ]
    },
    "properties": {
     "name": "LOT 269 GALPU ROAD YIRRKALA 880",
-    "locID": "LOC100071882546",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142375",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2862,18 +2862,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     136.89157725,
-     -12.26286247
+     136.89157724,
+     -12.2628632
     ]
    },
    "properties": {
     "name": "LOT 12 GALPU ROAD YIRRKALA 880",
-    "locID": "LOC100071882546",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142378",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2887,12 +2886,11 @@
    },
    "properties": {
     "name": "LOT 7 LOTU ROAD YIRRKALA 880",
-    "locID": "LOC100071882624",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142387",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2925,12 +2923,11 @@
    },
    "properties": {
     "name": "LOT 95 GURRUMURU ROAD YIRRKALA 880",
-    "locID": "LOC100071882420",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142420",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2944,11 +2941,11 @@
    },
    "properties": {
     "name": "LOT 2 GURRUMURU ROAD YIRRKALA 880",
-    "locID": "LOC000182516660",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142425",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -2956,18 +2953,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     136.89157725,
-     -12.26286247
+     136.89157724,
+     -12.2628632
     ]
    },
    "properties": {
     "name": "LOT 238 GALPU ROAD YIRRKALA 880",
-    "locID": "LOC100071882546",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142441",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2981,12 +2977,11 @@
    },
    "properties": {
     "name": "7 MARRAKULU ROAD YIRRKALA 880",
-    "locID": "LOC100081682305",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142452",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -2994,18 +2989,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     136.89157725,
-     -12.26286247
+     136.89157724,
+     -12.2628632
     ]
    },
    "properties": {
     "name": "LOT 236 GALPU ROAD YIRRKALA 880",
-    "locID": "LOC100071882546",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721142456",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3019,12 +3013,13 @@
    },
    "properties": {
     "name": "7 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
+    "locID": "LOC100081682118",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192633",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -3057,12 +3052,11 @@
    },
    "properties": {
     "name": "23 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192820",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3076,31 +3070,11 @@
    },
    "properties": {
     "name": "17 GAMARRWA ROAD YIRRKALA 880",
-    "locID": "LOC100081682139",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192822",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     136.89125164,
-     -12.25326798
-    ]
-   },
-   "properties": {
-    "name": "4 KOLINIO ROAD YIRRKALA 880",
-    "locID": "LOC100080969404",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721192827",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3133,12 +3107,11 @@
    },
    "properties": {
     "name": "8 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192915",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3152,12 +3125,13 @@
    },
    "properties": {
     "name": "5 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
+    "locID": "LOC100081682102",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192920",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -3171,12 +3145,11 @@
    },
    "properties": {
     "name": "14 RANKINE ROAD YIRRKALA 880",
-    "locID": "LOC100071882262",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192948",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3190,12 +3163,11 @@
    },
    "properties": {
     "name": "28 LAMAMIRRI ROAD YIRRKALA 880",
-    "locID": "LOC100081682173",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192951",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3209,12 +3181,11 @@
    },
    "properties": {
     "name": "7 BALNAMA ROAD YIRRKALA 880",
-    "locID": "LOC100080966860",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192952",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3232,7 +3203,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192955",
-    "tech_change_status": "Eligible to Order"
+    "program_type": "Regional Area Flip",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3278,18 +3251,37 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     136.88879433,
+     -12.25411517
+    ]
+   },
+   "properties": {
+    "name": "16 GALPU ROAD YIRRKALA 880",
+    "locID": "LOC100081682125",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721193099",
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      136.89275513,
      -12.24845852
     ]
    },
    "properties": {
     "name": "25 TUFFIN ROAD YIRRKALA 880",
-    "locID": "LOC100081682501",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721193141",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3303,12 +3295,11 @@
    },
    "properties": {
     "name": "14 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721193329",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3322,12 +3313,13 @@
    },
    "properties": {
     "name": "30 LAMAMIRRI ROAD YIRRKALA 880",
-    "locID": "LOC100071882844",
+    "locID": "LOC000193426526",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721193423",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -3365,7 +3357,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202305",
     "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   },
   {
@@ -3379,12 +3372,11 @@
    },
    "properties": {
     "name": "3B MANGALILI ROAD YIRRKALA 880",
-    "locID": "LOC100081682253",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202306",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3398,12 +3390,11 @@
    },
    "properties": {
     "name": "LOT 2 MARRAKULU ROAD YIRRKALA 880",
-    "locID": "LOC100081682305",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202317",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3417,12 +3408,11 @@
    },
    "properties": {
     "name": "LOT 67 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202318",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3436,12 +3426,11 @@
    },
    "properties": {
     "name": "LOT 6 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202329",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3455,12 +3444,11 @@
    },
    "properties": {
     "name": "LOT 36 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202347",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3474,12 +3462,11 @@
    },
    "properties": {
     "name": "3A GURRUMURU ROAD YIRRKALA 880",
-    "locID": "LOC100071882420",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202351",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3493,12 +3480,11 @@
    },
    "properties": {
     "name": "LOT 9 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202356",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
    }
   },
   {
@@ -3512,12 +3498,31 @@
    },
    "properties": {
     "name": "LOT 240 DJAPU ROAD YIRRKALA 880",
-    "locID": "LOC100081682063",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721202358",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "Regional Area Flip"
+    "match": "unknown"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     136.89194193,
+     -12.25343523
+    ]
+   },
+   "properties": {
+    "name": "LOT 102 BALNAMA ROAD YIRRKALA 880",
+    "locID": "LOC100081681961",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721843531",
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "Regional Area Flip",
+    "match": "exact"
    }
   }
  ]

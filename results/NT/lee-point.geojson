@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-28T14:28:51.526579",
+ "generated": "2026-12-27T03:11:11.005057",
  "suburb": "LEE POINT",
+ "matches_rechecked": "2026-12-27",
  "features": [
   {
    "type": "Feature",
@@ -136,7 +137,8 @@
     "locID": "LOC000189558707",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721192552"
+    "gnaf_pid": "GANT_721192552",
+    "match": "exact"
    }
   },
   {
@@ -1000,10 +1002,11 @@
    },
    "properties": {
     "name": "19 CYCAD CIRCUIT LEE POINT 810",
-    "locID": "LOC000189558707",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721193182"
+    "gnaf_pid": "GANT_721193182",
+    "match": "nearby"
    }
   },
   {
@@ -1487,23 +1490,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     130.89294021,
-     -12.35081486
-    ]
-   },
-   "properties": {
-    "name": "27 MELALEUCA STREET LEE POINT 810",
-    "locID": "LOC000189558603",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721193468"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      130.89201908,
      -12.34981047
     ]
@@ -1684,6 +1670,24 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721193588"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     130.8929402,
+     -12.35081486
+    ]
+   },
+   "properties": {
+    "name": "1 MELALEUCA STREET LEE POINT 810",
+    "locID": "LOC000189558603",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721948944",
+    "match": "exact"
    }
   }
  ]

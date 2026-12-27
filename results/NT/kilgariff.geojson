@@ -1,8 +1,27 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-28T14:19:15.255160",
+ "generated": "2026-12-27T03:07:13.788860",
  "suburb": "KILGARIFF",
+ "matches_rechecked": "2026-12-27",
  "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87670611,
+     -23.77681234
+    ]
+   },
+   "properties": {
+    "name": "155 COLONEL ROSE DRIVE KILGARIFF 873",
+    "locID": "LOC000198698617",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_718659301",
+    "match": "exact"
+   }
+  },
   {
    "type": "Feature",
    "geometry": {
@@ -18,7 +37,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718659456",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -36,7 +56,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718659458",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -54,7 +75,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718659459",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -74,7 +96,8 @@
     "gnaf_pid": "GANT_718659565",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -89,12 +112,12 @@
    "properties": {
     "name": "2 PERCY COURT KILGARIFF 873",
     "locID": "LOC000152497310",
-    "tech": "FTTN",
-    "upgrade": "FTTP",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718659566",
-    "tech_change_status": "New Tech Connected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -108,13 +131,11 @@
    },
    "properties": {
     "name": "3 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152497352",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718659567",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -148,12 +169,32 @@
    },
    "properties": {
     "name": "245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_718659599",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87092874,
+     -23.74399744
+    ]
+   },
+   "properties": {
+    "name": "279 STUART HIGHWAY KILGARIFF 873",
+    "locID": "LOC000152492478",
+    "tech": "SATELLITE",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_718659600",
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -171,7 +212,27 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718659603",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88788833,
+     -23.76400698
+    ]
+   },
+   "properties": {
+    "name": "519 STUART HIGHWAY KILGARIFF 873",
+    "locID": "LOC000152456020",
+    "tech": "SATELLITE",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_718659604",
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -185,13 +246,13 @@
    },
    "properties": {
     "name": "UNIT 10, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659938",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -205,13 +266,13 @@
    },
    "properties": {
     "name": "UNIT 11, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659939",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -225,13 +286,13 @@
    },
    "properties": {
     "name": "UNIT 12, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659940",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -245,13 +306,13 @@
    },
    "properties": {
     "name": "UNIT 13, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659941",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -265,13 +326,13 @@
    },
    "properties": {
     "name": "UNIT 14, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659942",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -285,13 +346,13 @@
    },
    "properties": {
     "name": "UNIT 15, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659943",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -305,13 +366,13 @@
    },
    "properties": {
     "name": "UNIT 16, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659944",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -325,13 +386,13 @@
    },
    "properties": {
     "name": "UNIT 17, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659945",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -345,13 +406,13 @@
    },
    "properties": {
     "name": "UNIT 18, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659946",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -365,13 +426,13 @@
    },
    "properties": {
     "name": "UNIT 19, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659947",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -385,13 +446,13 @@
    },
    "properties": {
     "name": "UNIT 1, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659948",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -405,13 +466,13 @@
    },
    "properties": {
     "name": "UNIT 20, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659949",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -425,13 +486,13 @@
    },
    "properties": {
     "name": "UNIT 21, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659950",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -445,13 +506,13 @@
    },
    "properties": {
     "name": "UNIT 22, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659951",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -465,13 +526,13 @@
    },
    "properties": {
     "name": "UNIT 23, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659952",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -485,13 +546,13 @@
    },
    "properties": {
     "name": "UNIT 24, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659953",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -505,13 +566,13 @@
    },
    "properties": {
     "name": "UNIT 25, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659954",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -525,13 +586,13 @@
    },
    "properties": {
     "name": "UNIT 26, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659955",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -545,13 +606,13 @@
    },
    "properties": {
     "name": "UNIT 27, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659956",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -565,13 +626,13 @@
    },
    "properties": {
     "name": "UNIT 28, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659957",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -585,13 +646,13 @@
    },
    "properties": {
     "name": "UNIT 29, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659958",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -605,13 +666,13 @@
    },
    "properties": {
     "name": "UNIT 2, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659959",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -625,13 +686,13 @@
    },
    "properties": {
     "name": "UNIT 3, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659960",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -645,13 +706,13 @@
    },
    "properties": {
     "name": "UNIT 4, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659961",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -665,13 +726,13 @@
    },
    "properties": {
     "name": "UNIT 5, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659962",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -685,13 +746,13 @@
    },
    "properties": {
     "name": "UNIT 6, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659963",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -705,13 +766,13 @@
    },
    "properties": {
     "name": "UNIT 7, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659964",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -725,13 +786,13 @@
    },
    "properties": {
     "name": "UNIT 8, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659965",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -745,13 +806,33 @@
    },
    "properties": {
     "name": "UNIT 9, 1 PERCY COURT KILGARIFF 873",
-    "locID": "LOC000152496385",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GANT_718659966",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87334402,
+     -23.74722307
+    ]
+   },
+   "properties": {
+    "name": "UNIT 9, 311 STUART HIGHWAY KILGARIFF 873",
+    "locID": "LOC000181733148",
+    "tech": "FTTN",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GANT_718659971",
+    "tech_change_status": "MDU Complex Eligible To Apply",
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -770,7 +851,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_718764685",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -784,12 +866,31 @@
    },
    "properties": {
     "name": "1 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000171770483",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC100090437949",
+    "tech": "SATELLITE",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718784793",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.8731453,
+     -23.76398221
+    ]
+   },
+   "properties": {
+    "name": "2 STUART HIGHWAY KILGARIFF 873",
+    "locID": "LOC100085488876",
+    "tech": "SATELLITE",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_718784794",
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -840,7 +941,8 @@
     "locID": "LOC000152475897",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_718792435"
+    "gnaf_pid": "GANT_718792435",
+    "match": "exact"
    }
   },
   {
@@ -956,10 +1058,11 @@
    },
    "properties": {
     "name": "1 CRAMER STREET KILGARIFF 873",
-    "locID": "LOC100071070135",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_718792446"
+    "gnaf_pid": "GANT_718792446",
+    "match": "building-entry"
    }
   },
   {
@@ -1214,7 +1317,8 @@
     "locID": "LOC100056234904",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_718792653"
+    "gnaf_pid": "GANT_718792653",
+    "match": "exact"
    }
   },
   {
@@ -1296,10 +1400,11 @@
    },
    "properties": {
     "name": "2 BURROWS STREET KILGARIFF 873",
-    "locID": "LOC100071070064",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_718834880"
+    "gnaf_pid": "GANT_718834880",
+    "match": "building-entry"
    }
   },
   {
@@ -1365,10 +1470,11 @@
    "properties": {
     "name": "1 MARSHALL COURT KILGARIFF 873",
     "locID": "LOC100074516150",
-    "tech": "NULL",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977946",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1383,10 +1489,11 @@
    "properties": {
     "name": "3 MARSHALL COURT KILGARIFF 873",
     "locID": "LOC100081963355",
-    "tech": "NULL",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977947",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1404,7 +1511,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977948",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1422,7 +1530,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977949",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1436,11 +1545,12 @@
    },
    "properties": {
     "name": "6 MARSHALL COURT KILGARIFF 873",
-    "locID": "LOC100081971675",
+    "locID": null,
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977950",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "building"
    }
   },
   {
@@ -1458,7 +1568,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977954",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1476,7 +1587,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977955",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1494,7 +1606,27 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718977956",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87048188,
+     -23.74378109
+    ]
+   },
+   "properties": {
+    "name": "4 MORGAN STREET KILGARIFF 873",
+    "locID": "LOC100081963317",
+    "tech": "SATELLITE",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_718977957",
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1715,7 +1847,8 @@
     "locID": "LOC000178222861",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719601110"
+    "gnaf_pid": "GANT_719601110",
+    "match": "exact"
    }
   },
   {
@@ -2089,7 +2222,8 @@
     "locID": "LOC000178222985",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719601491"
+    "gnaf_pid": "GANT_719601491",
+    "match": "exact"
    }
   },
   {
@@ -2290,10 +2424,11 @@
    },
    "properties": {
     "name": "1 WELTON PARADE KILGARIFF 873",
-    "locID": "LOC100056234904",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719824424"
+    "gnaf_pid": "GANT_719824424",
+    "match": "nearby"
    }
   },
   {
@@ -2307,10 +2442,11 @@
    },
    "properties": {
     "name": "5 WELTON PARADE KILGARIFF 873",
-    "locID": "LOC100056234904",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719824465"
+    "gnaf_pid": "GANT_719824465",
+    "match": "nearby"
    }
   },
   {
@@ -2324,10 +2460,11 @@
    },
    "properties": {
     "name": "3 WELTON PARADE KILGARIFF 873",
-    "locID": "LOC000178222985",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719824480"
+    "gnaf_pid": "GANT_719824480",
+    "match": "nearby"
    }
   },
   {
@@ -2341,10 +2478,11 @@
    },
    "properties": {
     "name": "APARTMENT 4, 2 BURROWS STREET KILGARIFF 873",
-    "locID": "LOC000152475897",
+    "locID": "LOC100071070086",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719952025"
+    "gnaf_pid": "GANT_719952025",
+    "match": "exact"
    }
   },
   {
@@ -2358,10 +2496,11 @@
    },
    "properties": {
     "name": "APARTMENT 3, 2 BURROWS STREET KILGARIFF 873",
-    "locID": "LOC000152475897",
+    "locID": "LOC100071070072",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719952096"
+    "gnaf_pid": "GANT_719952096",
+    "match": "exact"
    }
   },
   {
@@ -2375,10 +2514,11 @@
    },
    "properties": {
     "name": "APARTMENT 2, 2 BURROWS STREET KILGARIFF 873",
-    "locID": "LOC000152475897",
+    "locID": "LOC100071070064",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719952104"
+    "gnaf_pid": "GANT_719952104",
+    "match": "exact"
    }
   },
   {
@@ -2392,10 +2532,11 @@
    },
    "properties": {
     "name": "APARTMENT 1, 2 BURROWS STREET KILGARIFF 873",
-    "locID": "LOC000152475897",
+    "locID": "LOC100071070055",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719952122"
+    "gnaf_pid": "GANT_719952122",
+    "match": "exact"
    }
   },
   {
@@ -2409,12 +2550,13 @@
    },
    "properties": {
     "name": "UNIT 302, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960192",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2428,12 +2570,14 @@
    },
    "properties": {
     "name": "UNIT 53, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": "LOC100091477670",
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960193",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2447,12 +2591,13 @@
    },
    "properties": {
     "name": "UNIT 27, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960194",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2466,12 +2611,13 @@
    },
    "properties": {
     "name": "UNIT 51, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960195",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2485,12 +2631,13 @@
    },
    "properties": {
     "name": "UNIT 39, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960208",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2504,12 +2651,13 @@
    },
    "properties": {
     "name": "UNIT 29, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960209",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2523,12 +2671,13 @@
    },
    "properties": {
     "name": "UNIT 41, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960210",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2542,12 +2691,13 @@
    },
    "properties": {
     "name": "UNIT 43, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960211",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2561,12 +2711,13 @@
    },
    "properties": {
     "name": "UNIT 21, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960212",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2580,12 +2731,13 @@
    },
    "properties": {
     "name": "UNIT 57, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960213",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2599,12 +2751,13 @@
    },
    "properties": {
     "name": "UNIT 106, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960231",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2618,12 +2771,13 @@
    },
    "properties": {
     "name": "UNIT 102, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960232",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2637,12 +2791,13 @@
    },
    "properties": {
     "name": "UNIT 54, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960233",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2656,12 +2811,13 @@
    },
    "properties": {
     "name": "UNIT 204, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960234",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2675,12 +2831,13 @@
    },
    "properties": {
     "name": "UNIT 3, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960235",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2694,12 +2851,13 @@
    },
    "properties": {
     "name": "UNIT 13, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960236",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2713,12 +2871,13 @@
    },
    "properties": {
     "name": "UNIT 45, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960237",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2732,12 +2891,13 @@
    },
    "properties": {
     "name": "UNIT 25, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960252",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2751,12 +2911,13 @@
    },
    "properties": {
     "name": "UNIT 11, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960253",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2770,12 +2931,13 @@
    },
    "properties": {
     "name": "UNIT 56, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960254",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2789,12 +2951,13 @@
    },
    "properties": {
     "name": "UNIT 104, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960255",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2808,12 +2971,13 @@
    },
    "properties": {
     "name": "UNIT 2, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960256",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2827,12 +2991,14 @@
    },
    "properties": {
     "name": "UNIT 37, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": "LOC100091477658",
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960257",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2846,12 +3012,13 @@
    },
    "properties": {
     "name": "UNIT 107, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960258",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2865,12 +3032,13 @@
    },
    "properties": {
     "name": "UNIT 52, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960272",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2884,12 +3052,14 @@
    },
    "properties": {
     "name": "UNIT 23, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": "LOC100091476857",
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960273",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2903,12 +3073,13 @@
    },
    "properties": {
     "name": "UNIT 202, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960274",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2922,12 +3093,13 @@
    },
    "properties": {
     "name": "UNIT 31, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960275",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2941,12 +3113,13 @@
    },
    "properties": {
     "name": "UNIT 15, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960276",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2960,12 +3133,13 @@
    },
    "properties": {
     "name": "UNIT 108, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960277",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2979,12 +3153,13 @@
    },
    "properties": {
     "name": "UNIT 6, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960278",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -2998,12 +3173,13 @@
    },
    "properties": {
     "name": "UNIT 7, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960279",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3017,12 +3193,13 @@
    },
    "properties": {
     "name": "UNIT 65, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960296",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3036,12 +3213,13 @@
    },
    "properties": {
     "name": "UNIT 44, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960297",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3055,12 +3233,13 @@
    },
    "properties": {
     "name": "UNIT 5, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960298",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3074,12 +3253,13 @@
    },
    "properties": {
     "name": "UNIT 61, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960299",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3093,12 +3273,13 @@
    },
    "properties": {
     "name": "UNIT 55, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960300",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3112,12 +3293,13 @@
    },
    "properties": {
     "name": "UNIT 33, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960301",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3131,12 +3313,13 @@
    },
    "properties": {
     "name": "UNIT 203, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960302",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3150,12 +3333,13 @@
    },
    "properties": {
     "name": "UNIT 58, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960303",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3169,12 +3353,13 @@
    },
    "properties": {
     "name": "UNIT 101, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960320",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3188,12 +3373,13 @@
    },
    "properties": {
     "name": "UNIT 301, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960321",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3207,12 +3393,13 @@
    },
    "properties": {
     "name": "UNIT 35, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960322",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3226,12 +3413,13 @@
    },
    "properties": {
     "name": "UNIT 47, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960323",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3245,12 +3433,13 @@
    },
    "properties": {
     "name": "UNIT 105, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960324",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3264,12 +3453,13 @@
    },
    "properties": {
     "name": "UNIT 201, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960341",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3283,12 +3473,13 @@
    },
    "properties": {
     "name": "UNIT 19, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960342",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3302,12 +3493,13 @@
    },
    "properties": {
     "name": "UNIT 4, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960343",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3321,12 +3513,14 @@
    },
    "properties": {
     "name": "UNIT 17, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": "LOC100091476826",
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960344",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3340,12 +3534,13 @@
    },
    "properties": {
     "name": "UNIT 103, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_719960345",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3359,10 +3554,11 @@
    },
    "properties": {
     "name": "UNIT 1, 1 CRAMER STREET KILGARIFF 873",
-    "locID": "LOC100071070135",
+    "locID": "LOC100071070119",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720118869"
+    "gnaf_pid": "GANT_720118869",
+    "match": "exact"
    }
   },
   {
@@ -3376,12 +3572,13 @@
    },
    "properties": {
     "name": "UNIT 208, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_720194122",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3432,7 +3629,8 @@
     "locID": "LOC100071070135",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720407723"
+    "gnaf_pid": "GANT_720407723",
+    "match": "exact"
    }
   },
   {
@@ -3451,7 +3649,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_720496377",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -3465,12 +3664,12 @@
    },
    "properties": {
     "name": "UNIT 1, 311 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000152457730",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_720663306",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -3484,12 +3683,13 @@
    },
    "properties": {
     "name": "UNIT 12, 245 STUART HIGHWAY KILGARIFF 873",
-    "locID": "LOC000186459992",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_720892327",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Previous Tech Disconnected",
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -3744,7 +3944,8 @@
     "locID": "LOC000188736289",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721192862"
+    "gnaf_pid": "GANT_721192862",
+    "match": "exact"
    }
   },
   {
@@ -3779,7 +3980,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_721192875",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -3844,10 +4046,11 @@
    },
    "properties": {
     "name": "1 AHERTE CRESCENT KILGARIFF 873",
-    "locID": "LOC000188736197",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721193005"
+    "gnaf_pid": "GANT_721193005",
+    "match": "nearby"
    }
   },
   {
@@ -3980,10 +4183,11 @@
    },
    "properties": {
     "name": "13 FADELLI STREET KILGARIFF 873",
-    "locID": "LOC000178222861",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721193105"
+    "gnaf_pid": "GANT_721193105",
+    "match": "nearby"
    }
   },
   {
@@ -4051,7 +4255,8 @@
     "locID": "LOC000188736197",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721193160"
+    "gnaf_pid": "GANT_721193160",
+    "match": "exact"
    }
   },
   {
@@ -4303,10 +4508,11 @@
    },
    "properties": {
     "name": "4 AHERTE CRESCENT KILGARIFF 873",
-    "locID": "LOC000188736289",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_721282370"
+    "gnaf_pid": "GANT_721282370",
+    "match": "nearby"
    }
   },
   {
@@ -4325,7 +4531,728 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GANT_721282792",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87864658,
+     -23.77987009
+    ]
+   },
+   "properties": {
+    "name": "22 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982028",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902940",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88052114,
+     -23.77983625
+    ]
+   },
+   "properties": {
+    "name": "6 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982224",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902941",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87944382,
+     -23.77984008
+    ]
+   },
+   "properties": {
+    "name": "16 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982276",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902942",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88096386,
+     -23.78033191
+    ]
+   },
+   "properties": {
+    "name": "1 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982194",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902945",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88072024,
+     -23.77983265
+    ]
+   },
+   "properties": {
+    "name": "4 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982211",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902955",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87754974,
+     -23.78034483
+    ]
+   },
+   "properties": {
+    "name": "33 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982044",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902957",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88030474,
+     -23.78033395
+    ]
+   },
+   "properties": {
+    "name": "7 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982160",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902958",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87952436,
+     -23.77900968
+    ]
+   },
+   "properties": {
+    "name": "69 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982295",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902960",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87940445,
+     -23.78034886
+    ]
+   },
+   "properties": {
+    "name": "15 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982125",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902976",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87944031,
+     -23.77950564
+    ]
+   },
+   "properties": {
+    "name": "54 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982282",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902983",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88074616,
+     -23.78033109
+    ]
+   },
+   "properties": {
+    "name": "3 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982187",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902984",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88094695,
+     -23.77982534
+    ]
+   },
+   "properties": {
+    "name": "2 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982207",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721902985",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87913248,
+     -23.77901135
+    ]
+   },
+   "properties": {
+    "name": "65 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982314",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903002",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87960357,
+     -23.78034526
+    ]
+   },
+   "properties": {
+    "name": "13 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982139",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903003",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87784229,
+     -23.77988462
+    ]
+   },
+   "properties": {
+    "name": "30 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189981988",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903004",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87932872,
+     -23.77901072
+    ]
+   },
+   "properties": {
+    "name": "67 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982305",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903005",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87884766,
+     -23.77986646
+    ]
+   },
+   "properties": {
+    "name": "20 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982037",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903006",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87865945,
+     -23.78036234
+    ]
+   },
+   "properties": {
+    "name": "23 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982092",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903007",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87804336,
+     -23.77988098
+    ]
+   },
+   "properties": {
+    "name": "28 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189981990",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903008",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87992383,
+     -23.77984705
+    ]
+   },
+   "properties": {
+    "name": "12 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982253",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903009",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87972473,
+     -23.77985065
+    ]
+   },
+   "properties": {
+    "name": "14 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982269",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903010",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88053033,
+     -23.78033249
+    ]
+   },
+   "properties": {
+    "name": "5 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982173",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903029",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87824234,
+     -23.78036989
+    ]
+   },
+   "properties": {
+    "name": "27 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982071",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903031",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87920556,
+     -23.78035246
+    ]
+   },
+   "properties": {
+    "name": "17 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982118",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903045",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.8780241,
+     -23.78037384
+    ]
+   },
+   "properties": {
+    "name": "29 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982063",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903046",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87764122,
+     -23.77988825
+    ]
+   },
+   "properties": {
+    "name": "32 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189981974",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903047",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87782303,
+     -23.78037747
+    ]
+   },
+   "properties": {
+    "name": "31 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982059",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903048",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88012293,
+     -23.77984346
+    ]
+   },
+   "properties": {
+    "name": "10 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982248",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903049",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87885895,
+     -23.78035873
+    ]
+   },
+   "properties": {
+    "name": "21 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982102",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903050",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88004446,
+     -23.78033729
+    ]
+   },
+   "properties": {
+    "name": "9 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982156",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903052",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87844551,
+     -23.77987372
+    ]
+   },
+   "properties": {
+    "name": "24 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982016",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903068",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.88032203,
+     -23.77983985
+    ]
+   },
+   "properties": {
+    "name": "8 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982230",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903070",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87743528,
+     -23.77987528
+    ]
+   },
+   "properties": {
+    "name": "34 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189981961",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903086",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87845985,
+     -23.78036595
+    ]
+   },
+   "properties": {
+    "name": "25 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982085",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903088",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87824444,
+     -23.77987736
+    ]
+   },
+   "properties": {
+    "name": "26 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982000",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903089",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87980268,
+     -23.78034166
+    ]
+   },
+   "properties": {
+    "name": "11 UNYERRE CRESCENT KILGARIFF 873",
+    "locID": "LOC000189982141",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721903090",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87884501,
+     -23.77816776
+    ]
+   },
+   "properties": {
+    "name": "UNIT 1, 3 IRRARNTE STREET KILGARIFF 873",
+    "locID": "LOC000198698526",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721990459",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87884501,
+     -23.77816776
+    ]
+   },
+   "properties": {
+    "name": "UNIT 3, 3 IRRARNTE STREET KILGARIFF 873",
+    "locID": "LOC000198698640",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721990470",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87884501,
+     -23.77816776
+    ]
+   },
+   "properties": {
+    "name": "UNIT 4, 3 IRRARNTE STREET KILGARIFF 873",
+    "locID": "LOC000198698655",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721990485",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     133.87884501,
+     -23.77816776
+    ]
+   },
+   "properties": {
+    "name": "UNIT 2, 3 IRRARNTE STREET KILGARIFF 873",
+    "locID": "LOC000198698629",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_721990490",
+    "match": "exact"
    }
   }
  ]

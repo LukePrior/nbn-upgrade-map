@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-28T15:02:55.753412",
+ "generated": "2026-12-27T03:33:04.471917",
  "suburb": "TIVENDALE",
+ "matches_rechecked": "2026-12-27",
  "features": [
   {
    "type": "Feature",
@@ -374,7 +375,8 @@
     "locID": "LOC000165756036",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_718290368"
+    "gnaf_pid": "GANT_718290368",
+    "match": "exact"
    }
   },
   {
@@ -422,10 +424,11 @@
    },
    "properties": {
     "name": "15 FOWLESTONE ROAD TIVENDALE 822",
-    "locID": "LOC000118910282",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_718290460"
+    "gnaf_pid": "GANT_718290460",
+    "match": "building-entry"
    }
   },
   {
@@ -749,6 +752,24 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GANT_718290881"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     130.95955937,
+     -12.46991648
+    ]
+   },
+   "properties": {
+    "name": "15 TOFT ROAD TIVENDALE 822",
+    "locID": "LOC000196832632",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GANT_718589972",
+    "match": "exact"
    }
   },
   {
@@ -1493,10 +1514,11 @@
    },
    "properties": {
     "name": "APARTMENT 3, 15 FOWLESTONE ROAD TIVENDALE 822",
-    "locID": "LOC000118910282",
+    "locID": "LOC000155350614",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719600987"
+    "gnaf_pid": "GANT_719600987",
+    "match": "exact"
    }
   },
   {
@@ -1510,10 +1532,11 @@
    },
    "properties": {
     "name": "APARTMENT 4, 15 FOWLESTONE ROAD TIVENDALE 822",
-    "locID": "LOC000118910282",
+    "locID": "LOC000155350622",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719601069"
+    "gnaf_pid": "GANT_719601069",
+    "match": "exact"
    }
   },
   {
@@ -1530,7 +1553,8 @@
     "locID": "LOC000118910282",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719601243"
+    "gnaf_pid": "GANT_719601243",
+    "match": "exact"
    }
   },
   {
@@ -1544,10 +1568,11 @@
    },
    "properties": {
     "name": "APARTMENT 2, 15 FOWLESTONE ROAD TIVENDALE 822",
-    "locID": "LOC000118910282",
+    "locID": "LOC000155350605",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_719601512"
+    "gnaf_pid": "GANT_719601512",
+    "match": "exact"
    }
   },
   {
@@ -1561,10 +1586,11 @@
    },
    "properties": {
     "name": "APARTMENT 2, 4 WEDDING ROAD TIVENDALE 822",
-    "locID": "LOC000167874043",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720111437"
+    "gnaf_pid": "GANT_720111437",
+    "match": "nearby"
    }
   },
   {
@@ -1578,10 +1604,11 @@
    },
    "properties": {
     "name": "APARTMENT 1, 4 WEDDING ROAD TIVENDALE 822",
-    "locID": "LOC000167874043",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720111472"
+    "gnaf_pid": "GANT_720111472",
+    "match": "nearby"
    }
   },
   {
@@ -1595,10 +1622,11 @@
    },
    "properties": {
     "name": "4 WEDDING ROAD TIVENDALE 822",
-    "locID": "LOC000167874043",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720111548"
+    "gnaf_pid": "GANT_720111548",
+    "match": "building-entry"
    }
   },
   {
@@ -1612,10 +1640,11 @@
    },
    "properties": {
     "name": "UNIT 1, 7 COFFEY STREET TIVENDALE 822",
-    "locID": "LOC000165756036",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GANT_720589509"
+    "gnaf_pid": "GANT_720589509",
+    "match": "building"
    }
   }
  ]
