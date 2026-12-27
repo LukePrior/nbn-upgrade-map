@@ -1,28 +1,9 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-11-28T19:06:34.581528",
+ "generated": "2026-12-27T05:15:30.073580",
  "suburb": "BARRON",
+ "matches_rechecked": "2026-12-27",
  "features": [
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73183775,
-     -16.86507457
-    ]
-   },
-   "properties": {
-    "name": "LOT 2 CAPTAIN COOK HIGHWAY BARRON 4878",
-    "locID": "LOC000161271756",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD155390285",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
   {
    "type": "Feature",
    "geometry": {
@@ -54,30 +35,12 @@
    },
    "properties": {
     "name": "LOT 2 LOWER FRESHWATER ROAD BARRON 4878",
-    "locID": "LOC000032583906",
+    "locID": "LOC100078654034",
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158947600",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.72866531,
-     -16.86004613
-    ]
-   },
-   "properties": {
-    "name": "LOT 12 CAPTAIN COOK HIGHWAY BARRON 4878",
-    "locID": "LOC000152291779",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD161094248",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -91,10 +54,11 @@
    },
    "properties": {
     "name": "LOT 157 CAPTAIN COOK HIGHWAY BARRON 4878",
-    "locID": "LOC000106999810",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161094250"
+    "gnaf_pid": "GAQLD161094250",
+    "match": "unknown"
    }
   },
   {
@@ -108,11 +72,11 @@
    },
    "properties": {
     "name": "LOT 3 CAPTAIN COOK HIGHWAY BARRON 4878",
-    "locID": "LOC000059814284",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161094254",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -130,7 +94,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161094255",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -148,41 +113,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161094256",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.72436039,
-     -16.8679568
-    ]
-   },
-   "properties": {
-    "name": "LOT 152 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000194950396",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161195223"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.72209408,
-     -16.87594608
-    ]
-   },
-   "properties": {
-    "name": "LOT 161 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000188957124",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161195225"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -196,27 +128,11 @@
    },
    "properties": {
     "name": "LOT 1 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000149421427",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161195229"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.6883158,
-     -16.86801302
-    ]
-   },
-   "properties": {
-    "name": "LOT 34 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000185988926",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161195277"
+    "gnaf_pid": "GAQLD161195229",
+    "match": "unknown"
    }
   },
   {
@@ -230,31 +146,11 @@
    },
    "properties": {
     "name": "LOT 46 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000068817368",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD161195301",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.687149,
-     -16.86927812
-    ]
-   },
-   "properties": {
-    "name": "LOT 99 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000086000244",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161195306",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "gnaf_pid": "GAQLD161195301",
+    "match": "unknown"
    }
   },
   {
@@ -268,49 +164,11 @@
    },
    "properties": {
     "name": "LOT 1 LOWER FRESHWATER ROAD BARRON 4878",
-    "locID": "LOC000164468616",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161217726",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.70070793,
-     -16.86271083
-    ]
-   },
-   "properties": {
-    "name": "LOT 1 REDFORD ROAD BARRON 4878",
-    "locID": "LOC000020826541",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161711557",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.70216308,
-     -16.86304885
-    ]
-   },
-   "properties": {
-    "name": "LOT 5 REDFORD ROAD BARRON 4878",
-    "locID": "LOC000052466231",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161711561",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -324,13 +182,14 @@
    },
    "properties": {
     "name": "LOT 1 MELLER STREET BARRON 4878",
-    "locID": "LOC000109566597",
+    "locID": "LOC000108928285",
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD162049651",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -348,7 +207,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162093356",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -366,7 +226,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162093357",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -384,7 +245,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162093358",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -402,7 +264,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162371697",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -420,7 +283,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162371698",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -438,7 +302,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162371699",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -458,7 +323,8 @@
     "gnaf_pid": "GAQLD162371700",
     "tech_change_status": "Not Planned",
     "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -494,7 +360,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162371703",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -512,7 +379,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162372838",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -530,7 +398,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162372839",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -548,7 +417,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162375448",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -606,7 +476,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162735436",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -614,8 +485,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.69589356,
-     -16.86292055
+     145.69633547,
+     -16.86243872
     ]
    },
    "properties": {
@@ -624,7 +495,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162940449",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -632,17 +504,18 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.69589356,
-     -16.86292055
+     145.69633547,
+     -16.86243872
     ]
    },
    "properties": {
     "name": "1044 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000181869665",
+    "locID": "LOC000052364437",
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162940450",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -660,7 +533,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162940456",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -678,7 +552,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162940457",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -696,7 +571,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162941969",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -716,7 +592,8 @@
     "gnaf_pid": "GAQLD162947118",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -736,7 +613,8 @@
     "gnaf_pid": "GAQLD162947119",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -754,7 +632,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162947120",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -774,43 +653,8 @@
     "gnaf_pid": "GAQLD162947121",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.70746982,
-     -16.85565466
-    ]
-   },
-   "properties": {
-    "name": "LOT 13 DILLON ROAD BARRON 4878",
-    "locID": "LOC000129738743",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162953461",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.70874682,
-     -16.85595474
-    ]
-   },
-   "properties": {
-    "name": "LOT 1 DILLON ROAD BARRON 4878",
-    "locID": "LOC000129738743",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162953462",
-    "tech_change_status": "Not Planned"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -864,13 +708,11 @@
    },
    "properties": {
     "name": "UNIT 2, 2 MELLER STREET BARRON 4878",
-    "locID": "LOC000176961038",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719901048",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -884,13 +726,11 @@
    },
    "properties": {
     "name": "2 MELLER STREET BARRON 4878",
-    "locID": "LOC000176961038",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719943323",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -910,7 +750,8 @@
     "gnaf_pid": "GAQLD719961424",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -928,7 +769,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720370538",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -948,7 +790,8 @@
     "gnaf_pid": "GAQLD720372057",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -966,7 +809,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720374182",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1024,7 +868,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720375470",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1038,13 +883,11 @@
    },
    "properties": {
     "name": "4 STEWARTS ROAD BARRON 4878",
-    "locID": "LOC000071824454",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720728278",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -1058,13 +901,11 @@
    },
    "properties": {
     "name": "2 CAPTAIN COOK HIGHWAY BARRON 4878",
-    "locID": "LOC000161271756",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720729313",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -1078,13 +919,11 @@
    },
    "properties": {
     "name": "2 STEWARTS ROAD BARRON 4878",
-    "locID": "LOC000071824454",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720731034",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -1102,7 +941,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720731262",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1110,18 +950,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.69304022,
-     -16.86995175
+     145.69329742,
+     -16.87031112
     ]
    },
    "properties": {
     "name": "2 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC100077997604",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720737013",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -1138,7 +977,8 @@
     "locID": "LOC000149421427",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720737923"
+    "gnaf_pid": "GAQLD720737923",
+    "match": "exact"
    }
   },
   {
@@ -1152,11 +992,11 @@
    },
    "properties": {
     "name": "3 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000024392582",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720738055",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -1174,25 +1014,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720738980",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.69589356,
-     -16.86292055
-    ]
-   },
-   "properties": {
-    "name": "57 KAMERUNGA ROAD BARRON 4878",
-    "locID": "LOC000060489795",
-    "tech": "SATELLITE",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720739714",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1206,13 +1029,14 @@
    },
    "properties": {
     "name": "DUPLEX 1, 17 MELLER STREET BARRON 4878",
-    "locID": "LOC000107539347",
+    "locID": "LOC000173350756",
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD721262843",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1226,11 +1050,11 @@
    },
    "properties": {
     "name": "273R LOWER FRESHWATER ROAD BARRON 4878",
-    "locID": "LOC000187768491",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721263065",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -1244,13 +1068,14 @@
    },
    "properties": {
     "name": "DUPLEX 2, 17 MELLER STREET BARRON 4878",
-    "locID": "LOC000107539347",
+    "locID": "LOC000176961038",
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD721265050",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
