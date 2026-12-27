@@ -2,10 +2,11 @@ import copy
 import datetime
 
 import main
+import suburbs
 import test_nbn
 import testutils
 import update_breakdown
-from data import Address
+from data import Address, Suburb
 from nbn import CACHE, NBNApi
 
 
@@ -222,3 +223,26 @@ def test_non_fttp_address_still_fetched(monkeypatch):
     assert len(api_calls) == 1, "API should be called for non-FTTP addresses"
     assert result.tech == "FTTN"
     assert result.upgrade == "FTTP_SA"
+
+
+def test_select_suburb_unknown_does_not_fall_through(monkeypatch):
+    names = {"ACT": [Suburb(name="Acton", processed_date=None)]}
+    monkeypatch.setattr(main, "read_all_suburbs", lambda: names)
+    assert list(main.select_suburb("Nowhere", "ACT")) == []
+    assert list(main.select_suburb("Acton", "XX")) == []
+    assert list(main.select_suburb("acton", "act")) == [("ACTON", "ACT")]
+
+
+def test_select_suburb_same_processed_date(monkeypatch):
+    when = datetime.datetime(2025, 1, 1)
+    names = {"ACT": [Suburb(name="Acton", processed_date=when), Suburb(name="Barton", processed_date=when)]}
+    monkeypatch.setattr(main, "read_all_suburbs", lambda: names)
+    assert list(main.select_suburb(None, None)) == [("ACTON", "ACT"), ("BARTON", "ACT")]
+
+
+def test_technology_breakdown_skips_suburbs_without_results(monkeypatch):
+    names = {"ACT": [Suburb(name="Acton", processed_date=None), Suburb(name="Barton", processed_date=None)]}
+    acton = {"features": [{"properties": {"tech": "FTTP"}}]}
+    monkeypatch.setattr(suburbs, "read_all_suburbs", lambda: names)
+    monkeypatch.setattr(suburbs, "read_geojson_file", lambda suburb, state: acton if suburb == "Acton" else None)
+    assert suburbs.get_technology_breakdown()["TOTAL"]["total"] == 1
