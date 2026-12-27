@@ -189,12 +189,14 @@ def select_suburb(target_suburb: str, target_state: str) -> Generator[tuple[str,
     all_suburbs = read_all_suburbs()
     if target_suburb is not None and target_state is not None:
         logging.info("Selecting explicit %s, %s", target_suburb, target_state)
-        target_suburb = target_suburb.title()
         target_state = target_state.upper()
-        for suburb in all_suburbs[target_state]:
-            if suburb.name == target_suburb:
+        for suburb in all_suburbs.get(target_state, []):
+            if suburb.name.lower() == target_suburb.lower():
                 yield suburb.name.upper(), target_state
                 return
+        # don't go on to process every other suburb
+        logging.error("Suburb %s, %s not found", target_suburb, target_state)
+        return
 
     # 1. find suburbs that have not been processed
     logging.info("Checking for unprocessed suburbs...")
@@ -205,11 +207,14 @@ def select_suburb(target_suburb: str, target_state: str) -> Generator[tuple[str,
 
     # 3. find suburbs for reprocessing
     logging.info("Checking for all suburbs...")
-    by_date = {}
-    for state, suburb_list in all_suburbs.items():
-        by_date |= {s.processed_date: (s.name.upper(), state) for s in suburb_list if s.processed_date}
-    for processed_date in sorted(by_date):
-        yield by_date[processed_date]
+    by_date = sorted(
+        (suburb.processed_date, suburb.name.upper(), state)
+        for state, suburb_list in all_suburbs.items()
+        for suburb in suburb_list
+        if suburb.processed_date
+    )
+    for _, name, state in by_date:
+        yield name, state
 
 
 def is_not_found(err: Exception) -> bool:

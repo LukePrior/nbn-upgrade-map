@@ -292,3 +292,9 @@ def test_available_fields_constant():
 def test_default_fields_constant():
     """Test that DEFAULT_FIELDS maintains backward compatibility."""
     assert export_locids_csv.DEFAULT_FIELDS == ["loc_id", "latitude", "longitude"]
+
+
+def test_write_csv_bare_filename(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert export_locids_csv.write_csv("out.csv", [{"loc_id": "LOC1"}], ["loc_id"]) == 1
+    assert (tmp_path / "out.csv").exists()

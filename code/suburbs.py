@@ -175,11 +175,9 @@ def get_technology_breakdown() -> dict:
     """Calculate a state-by-state breakdown of technology used."""
     breakdown = {}
     for state, suburb_list in read_all_suburbs().items():
-        tally = Counter(
-            address["properties"]["tech"]
-            for suburb in suburb_list
-            for address in read_geojson_file(suburb.name, state)["features"]
-        )
+        # suburbs that have not been processed yet have no results file
+        results = (read_geojson_file(suburb.name, state) for suburb in suburb_list)
+        tally = Counter(address["properties"]["tech"] for result in results if result for address in result["features"])
         breakdown[state] = {
             "FTTN": tally.get("FTTN", 0),
             "FTTP": tally.get("FTTP", 0),
