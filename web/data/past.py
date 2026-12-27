@@ -18,7 +18,7 @@ from multiprocessing import Pool
 
 import numpy as np
 import orjson
-from colours import TECHS, classic, kind
+from colours import KINDS, TECHS, classic, kind
 
 USES = [0, 5, 6, 7, 10, 8, 11, 9]
 DAY0 = np.datetime64("2020-01-01")
@@ -66,6 +66,26 @@ def choose(days, have):
     return ok & ~dip, ok & dip
 
 
+def hide_blips(said, rows, use):
+    """Leaves out (as 0) what NBN said about a home in a check without a fibre upgrade, if the check before and the
+    next one both had it. NBN's records do this to whole suburbs at a time, as "Not Planned" or blank: Avalon Beach went
+    from 4,128 upgrades to 0 and back to 4,128 in March 2024. An upgrade still gone at the next check stays gone."""
+    kinds = np.array([-1] + [row(r, "2020-01-01") >> 16 for r in rows])
+    none = kinds >= KINDS.index("hfc")  # this and those after it: no upgrade listed
+    fibre = (kinds >= 0) & (kinds <= KINDS.index("planned"))
+    at = np.flatnonzero(use)
+    s = said[:, at]
+    gone, has, seen = none[s], fibre[s], s > 0
+    before = np.zeros_like(seen)  # did the last check that had this home say fibre?
+    after = np.zeros_like(seen)
+    for a, b, order in ((before, -1, range(1, len(at))), (after, 1, range(len(at) - 2, -1, -1))):
+        for j in order:
+            a[:, j] = np.where(seen[:, j + b], has[:, j + b], a[:, j + b])
+    out = said.copy()
+    out[:, at] = np.where(gone & before & after, 0, s)
+    return out
+
+
 def u(o, v):
     while v > 127:
         o.append(v & 127 | 128)
@@ -89,6 +109,7 @@ def work(key):
     said = said[np.fromfile(f"{DATA}/order/{key}.bin", np.uint32)]
     have = (said > 0).sum(0)
     use, partial = choose(days, have)
+    said = hide_blips(said, rows, use)
     at = np.flatnonzero(use)
     n = len(said)
     table, quarters = {}, {"": 0}
