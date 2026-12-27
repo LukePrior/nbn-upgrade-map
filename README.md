@@ -27,44 +27,11 @@ The results of these checks are stored in [GeoJSON](https://geojson.org/) files 
 
 ![GitHub Screenshot](resources/screenshot-2.png)
 
-To improve the user experience a simple site is available for viewing this data, the website uses Leaflet to display the selected data with colour coded markers and info popups containing additional information for each premise.
+The [website](https://nbn.lukeprior.com) shows this data on a map. [Its About page](https://nbn.lukeprior.com/about/) explains the colours, and [web/README.md](web/README.md) how it's built and updated.
 
 The updating of data is performed with a GitHub Actions workflow that accepts a target suburb and will automatically fetch and publish all the data.
 
 If you would like to see an additional suburb added please open an issue.
-
-## Map Legend
-
-The map uses colour-coded markers to indicate the NBN technology type and FTTP upgrade eligibility status for each address. The colours are determined by the following conditions (in order of priority):
-
-### FTTP Technologies (Green)
-- **🟢 FTTP (Dark Green)** - Address already has FTTP technology, or has been upgraded to FTTP (tech_change_status = "New Tech Connected")
-- **🟢 FTTP Upgrade (Medium Green)** - Address is eligible to order FTTP upgrade immediately
-  - Conditions: tech_change_status = "Eligible To Order" AND current tech = FTTN or FTTC
-- **🟢 FTTP Upgrade Soon (Light Green)** - Address will be eligible for FTTP upgrade soon
-  - Conditions:
-    - tech_change_status = "Build Finalised", "MDU Complex Eligible To Apply", or "MDU Complex Premises In Build" AND current tech = FTTN or FTTC, OR
-    - target_eligibility_quarter is less than 3 months from the data generation date AND current tech = FTTN or FTTC, OR
-    - Legacy records (pre-November 2023) with upgrade = "FTTP_NA"
-
-### Other Upgrade Technologies (Blue/Cyan)
-- **🔵 Other Upgrade (Blue)** - Address is eligible to order non-FTTP upgrade immediately
-  - Conditions: tech_change_status = "Eligible To Order" AND upgrade to non-FTTP technology
-- **🔵 Other Upgrade Soon (Cyan)** - Address will be eligible for non-FTTP upgrade soon
-  - Conditions: Similar to "FTTP Upgrade Soon" but for non-FTTP technologies
-
-### Current Technologies (No Upgrade Available)
-- **🟡 HFC (Yellow)** - Address currently has HFC (Hybrid Fibre Coaxial) technology
-- **🟠 FTTC (Orange)** - Address currently has FTTC (Fibre to the Curb) technology
-- **🔴 FTTN/FTTB (Red)** - Address currently has FTTN (Fibre to the Node) or FTTB (Fibre to the Building) technology
-  - **Note**: Addresses with FTTN or FTTB and a target_eligibility_quarter more than 3 months in the future will show as red until they are within 3 months of the target date
-- **🔴 FW/SAT (Dark Red)** - Address uses Fixed Wireless or Satellite technology
-- **⚫ Unknown (Gray)** - Technology information not available
-
-### Important Notes
-- The "red" colour for FTTN/FTTB addresses can be counter-intuitive: even if an address has a committed upgrade date in the future (e.g., mid next year), it will show as red until the target date is within 3 months
-- The colour coding prioritizes immediate eligibility over future commitments
-- For the most accurate information, check the popup details for each address which includes the tech_change_status and target_eligibility_quarter fields
 
 ## Running locally
 
@@ -86,4 +53,4 @@ The results will be saved in the corresponding state folder in results.
 
 To update the results/results.json file the results.py script can be run using `python code/results.py`
 
-To view the results you will need a geojson viewer such as [geojson.io](https://geojson.io/) or modify the index.html file to load local files instead of those hosted on this repo.
+To view the results you will need a geojson viewer such as [geojson.io](https://geojson.io/), or the steps in [web/README.md](web/README.md) to build the map from them.
