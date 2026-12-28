@@ -1,7 +1,7 @@
 name: Update the site
 # Rebuilds the map from the latest results and publishes it: after each run of the updater, or by hand. See web/README.md.
 on:
-  # Sent by the updater (auto.yml) after each run that saved results, and what the old site is published on too. "workflow_run"
+  # Sent by the updater (auto.yml) after each run that saved results. "workflow_run"
   # doesn't work here: GitHub never fires it for runs its own bot started, and the updater restarts itself that way.
   repository_dispatch:
     types: [static-deploy]
@@ -29,7 +29,6 @@ jobs:
     env:
       BUCKET: nbn-map-data
       SITE: ${{ vars.SITE_CHECK || 'https://nbn.lukeprior.com' }} # the Worker's own address, where each update is checked
-      PICTURES_AT: ${{ vars.PICTURES_AT }} # the beta's address while the old site is still at the real one; delete the variable at the switch
       FORCE: ${{ inputs.force && '1' || '' }}
     steps:
       - uses: actions/checkout@v5

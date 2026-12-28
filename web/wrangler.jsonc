@@ -1,12 +1,12 @@
 {
-  // The real site. Its address, nbn.lukeprior.com, is a route in front of the old Pages site: delete the route and the old site is back.
+  // The real site. Its address, nbn.lukeprior.com, is a route: delete the route and the site is gone.
   "name": "nbn-map-site",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
-  // Its own address, kept out of search engines. Every update is checked there, so that works before the switch and after going back to the old site.
+  // Its own address, kept out of search engines. Every update is checked there.
   "workers_dev": true,
   "preview_urls": false,
-  // The route isn't listed here on purpose: it's added and removed in Cloudflare's dashboard, so that publishing can't bring it back after it was deleted.
+  // The route is set in Cloudflare's dashboard, with a proxied AAAA record (100::) for the name.
   "r2_buckets": [{ "binding": "DATA", "bucket_name": "nbn-map-data" }],
   "ratelimits": [{ "name": "SEARCHES", "namespace_id": "4802", "simple": { "limit": 60, "period": 60 } }],
   // Keeps the Worker's own messages for a week (Observability in the dashboard), such as NBN refusing address lookups. Never a list of requests, or anything after a "?": that's where typed addresses are.

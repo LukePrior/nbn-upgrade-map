@@ -49,14 +49,11 @@ After that, a few of the browser tests run on what was just published. If a run 
 
 A data file never changes once it's published, so browsers keep it for good, and `npx wrangler rollback` takes the data back along with the pages. Replaced files are deleted after 30 days.
 
-**Going back:** first set `PUBLISH_SITE` to `false`, or the next run publishes again. Then either `npx wrangler rollback` for the version before, or, in Cloudflare's dashboard, delete the Worker route `nbn.lukeprior.com/*` to put the old site back. The old site has no page for links like `/nsw/marrickville/`, so those will be blank there.
+**Going back:** first set `PUBLISH_SITE` to `false`, or the next run publishes again. Then `npx wrangler rollback` for the version before.
 
-**The old site** (`site/`, on Cloudflare Pages) was replaced on 27 December 2026 by adding the route above to the Worker `nbn-map-site`. It's still at <https://nbn-map.pages.dev>, as a way back. `beta.nbn.lukeprior.com/*` goes to the same path on the real address with a Cloudflare redirect rule (302). To go back to the old site, turn that rule off first: the old site's notice links to the beta.
+**Its address:** the Worker route `nbn.lukeprior.com/*`, set in Cloudflare's dashboard. `beta.nbn.lukeprior.com/*` goes to the same path on the real address with a redirect rule (302), so old links to the beta still work.
 
-Once going back is off the table (about a month later):
-
-1. Take out the copying of `main.js` and `main.css` in `scripts/build.mjs`, and `code/sitemap.py` with its step in `auto.yml`. Keep the step that sends `static-deploy`: it starts `site.yml`.
-2. Only then delete `static.yml`, `site/` and the Pages project.
+**Careful with wrangler here:** run anything that creates or publishes something else from another folder. In `web/`, `wrangler pages project create` published the local copy to the live site.
 
 The street map's key (`?key=` in `src/engine/streets.js`) should only be allowed on `nbn.lukeprior.com`, `beta.nbn.lukeprior.com` and `nbn-map-site.lukeprior3.workers.dev`, in CARTO's Basemaps dashboard. Where it's refused, the map asks again without it.
 
