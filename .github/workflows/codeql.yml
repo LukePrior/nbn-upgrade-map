@@ -5,12 +5,12 @@ on:
     branches: [ "main" ]
     paths:
       - 'code/**'
-      - 'site/**'
+      - 'web/**'
   pull_request:
     branches: [ "main" ]
     paths:
       - 'code/**'
-      - 'site/**'
+      - 'web/**'
   schedule:
     - cron: '26 3 * * 6'
 

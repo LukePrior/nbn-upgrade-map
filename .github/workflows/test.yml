@@ -5,12 +5,10 @@ on:
     branches: [ "main" ]
     paths:
       - 'code/**'
-      - 'site/**'
   pull_request:
     branches: [ "main" ]
     paths:
       - 'code/**'
-      - 'site/**'
 
 jobs:
   build:

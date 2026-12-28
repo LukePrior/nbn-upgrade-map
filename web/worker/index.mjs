@@ -101,8 +101,8 @@ export default {
     const exists = async (path) =>
       (await env.ASSETS.fetch(new Request(url.origin + path, { method: "HEAD" }))).status === 200;
     const to = await redirect(url, exists, (key) => small(env, url, key));
-    // 301 tells search engines the page has moved for good. Browsers would keep that too, and be stuck if a suburb loses its page or the
-    // old site has to come back, so no-store. A suburb without a page may get one later: 302.
+    // 301 tells search engines the page has moved for good. Browsers would keep that too, and be stuck if a suburb loses its page,
+    // so no-store. A suburb without a page may get one later: 302.
     if (to)
       return done(
         new Response(null, {

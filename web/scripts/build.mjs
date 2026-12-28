@@ -13,8 +13,6 @@ fs.cpSync(path.join(process.env.NBN_DATA, "out/site"), "dist/data/v3", {
   recursive: true,
   mode: fs.constants.COPYFILE_FICLONE,
 });
-// People who opened the old site in the last few hours still have its page, which asks for these. Remove a month after the switch.
-for (const f of ["main.js", "main.css"]) fs.copyFileSync(`../site/${f}`, `dist/${f}`);
 
 // The map library is the biggest thing a visit waits for. Cloudflare compresses in a hurry, so it gets a copy that's a fifth smaller (worker/index.mjs sends it).
 const libraries = fs.readdirSync("dist/_astro").filter((f) => /^maplibre-gl\..*\.js$/.test(f));
