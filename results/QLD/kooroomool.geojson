@@ -1,28 +1,9 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-12-12T00:23:41.785319",
+ "generated": "2026-12-29T22:15:50.390997",
  "suburb": "KOOROOMOOL",
+ "matches_rechecked": "2026-12-29",
  "features": [
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.58769331,
-     -17.76721894
-    ]
-   },
-   "properties": {
-    "name": "LOT 1 TULLY GORGE ROAD KOOROOMOOL 4854",
-    "locID": "LOC100078644024",
-    "tech": "WIRELESS",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424997203",
-    "tech_change_status": "Not Planned",
-    "program_type": "Fixed Wireless and Satellite Upgrade Program",
-    "target_eligibility_quarter": "NA"
-   }
-  },
   {
    "type": "Feature",
    "geometry": {
@@ -38,7 +19,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425771804",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -52,11 +34,11 @@
    },
    "properties": {
     "name": "LOT 484 TULLY GORGE ROAD KOOROOMOOL 4854",
-    "locID": "LOC100072073470",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719443687",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   }
  ]
