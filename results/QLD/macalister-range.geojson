@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-12-12T19:51:24.941804",
+ "generated": "2026-12-30T13:32:29.853831",
  "suburb": "MACALISTER RANGE",
+ "matches_rechecked": "2026-12-30",
  "features": [
   {
    "type": "Feature",
@@ -18,26 +19,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155253065",
-    "tech_change_status": "Not Planned"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.64293532,
-     -16.72287635
-    ]
-   },
-   "properties": {
-    "name": "LOT 1 CAPTAIN COOK HIGHWAY MACALISTER RANGE 4871",
-    "locID": "LOC000108111760",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161094316",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -51,11 +34,11 @@
    },
    "properties": {
     "name": "LOT 20 CAPTAIN COOK HIGHWAY MACALISTER RANGE 4871",
-    "locID": "LOC000103050498",
-    "tech": "SATELLITE",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161094317",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   }
  ]
