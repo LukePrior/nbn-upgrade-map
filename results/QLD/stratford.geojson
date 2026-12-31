@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-12-13T09:18:17.975476",
+ "generated": "2026-12-31T04:39:49.072664",
  "suburb": "STRATFORD",
+ "matches_rechecked": "2026-12-31",
  "features": [
   {
    "type": "Feature",
@@ -14,12 +15,11 @@
    },
    "properties": {
     "name": "89 AEROGLEN DRIVE STRATFORD 4870",
-    "locID": "LOC000048023846",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD154922092",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -212,9 +212,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD154922682",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -310,7 +310,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD154922688",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -670,12 +671,11 @@
    },
    "properties": {
     "name": "LOT 1 TULLY STREET STRATFORD 4870",
-    "locID": "LOC000062669129",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155843199",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -694,7 +694,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155843203",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -732,7 +733,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD155843207",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -784,12 +786,11 @@
    },
    "properties": {
     "name": "6 WILUNGA STREET STRATFORD 4870",
-    "locID": "LOC000090018949",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155843213",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -867,27 +868,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155844741",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.72621109,
-     -16.87950388
-    ]
-   },
-   "properties": {
-    "name": "LOT 492 ALAMEIN STREET STRATFORD 4870",
-    "locID": "LOC000191420535",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD155845000",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -983,25 +965,6 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155846054",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.72658817,
-     -16.8768516
-    ]
-   },
-   "properties": {
-    "name": "12 ALAMEIN STREET STRATFORD 4870",
-    "locID": "LOC000041966015",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155846061",
     "program_type": "On-Demand N2P SDU/MDU Simple",
     "target_eligibility_quarter": "NA"
    }
@@ -1310,12 +1273,12 @@
    },
    "properties": {
     "name": "3-9 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000096618434",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD155849877",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -1812,13 +1775,11 @@
    },
    "properties": {
     "name": "1 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000162361935",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155854621",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -1856,7 +1817,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155855560",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1913,9 +1875,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155856612",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2083,31 +2045,12 @@
    },
    "properties": {
     "name": "42 MASON STREET STRATFORD 4870",
-    "locID": "LOC000083970747",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155861036",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.7319241,
-     -16.87525754
-    ]
-   },
-   "properties": {
-    "name": "LOT 573 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000032632431",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155866477",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -2160,13 +2103,11 @@
    },
    "properties": {
     "name": "3 HOLMES STREET STRATFORD 4870",
-    "locID": "LOC000116153410",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD156055110",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -2185,7 +2126,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD156055184",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2375,13 +2317,13 @@
    },
    "properties": {
     "name": "30 ALAMEIN STREET STRATFORD 4870",
-    "locID": "LOC000067972823",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157132938",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -2536,7 +2478,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157143418",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2575,7 +2518,8 @@
     "gnaf_pid": "GAQLD157143423",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2594,7 +2538,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157143425",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2783,12 +2728,12 @@
    },
    "properties": {
     "name": "6-10 HOLMES STREET STRATFORD 4870",
-    "locID": "LOC000074358285",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157157956",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -2841,11 +2786,11 @@
    },
    "properties": {
     "name": "1-3 INDUSTRIAL AVENUE STRATFORD 4870",
-    "locID": "LOC000139293433",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157157959",
-    "tech_change_status": "Not Planned"
+    "match": "building-entry"
    }
   },
   {
@@ -2879,12 +2824,12 @@
    },
    "properties": {
     "name": "15 JOHNSTON STREET STRATFORD 4870",
-    "locID": "LOC000166215484",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157157967",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -2903,7 +2848,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157157968",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -2934,12 +2880,12 @@
    },
    "properties": {
     "name": "21 JOHNSTON STREET STRATFORD 4870",
-    "locID": "LOC000047470985",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157157971",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -3116,7 +3062,8 @@
     "gnaf_pid": "GAQLD157161654",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3130,13 +3077,13 @@
    },
    "properties": {
     "name": "103 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000039419406",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157161655",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -3306,12 +3253,12 @@
    },
    "properties": {
     "name": "21 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000072759056",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157164967",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -3325,13 +3272,11 @@
    },
    "properties": {
     "name": "25 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000184345254",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157164969",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -3402,12 +3347,12 @@
    },
    "properties": {
     "name": "31 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000039903646",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157164973",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -3504,9 +3449,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157164979",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3540,12 +3485,11 @@
    },
    "properties": {
     "name": "41 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000068868365",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157164981",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -4005,13 +3949,11 @@
    },
    "properties": {
     "name": "20 AVON STREET STRATFORD 4870",
-    "locID": "LOC000028545811",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157172287",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -4025,12 +3967,12 @@
    },
    "properties": {
     "name": "21 AVON STREET STRATFORD 4870",
-    "locID": "LOC000101463440",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157172288",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -4115,18 +4057,18 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.72716007,
-     -16.87637369
+     145.72713465,
+     -16.87631388
     ]
    },
    "properties": {
     "name": "63-65 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000044801817",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157175622",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -4146,7 +4088,8 @@
     "gnaf_pid": "GAQLD157175623",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4242,7 +4185,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157175639",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -4607,7 +4551,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157179443",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4646,7 +4591,8 @@
     "gnaf_pid": "GAQLD157179445",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4698,13 +4644,11 @@
    },
    "properties": {
     "name": "9 INDUSTRIAL AVENUE STRATFORD 4870",
-    "locID": "LOC000093006009",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157179449",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -4757,12 +4701,11 @@
    },
    "properties": {
     "name": "15 MASON STREET STRATFORD 4870",
-    "locID": "LOC000043830818",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157182623",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -5205,12 +5148,12 @@
    },
    "properties": {
     "name": "28 MAGAZINE STREET STRATFORD 4870",
-    "locID": "LOC000016666270",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157186201",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -5237,8 +5180,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.73151142,
-     -16.87706412
+     145.73149571,
+     -16.87719606
     ]
    },
    "properties": {
@@ -5396,12 +5339,12 @@
    },
    "properties": {
     "name": "17-19 MARETT STREET STRATFORD 4870",
-    "locID": "LOC000076102198",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157186223",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -5434,13 +5377,13 @@
    },
    "properties": {
     "name": "2 MARETT STREET STRATFORD 4870",
-    "locID": "LOC000061605424",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157186225",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -5454,13 +5397,11 @@
    },
    "properties": {
     "name": "20 MARETT STREET STRATFORD 4870",
-    "locID": "LOC000083953669",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157186226",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -5474,12 +5415,11 @@
    },
    "properties": {
     "name": "3 MARETT STREET STRATFORD 4870",
-    "locID": "LOC000003393785",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157186227",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -5939,12 +5879,12 @@
    },
    "properties": {
     "name": "9 ALAMEIN STREET STRATFORD 4870",
-    "locID": "LOC000050265081",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157189636",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -5997,12 +5937,12 @@
    },
    "properties": {
     "name": "7 CLACHERTY STREET STRATFORD 4870",
-    "locID": "LOC000099540888",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157189958",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -6194,9 +6134,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157190047",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6214,7 +6154,8 @@
     "tech": "FTTN",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157190048",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -6350,7 +6291,8 @@
     "gnaf_pid": "GAQLD157190070",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6364,13 +6306,14 @@
    },
    "properties": {
     "name": "UNIT 16, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000106761188",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157190071",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6519,10 +6462,11 @@
    },
    "properties": {
     "name": "1 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000174067638",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157193726"
+    "gnaf_pid": "GAQLD157193726",
+    "match": "unknown"
    }
   },
   {
@@ -6542,7 +6486,8 @@
     "gnaf_pid": "GAQLD157193727",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6556,12 +6501,14 @@
    },
    "properties": {
     "name": "UNIT 11, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106904463",
+    "locID": "LOC000106856726",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157193728",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "MDU Complex Premises In Build",
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6575,13 +6522,14 @@
    },
    "properties": {
     "name": "UNIT 12, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000106585413",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157193729",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6601,7 +6549,8 @@
     "gnaf_pid": "GAQLD157193730",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6615,13 +6564,14 @@
    },
    "properties": {
     "name": "UNIT 14, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000106697637",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157193731",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6952,7 +6902,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157196916",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7045,12 +6996,11 @@
    },
    "properties": {
     "name": "3 FITCH COURT STRATFORD 4870",
-    "locID": "LOC000013368757",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157196926",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -7102,13 +7052,14 @@
    },
    "properties": {
     "name": "UNIT 2, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000106822474",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157203601",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7122,13 +7073,14 @@
    },
    "properties": {
     "name": "UNIT 3, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000106844112",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157203602",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7142,12 +7094,14 @@
    },
    "properties": {
     "name": "UNIT 4, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106904463",
+    "locID": "LOC000106751083",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157203603",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "MDU Complex Premises In Build",
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7161,13 +7115,13 @@
    },
    "properties": {
     "name": "UNIT 6, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000106844964",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157203604",
-    "tech_change_status": "MDU Complex Premises In Build",
+    "tech_change_status": "MDU Complex Eligible To Apply",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "exact"
    }
   },
   {
@@ -7181,13 +7135,13 @@
    },
    "properties": {
     "name": "UNIT 8, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000106738924",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157203605",
-    "tech_change_status": "MDU Complex Premises In Build",
+    "tech_change_status": "MDU Complex Eligible To Apply",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "exact"
    }
   },
   {
@@ -7206,7 +7160,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157203606",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7220,13 +7175,11 @@
    },
    "properties": {
     "name": "11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157203607",
-    "tech_change_status": "MDU Complex Premises In Build",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -7361,7 +7314,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157203628",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7375,12 +7329,12 @@
    },
    "properties": {
     "name": "39 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000145809997",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD157203632",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -7497,7 +7451,8 @@
     "gnaf_pid": "GAQLD157207608",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7535,7 +7490,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD157207610",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7670,7 +7626,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158669899",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7684,12 +7641,11 @@
    },
    "properties": {
     "name": "37 DALZIEL STREET STRATFORD 4870",
-    "locID": "LOC000073481489",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158669900",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -7708,7 +7664,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158671675",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7728,7 +7685,8 @@
     "gnaf_pid": "GAQLD158672512",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7742,12 +7700,13 @@
    },
    "properties": {
     "name": "UNIT 1, 3-9 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000097081968",
+    "locID": "LOC000096666999",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158674602",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7766,7 +7725,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158675374",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7785,7 +7745,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158675375",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7804,7 +7765,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158675376",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7823,7 +7785,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158675377",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7882,7 +7845,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158677204",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7901,7 +7865,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158678657",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7939,7 +7904,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158681593",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -7978,7 +7944,8 @@
     "gnaf_pid": "GAQLD158681595",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7992,12 +7959,11 @@
    },
    "properties": {
     "name": "16 TULLY STREET STRATFORD 4870",
-    "locID": "LOC000062669129",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158681596",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -8011,12 +7977,13 @@
    },
    "properties": {
     "name": "UNIT 2, 28 MAGAZINE STREET STRATFORD 4870",
-    "locID": "LOC000016666270",
+    "locID": "LOC000016604449",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158681598",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8035,7 +8002,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158682244",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8054,7 +8022,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158682245",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8073,7 +8042,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158682246",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8112,7 +8082,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158682252",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8189,7 +8160,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158686616",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8227,7 +8199,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158687492",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8266,7 +8239,8 @@
     "gnaf_pid": "GAQLD158690059",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8318,12 +8292,13 @@
    },
    "properties": {
     "name": "UNIT 4, 28 MAGAZINE STREET STRATFORD 4870",
-    "locID": "LOC000016666270",
+    "locID": "LOC000016664651",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158691301",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8342,7 +8317,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158691302",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8361,7 +8337,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158691304",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8395,13 +8372,12 @@
    },
    "properties": {
     "name": "UNIT 1, 29 CLACHERTY STREET STRATFORD 4870",
-    "locID": "LOC000086829446",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158693849",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -8420,7 +8396,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158693877",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8459,7 +8436,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158693884",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8478,7 +8456,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158693891",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8556,7 +8535,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158698424",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8575,7 +8555,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158699618",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8633,7 +8614,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158706150",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8652,7 +8634,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158706254",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8691,7 +8674,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158706272",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8710,7 +8694,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158706273",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8729,7 +8714,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158706274",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8748,7 +8734,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158706275",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8826,7 +8813,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158707204",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8845,7 +8833,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710788",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8864,7 +8853,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710789",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8878,12 +8868,13 @@
    },
    "properties": {
     "name": "UNIT 4, 3-9 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000096618434",
+    "locID": "LOC000097168599",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710790",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8902,7 +8893,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710791",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8921,7 +8913,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710792",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8940,7 +8933,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710793",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8959,7 +8953,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710794",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8978,7 +8973,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710795",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -8997,7 +8993,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710796",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9016,7 +9013,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710797",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9035,7 +9033,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710798",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9054,7 +9053,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710830",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9068,13 +9068,12 @@
    },
    "properties": {
     "name": "UNIT 2, 29 CLACHERTY STREET STRATFORD 4870",
-    "locID": "LOC000086829446",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158710838",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -9093,7 +9092,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710840",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9112,7 +9112,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158710844",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9131,7 +9132,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158710926",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9151,7 +9153,8 @@
     "gnaf_pid": "GAQLD158711781",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9189,7 +9192,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD158714655",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9208,7 +9212,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD158725785",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9222,12 +9227,13 @@
    },
    "properties": {
     "name": "UNIT 1, 21 JOHNSTON STREET STRATFORD 4870",
-    "locID": "LOC000047315046",
+    "locID": "LOC000047448735",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160554041",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9246,7 +9252,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160554050",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9265,7 +9272,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160554051",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9284,7 +9292,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160554052",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9303,7 +9312,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160554053",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9322,7 +9332,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160554054",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9341,7 +9352,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160559448",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9360,7 +9372,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160559449",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9379,7 +9392,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160559450",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9398,7 +9412,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160559451",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9417,7 +9432,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160559460",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9436,7 +9452,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160559461",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9489,12 +9506,12 @@
    },
    "properties": {
     "name": "SHOP 7, 9 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000166215373",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160577585",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -9508,12 +9525,12 @@
    },
    "properties": {
     "name": "SHOP 8, 9 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000166215373",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160577586",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -9527,12 +9544,12 @@
    },
    "properties": {
     "name": "SHOP 9, 9 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000084854047",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160577587",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -9546,12 +9563,12 @@
    },
    "properties": {
     "name": "SHOP 10, 9 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000166215373",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160577588",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -9585,13 +9602,13 @@
    },
    "properties": {
     "name": "UNIT 1, 101 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000106773766",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160578843",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -9631,7 +9648,8 @@
     "gnaf_pid": "GAQLD160588067",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9645,12 +9663,13 @@
    },
    "properties": {
     "name": "UNIT 1, 17-19 MARETT STREET STRATFORD 4870",
-    "locID": "LOC000076274768",
+    "locID": "LOC000076342758",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588083",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9669,7 +9688,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588084",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9688,7 +9708,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588085",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9702,12 +9723,13 @@
    },
    "properties": {
     "name": "UNIT 4, 17-19 MARETT STREET STRATFORD 4870",
-    "locID": "LOC000076102198",
+    "locID": "LOC000076000086",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588086",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9726,7 +9748,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588087",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9745,7 +9768,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588088",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9764,7 +9788,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588089",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9783,7 +9808,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588090",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9797,12 +9823,13 @@
    },
    "properties": {
     "name": "UNIT 9, 17-19 MARETT STREET STRATFORD 4870",
-    "locID": "LOC000076102198",
+    "locID": "LOC000076656644",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588091",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9821,7 +9848,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588092",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9840,7 +9868,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588093",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9859,7 +9888,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160588094",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9878,7 +9908,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160590876",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9897,7 +9928,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160590877",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9916,7 +9948,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160592632",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9935,7 +9968,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160592633",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -9987,13 +10021,11 @@
    },
    "properties": {
     "name": "1 STRATFORD CHASE STRATFORD 4870",
-    "locID": "LOC000081867773",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160593513",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -10012,7 +10044,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160595518",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10031,7 +10064,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160595519",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10127,7 +10161,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160606484",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10146,7 +10181,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160606485",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10165,7 +10201,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160606486",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10184,7 +10221,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160606487",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10203,7 +10241,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160606488",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10217,12 +10256,12 @@
    },
    "properties": {
     "name": "SHOP 6, 9 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000166215373",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160606489",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -10241,7 +10280,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160609595",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10260,7 +10300,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160609596",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10298,7 +10339,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160699948",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10317,7 +10359,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160699949",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10355,7 +10398,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160699951",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10374,7 +10418,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160699952",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10393,7 +10438,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160699953",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10412,7 +10458,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160707555",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10426,12 +10473,12 @@
    },
    "properties": {
     "name": "14 HOLMES STREET STRATFORD 4870",
-    "locID": "LOC000024875446",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160729099",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -10489,7 +10536,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD160952349",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10684,7 +10732,8 @@
     "gnaf_pid": "GAQLD161024385",
     "tech_change_status": "MDU Complex Premises In Build",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10703,7 +10752,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD161024388",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10717,13 +10767,13 @@
    },
    "properties": {
     "name": "UNIT 7, 11-19 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000106630093",
+    "locID": "LOC000107026095",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD161024390",
-    "tech_change_status": "MDU Complex Premises In Build",
+    "tech_change_status": "MDU Complex Eligible To Apply",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "exact"
    }
   },
   {
@@ -10737,12 +10787,11 @@
    },
    "properties": {
     "name": "LOT 434 MAGAZINE STREET STRATFORD 4870",
-    "locID": "LOC000166158923",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161221466",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -10756,12 +10805,11 @@
    },
    "properties": {
     "name": "LOT 493 MAGAZINE STREET STRATFORD 4870",
-    "locID": "LOC000166158923",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161221467",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -10780,46 +10828,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161336018",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73388389,
-     -16.87708703
-    ]
-   },
-   "properties": {
-    "name": "LOT 4 TULLY STREET STRATFORD 4870",
-    "locID": "LOC000041797048",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161336020",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.73353688,
-     -16.87839567
-    ]
-   },
-   "properties": {
-    "name": "LOT 5 TULLY STREET STRATFORD 4870",
-    "locID": "LOC000066161906",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD161336021",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10838,7 +10848,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD161660070",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10852,12 +10863,13 @@
    },
    "properties": {
     "name": "UNIT 6, 63-65 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000044801817",
+    "locID": "LOC000044598563",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD161660071",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10891,12 +10903,11 @@
    },
    "properties": {
     "name": "UNIT 1, 3 HOLMES STREET STRATFORD 4870",
-    "locID": "LOC000074548180",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161956593",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -10915,7 +10926,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161959110",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10972,7 +10984,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161977853",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11145,26 +11158,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162038332",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     145.74343303,
-     -16.87716756
-    ]
-   },
-   "properties": {
-    "name": "LOT 2 JOHNSTON STREET STRATFORD 4870",
-    "locID": "LOC000047470985",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD162039818",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11282,7 +11277,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162312949",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11290,18 +11286,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     145.73048022,
-     -16.87565334
+     145.73046218,
+     -16.87571445
     ]
    },
    "properties": {
     "name": "33-35 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000028614944",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162353612",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -11315,13 +11310,11 @@
    },
    "properties": {
     "name": "37A KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000064051991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162353613",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11335,12 +11328,12 @@
    },
    "properties": {
     "name": "UNIT 1, 32 BEHAN STREET STRATFORD 4870",
-    "locID": "LOC000026568060",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162613444",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -11354,12 +11347,12 @@
    },
    "properties": {
     "name": "UNIT 2, 32 BEHAN STREET STRATFORD 4870",
-    "locID": "LOC000026568060",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162613445",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -11411,12 +11404,11 @@
    },
    "properties": {
     "name": "40 DALZIEL STREET STRATFORD 4870",
-    "locID": "LOC000070718269",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162952986",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11435,7 +11427,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162952987",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11454,7 +11447,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162955940",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11473,7 +11467,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162955941",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11491,9 +11486,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162955942",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11553,7 +11548,8 @@
     "gnaf_pid": "GAQLD162956394",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11611,7 +11607,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD162956907",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -11808,7 +11805,8 @@
     "gnaf_pid": "GAQLD162959124",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11822,13 +11820,11 @@
    },
    "properties": {
     "name": "6 MASON STREET STRATFORD 4870",
-    "locID": "LOC000129767201",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162959125",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -12056,10 +12052,11 @@
    },
    "properties": {
     "name": "35 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000174067638",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162965371"
+    "gnaf_pid": "GAQLD162965371",
+    "match": "building"
    }
   },
   {
@@ -12078,7 +12075,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162969128",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12111,12 +12109,12 @@
    },
    "properties": {
     "name": "UNIT 3, 1-3 INDUSTRIAL AVENUE STRATFORD 4870",
-    "locID": "LOC000084307694",
-    "tech": "FTTP",
+    "locID": "LOC000139293433",
+    "tech": "FTTN",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162969130",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -12130,13 +12128,13 @@
    },
    "properties": {
     "name": "UNIT 1, 5 TULLY STREET STRATFORD 4870",
-    "locID": "LOC000066161906",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163193406",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -12368,7 +12366,8 @@
     "gnaf_pid": "GAQLD424984429",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12460,12 +12459,13 @@
    },
    "properties": {
     "name": "UNIT 3, 39 STRATFORD PARADE STRATFORD 4870",
-    "locID": "LOC000145809997",
+    "locID": "LOC000145809984",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425351539",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -12484,7 +12484,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425351540",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -12692,13 +12693,11 @@
    },
    "properties": {
     "name": "1-3 RINKS CLOSE STRATFORD 4870",
-    "locID": "LOC000062926634",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719128462",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -12712,13 +12711,11 @@
    },
    "properties": {
     "name": "LOT 1 RINKS CLOSE STRATFORD 4870",
-    "locID": "LOC000062926634",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719131137",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -12736,9 +12733,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719141030",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12777,7 +12774,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719542424",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12797,7 +12795,8 @@
     "gnaf_pid": "GAQLD719545852",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12831,13 +12830,13 @@
    },
    "properties": {
     "name": "UNIT B, 6 DIAMOND CLOSE STRATFORD 4870",
-    "locID": "LOC000129776188",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720035811",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -12851,13 +12850,13 @@
    },
    "properties": {
     "name": "UNIT A, 6 DIAMOND CLOSE STRATFORD 4870",
-    "locID": "LOC000129776188",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720039338",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -12877,7 +12876,8 @@
     "gnaf_pid": "GAQLD720040698",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12891,13 +12891,13 @@
    },
    "properties": {
     "name": "DUPLEX 2, 6 DIAMOND CLOSE STRATFORD 4870",
-    "locID": "LOC000129776188",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720042271",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -12911,13 +12911,12 @@
    },
    "properties": {
     "name": "UNIT 1, 18 MAGAZINE STREET STRATFORD 4870",
-    "locID": "LOC000060599477",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720043303",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -12931,13 +12930,13 @@
    },
    "properties": {
     "name": "DUPLEX 1, 6 DIAMOND CLOSE STRATFORD 4870",
-    "locID": "LOC000129776188",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD720044719",
     "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -12951,13 +12950,12 @@
    },
    "properties": {
     "name": "UNIT 2, 18 MAGAZINE STREET STRATFORD 4870",
-    "locID": "LOC000060599477",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720044731",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building"
    }
   },
   {
@@ -12971,13 +12969,11 @@
    },
    "properties": {
     "name": "SHOP 3, 1 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000162361935",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720045240",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -13015,7 +13011,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720311576",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13088,12 +13085,11 @@
    },
    "properties": {
     "name": "LOT 41 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000068868365",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720595410",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -13113,7 +13109,8 @@
     "gnaf_pid": "GAQLD720730095",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13152,7 +13149,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720739089",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13166,12 +13164,13 @@
    },
    "properties": {
     "name": "2 BELLEVILLE STREET STRATFORD 4870",
-    "locID": "LOC000068377057",
+    "locID": "LOC000108921427",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720866513",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13224,13 +13223,11 @@
    },
    "properties": {
     "name": "2 HARDWICK STREET STRATFORD 4870",
-    "locID": "LOC000080493746",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721146730",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -13244,13 +13241,11 @@
    },
    "properties": {
     "name": "7 HARDWICK STREET STRATFORD 4870",
-    "locID": "LOC000129773241",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721150446",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -13264,13 +13259,11 @@
    },
    "properties": {
     "name": "69 KAMERUNGA ROAD STRATFORD 4870",
-    "locID": "LOC000191492092",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721306928",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -13289,7 +13282,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721309667",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13309,7 +13303,8 @@
     "gnaf_pid": "GAQLD721310498",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13404,7 +13399,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD721629161",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13424,7 +13420,8 @@
     "gnaf_pid": "GAQLD721630374",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13444,7 +13441,8 @@
     "gnaf_pid": "GAQLD721630647",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
