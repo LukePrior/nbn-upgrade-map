@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-12-14T20:22:05.224267",
+ "generated": "2027-01-01T11:07:34.824508",
  "suburb": "GUILDFORD",
+ "matches_rechecked": "2027-01-01",
  "features": [
   {
    "type": "Feature",
@@ -59,7 +60,8 @@
     "gnaf_pid": "GAWA_146674502",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -115,9 +117,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146674505",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -131,12 +133,12 @@
    },
    "properties": {
     "name": "31 MARKET STREET GUILDFORD 6055",
-    "locID": "LOC000012955810",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_146674506",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -156,7 +158,8 @@
     "gnaf_pid": "GAWA_146674531",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -195,7 +198,8 @@
     "gnaf_pid": "GAWA_146674534",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -252,7 +256,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_146675240",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -271,7 +276,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_146675241",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -388,7 +394,8 @@
     "gnaf_pid": "GAWA_146675755",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -408,7 +415,8 @@
     "gnaf_pid": "GAWA_146675756",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -442,12 +450,11 @@
    },
    "properties": {
     "name": "177 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000168938647",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146675758",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -486,7 +493,8 @@
     "gnaf_pid": "GAWA_146675762",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -525,7 +533,8 @@
     "gnaf_pid": "GAWA_146675766",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -545,7 +554,8 @@
     "gnaf_pid": "GAWA_146675767",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -564,7 +574,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146675964",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -584,7 +595,8 @@
     "gnaf_pid": "GAWA_146676704",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -611,6 +623,27 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     115.97651629,
+     -31.90187747
+    ]
+   },
+   "properties": {
+    "name": "35 HELENA STREET GUILDFORD 6055",
+    "locID": "LOC000132052610",
+    "tech": "FTTP",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GAWA_146678066",
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      115.96795,
      -31.9007
     ]
@@ -623,7 +656,8 @@
     "gnaf_pid": "GAWA_146678801",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -662,7 +696,8 @@
     "gnaf_pid": "GAWA_146678804",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -682,7 +717,8 @@
     "gnaf_pid": "GAWA_146678805",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -702,7 +738,8 @@
     "gnaf_pid": "GAWA_146678806",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -781,7 +818,8 @@
     "gnaf_pid": "GAWA_146678936",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -879,7 +917,8 @@
     "gnaf_pid": "GAWA_146679590",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -918,7 +957,8 @@
     "gnaf_pid": "GAWA_146680053",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1132,7 +1172,8 @@
     "gnaf_pid": "GAWA_146683692",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1172,7 +1213,8 @@
     "gnaf_pid": "GAWA_146683694",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1230,7 +1272,8 @@
     "gnaf_pid": "GAWA_146683699",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1288,7 +1331,8 @@
     "gnaf_pid": "GAWA_146684901",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1308,7 +1352,8 @@
     "gnaf_pid": "GAWA_146684903",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1328,7 +1373,8 @@
     "gnaf_pid": "GAWA_146684904",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1425,7 +1471,8 @@
     "gnaf_pid": "GAWA_146687570",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1479,12 +1526,12 @@
    "properties": {
     "name": "62 EAST STREET GUILDFORD 6055",
     "locID": "LOC000014446794",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146687934",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1543,7 +1590,8 @@
     "gnaf_pid": "GAWA_146690117",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1601,7 +1649,8 @@
     "gnaf_pid": "GAWA_146690121",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1681,7 +1730,8 @@
     "gnaf_pid": "GAWA_146693713",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1837,7 +1887,8 @@
     "gnaf_pid": "GAWA_146693722",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1876,7 +1927,8 @@
     "gnaf_pid": "GAWA_146694240",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1896,7 +1948,8 @@
     "gnaf_pid": "GAWA_146694241",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1974,7 +2027,8 @@
     "gnaf_pid": "GAWA_146694992",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1993,7 +2047,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146695713",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2013,7 +2068,8 @@
     "gnaf_pid": "GAWA_146695717",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2052,7 +2108,8 @@
     "gnaf_pid": "GAWA_146695719",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2131,7 +2188,8 @@
     "gnaf_pid": "GAWA_146696660",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2170,7 +2228,8 @@
     "gnaf_pid": "GAWA_146696662",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2190,7 +2249,8 @@
     "gnaf_pid": "GAWA_146696663",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2210,7 +2270,8 @@
     "gnaf_pid": "GAWA_146696669",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2326,7 +2387,8 @@
     "gnaf_pid": "GAWA_146697611",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2346,7 +2408,8 @@
     "gnaf_pid": "GAWA_146697612",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2445,7 +2508,8 @@
     "gnaf_pid": "GAWA_146700346",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2582,7 +2646,8 @@
     "gnaf_pid": "GAWA_146824986",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2602,7 +2667,8 @@
     "gnaf_pid": "GAWA_146828115",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2622,7 +2688,8 @@
     "gnaf_pid": "GAWA_146828116",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2661,7 +2728,8 @@
     "gnaf_pid": "GAWA_146828124",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2681,7 +2749,8 @@
     "gnaf_pid": "GAWA_146828686",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2721,7 +2790,8 @@
     "gnaf_pid": "GAWA_146828690",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2760,7 +2830,8 @@
     "gnaf_pid": "GAWA_146829410",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2780,7 +2851,8 @@
     "gnaf_pid": "GAWA_146829654",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2800,7 +2872,8 @@
     "gnaf_pid": "GAWA_146829655",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -2858,7 +2931,8 @@
     "gnaf_pid": "GAWA_146829696",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3016,7 +3090,8 @@
     "gnaf_pid": "GAWA_146830846",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3036,7 +3111,8 @@
     "gnaf_pid": "GAWA_146830847",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3095,7 +3171,8 @@
     "gnaf_pid": "GAWA_146830850",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3115,7 +3192,8 @@
     "gnaf_pid": "GAWA_146830851",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3149,13 +3227,11 @@
    },
    "properties": {
     "name": "2 BERTIE STREET GUILDFORD 6055",
-    "locID": "LOC000085145541",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146830853",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -3271,7 +3347,8 @@
     "gnaf_pid": "GAWA_146835671",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3310,7 +3387,8 @@
     "gnaf_pid": "GAWA_146835673",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3408,7 +3486,8 @@
     "gnaf_pid": "GAWA_146873815",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3428,7 +3507,8 @@
     "gnaf_pid": "GAWA_146873816",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3506,7 +3586,8 @@
     "gnaf_pid": "GAWA_146873821",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3563,7 +3644,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146873825",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3621,7 +3703,8 @@
     "gnaf_pid": "GAWA_146873831",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3737,7 +3820,8 @@
     "gnaf_pid": "GAWA_146874432",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3757,7 +3841,8 @@
     "gnaf_pid": "GAWA_146874433",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3796,7 +3881,8 @@
     "gnaf_pid": "GAWA_146874436",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3816,7 +3902,8 @@
     "gnaf_pid": "GAWA_146874438",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3836,7 +3923,8 @@
     "gnaf_pid": "GAWA_146874439",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3856,7 +3944,8 @@
     "gnaf_pid": "GAWA_146874440",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3876,7 +3965,8 @@
     "gnaf_pid": "GAWA_146874441",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3934,7 +4024,8 @@
     "gnaf_pid": "GAWA_146874444",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3973,7 +4064,8 @@
     "gnaf_pid": "GAWA_146874544",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -3993,7 +4085,8 @@
     "gnaf_pid": "GAWA_146874568",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4032,7 +4125,8 @@
     "gnaf_pid": "GAWA_146874734",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4072,7 +4166,8 @@
     "gnaf_pid": "GAWA_146875297",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4092,7 +4187,8 @@
     "gnaf_pid": "GAWA_146875404",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4112,7 +4208,8 @@
     "gnaf_pid": "GAWA_146875405",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4151,7 +4248,8 @@
     "gnaf_pid": "GAWA_146875407",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4171,7 +4269,8 @@
     "gnaf_pid": "GAWA_146875761",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4269,7 +4368,8 @@
     "gnaf_pid": "GAWA_146875934",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4289,7 +4389,8 @@
     "gnaf_pid": "GAWA_146875937",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4444,7 +4545,8 @@
     "gnaf_pid": "GAWA_146876600",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4621,7 +4723,8 @@
     "gnaf_pid": "GAWA_146876664",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4680,7 +4783,8 @@
     "gnaf_pid": "GAWA_146876727",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4700,7 +4804,8 @@
     "gnaf_pid": "GAWA_146876728",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4720,7 +4825,8 @@
     "gnaf_pid": "GAWA_146877418",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4734,12 +4840,11 @@
    },
    "properties": {
     "name": "14 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000169898751",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146877419",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -4817,7 +4922,8 @@
     "gnaf_pid": "GAWA_146880767",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4873,7 +4979,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146881782",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4933,7 +5040,8 @@
     "gnaf_pid": "GAWA_146881829",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4953,7 +5061,8 @@
     "gnaf_pid": "GAWA_146882254",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -4973,7 +5082,8 @@
     "gnaf_pid": "GAWA_146882255",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5013,7 +5123,8 @@
     "gnaf_pid": "GAWA_146882257",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5032,7 +5143,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_146882258",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -5071,7 +5183,8 @@
     "gnaf_pid": "GAWA_146882260",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5091,7 +5204,8 @@
     "gnaf_pid": "GAWA_146883095",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5130,7 +5244,8 @@
     "gnaf_pid": "GAWA_146883097",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5150,7 +5265,8 @@
     "gnaf_pid": "GAWA_146883122",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5170,7 +5286,8 @@
     "gnaf_pid": "GAWA_146883123",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5190,7 +5307,8 @@
     "gnaf_pid": "GAWA_146883125",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5230,7 +5348,8 @@
     "gnaf_pid": "GAWA_146883129",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5286,9 +5405,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146884161",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5327,7 +5446,8 @@
     "gnaf_pid": "GAWA_146884677",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5347,7 +5467,8 @@
     "gnaf_pid": "GAWA_146884678",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5386,7 +5507,8 @@
     "gnaf_pid": "GAWA_146884681",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5406,7 +5528,8 @@
     "gnaf_pid": "GAWA_146884775",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5446,7 +5569,8 @@
     "gnaf_pid": "GAWA_146885189",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5466,7 +5590,8 @@
     "gnaf_pid": "GAWA_146885190",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5505,7 +5630,8 @@
     "gnaf_pid": "GAWA_146885192",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5525,7 +5651,8 @@
     "gnaf_pid": "GAWA_146885193",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5545,7 +5672,8 @@
     "gnaf_pid": "GAWA_146885194",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5565,7 +5693,8 @@
     "gnaf_pid": "GAWA_146885400",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5585,7 +5714,8 @@
     "gnaf_pid": "GAWA_146886253",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5604,7 +5734,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146886268",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5637,12 +5768,11 @@
    },
    "properties": {
     "name": "12 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000029476119",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146886271",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -5662,7 +5792,8 @@
     "gnaf_pid": "GAWA_146886272",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5682,7 +5813,8 @@
     "gnaf_pid": "GAWA_146886750",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5720,7 +5852,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146886804",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5773,12 +5906,11 @@
    },
    "properties": {
     "name": "3 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146886835",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -5817,7 +5949,8 @@
     "gnaf_pid": "GAWA_146886998",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5973,7 +6106,8 @@
     "gnaf_pid": "GAWA_146887533",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -5993,7 +6127,8 @@
     "gnaf_pid": "GAWA_146887534",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6071,7 +6206,8 @@
     "gnaf_pid": "GAWA_146888163",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6111,7 +6247,8 @@
     "gnaf_pid": "GAWA_146888167",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6131,7 +6268,8 @@
     "gnaf_pid": "GAWA_146888169",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6190,7 +6328,8 @@
     "gnaf_pid": "GAWA_146888173",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6230,7 +6369,8 @@
     "gnaf_pid": "GAWA_146888347",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6269,7 +6409,8 @@
     "gnaf_pid": "GAWA_146889053",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6289,7 +6430,8 @@
     "gnaf_pid": "GAWA_146889054",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6348,7 +6490,8 @@
     "gnaf_pid": "GAWA_146889062",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6368,7 +6511,8 @@
     "gnaf_pid": "GAWA_146889598",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6427,7 +6571,8 @@
     "gnaf_pid": "GAWA_146889604",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6447,7 +6592,8 @@
     "gnaf_pid": "GAWA_146889605",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6467,7 +6613,8 @@
     "gnaf_pid": "GAWA_146889778",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6487,7 +6634,8 @@
     "gnaf_pid": "GAWA_146889779",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6507,7 +6655,8 @@
     "gnaf_pid": "GAWA_146889781",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6566,7 +6715,8 @@
     "gnaf_pid": "GAWA_146889787",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6606,7 +6756,8 @@
     "gnaf_pid": "GAWA_146889791",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6704,7 +6855,8 @@
     "gnaf_pid": "GAWA_146889976",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6724,7 +6876,8 @@
     "gnaf_pid": "GAWA_146889977",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6763,7 +6916,8 @@
     "gnaf_pid": "GAWA_146890440",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6783,7 +6937,8 @@
     "gnaf_pid": "GAWA_146890441",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6843,7 +6998,8 @@
     "gnaf_pid": "GAWA_146890540",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6883,7 +7039,8 @@
     "gnaf_pid": "GAWA_146890543",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6903,7 +7060,8 @@
     "gnaf_pid": "GAWA_146890544",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -6961,7 +7119,8 @@
     "gnaf_pid": "GAWA_146890719",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7020,7 +7179,8 @@
     "gnaf_pid": "GAWA_146890722",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7040,7 +7200,8 @@
     "gnaf_pid": "GAWA_146891702",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7098,7 +7259,8 @@
     "gnaf_pid": "GAWA_146892487",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7214,7 +7376,8 @@
     "gnaf_pid": "GAWA_146892497",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7273,7 +7436,8 @@
     "gnaf_pid": "GAWA_146892500",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7313,7 +7477,8 @@
     "gnaf_pid": "GAWA_146892571",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7352,7 +7517,8 @@
     "gnaf_pid": "GAWA_146892584",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7489,7 +7655,8 @@
     "gnaf_pid": "GAWA_146892594",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7567,7 +7734,8 @@
     "gnaf_pid": "GAWA_146892599",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7587,7 +7755,8 @@
     "gnaf_pid": "GAWA_146892872",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7607,7 +7776,8 @@
     "gnaf_pid": "GAWA_146892873",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7646,7 +7816,8 @@
     "gnaf_pid": "GAWA_146892875",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7666,7 +7837,8 @@
     "gnaf_pid": "GAWA_146892876",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7686,7 +7858,8 @@
     "gnaf_pid": "GAWA_146892878",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7725,7 +7898,8 @@
     "gnaf_pid": "GAWA_146892880",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7764,7 +7938,8 @@
     "gnaf_pid": "GAWA_146893213",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7784,7 +7959,8 @@
     "gnaf_pid": "GAWA_146893306",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7824,7 +8000,8 @@
     "gnaf_pid": "GAWA_146893606",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7863,7 +8040,8 @@
     "gnaf_pid": "GAWA_146893608",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7902,7 +8080,8 @@
     "gnaf_pid": "GAWA_146893610",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7941,7 +8120,8 @@
     "gnaf_pid": "GAWA_146893612",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7961,7 +8141,8 @@
     "gnaf_pid": "GAWA_146893613",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -7981,7 +8162,8 @@
     "gnaf_pid": "GAWA_146893948",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8014,13 +8196,11 @@
    },
    "properties": {
     "name": "1 ALLPIKE STREET GUILDFORD 6055",
-    "locID": "LOC000132095646",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_146894033",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -8060,7 +8240,8 @@
     "gnaf_pid": "GAWA_146894177",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8157,7 +8338,8 @@
     "gnaf_pid": "GAWA_146894182",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8177,7 +8359,8 @@
     "gnaf_pid": "GAWA_146894183",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8197,7 +8380,8 @@
     "gnaf_pid": "GAWA_146894214",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8256,7 +8440,8 @@
     "gnaf_pid": "GAWA_146894346",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8356,7 +8541,8 @@
     "gnaf_pid": "GAWA_146894836",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8433,7 +8619,8 @@
     "gnaf_pid": "GAWA_146894841",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8453,7 +8640,8 @@
     "gnaf_pid": "GAWA_146894914",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8532,7 +8720,8 @@
     "gnaf_pid": "GAWA_146895466",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8552,7 +8741,8 @@
     "gnaf_pid": "GAWA_146895468",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8611,7 +8801,8 @@
     "gnaf_pid": "GAWA_146895532",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8749,7 +8940,8 @@
     "gnaf_pid": "GAWA_146896257",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8789,7 +8981,8 @@
     "gnaf_pid": "GAWA_146896260",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8809,7 +9002,8 @@
     "gnaf_pid": "GAWA_146896261",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8829,7 +9023,8 @@
     "gnaf_pid": "GAWA_146896262",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8849,7 +9044,8 @@
     "gnaf_pid": "GAWA_146896264",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -8927,7 +9123,8 @@
     "gnaf_pid": "GAWA_146896525",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9026,7 +9223,8 @@
     "gnaf_pid": "GAWA_146986306",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9084,7 +9282,8 @@
     "gnaf_pid": "GAWA_146989924",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9104,7 +9303,8 @@
     "gnaf_pid": "GAWA_146989926",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9201,7 +9401,8 @@
     "gnaf_pid": "GAWA_147005998",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9221,7 +9422,8 @@
     "gnaf_pid": "GAWA_147006000",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9298,7 +9500,8 @@
     "gnaf_pid": "GAWA_147076038",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9318,7 +9521,8 @@
     "gnaf_pid": "GAWA_147076040",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9338,7 +9542,8 @@
     "gnaf_pid": "GAWA_147078148",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9358,7 +9563,8 @@
     "gnaf_pid": "GAWA_147078149",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9397,7 +9603,8 @@
     "gnaf_pid": "GAWA_147081193",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9417,7 +9624,8 @@
     "gnaf_pid": "GAWA_147092199",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9476,7 +9684,8 @@
     "gnaf_pid": "GAWA_147117265",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9515,7 +9724,8 @@
     "gnaf_pid": "GAWA_147129888",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9573,7 +9783,8 @@
     "gnaf_pid": "GAWA_147136475",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9612,7 +9823,8 @@
     "gnaf_pid": "GAWA_147147156",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9727,7 +9939,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147149769",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9747,7 +9960,8 @@
     "gnaf_pid": "GAWA_147150650",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9767,7 +9981,8 @@
     "gnaf_pid": "GAWA_147154144",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9826,7 +10041,8 @@
     "gnaf_pid": "GAWA_147160712",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9885,7 +10101,8 @@
     "gnaf_pid": "GAWA_147176104",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9905,7 +10122,8 @@
     "gnaf_pid": "GAWA_147176105",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9925,7 +10143,8 @@
     "gnaf_pid": "GAWA_147206838",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9944,7 +10163,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147212575",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -9982,7 +10202,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147264279",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10001,7 +10222,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147264280",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10060,7 +10282,8 @@
     "gnaf_pid": "GAWA_147264284",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10079,7 +10302,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147264285",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10098,7 +10322,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147264286",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10117,7 +10342,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147264889",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10136,7 +10362,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147264890",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10155,7 +10382,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147264891",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10175,7 +10403,8 @@
     "gnaf_pid": "GAWA_147264897",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10234,7 +10463,8 @@
     "gnaf_pid": "GAWA_147264900",
     "tech_change_status": "Committed",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -10293,7 +10523,8 @@
     "gnaf_pid": "GAWA_147264903",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10313,7 +10544,8 @@
     "gnaf_pid": "GAWA_147269107",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10333,7 +10565,8 @@
     "gnaf_pid": "GAWA_147269108",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10372,7 +10605,8 @@
     "gnaf_pid": "GAWA_147269110",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10410,7 +10644,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147275072",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10429,7 +10664,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147275073",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10448,7 +10684,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147275074",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10467,7 +10704,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147275075",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10486,7 +10724,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147275076",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10524,7 +10763,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147279506",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10543,7 +10783,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147279507",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10562,7 +10803,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147279508",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10581,7 +10823,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147279509",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10600,7 +10843,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147279510",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10619,7 +10863,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147280819",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10633,12 +10878,13 @@
    },
    "properties": {
     "name": "UNIT 5, 5 FAUNTLEROY STREET GUILDFORD 6055",
-    "locID": "LOC000080944924",
+    "locID": "LOC000080760302",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147280820",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10652,12 +10898,13 @@
    },
    "properties": {
     "name": "UNIT 6, 5 FAUNTLEROY STREET GUILDFORD 6055",
-    "locID": "LOC000080944924",
+    "locID": "LOC000080678075",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147280821",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10676,7 +10923,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147280822",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10695,7 +10943,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147280823",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10714,7 +10963,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147280824",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10733,7 +10983,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147280825",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10752,7 +11003,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147282582",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10771,7 +11023,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147282583",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -10791,7 +11044,8 @@
     "gnaf_pid": "GAWA_147282587",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10811,7 +11065,8 @@
     "gnaf_pid": "GAWA_147283842",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10831,7 +11086,8 @@
     "gnaf_pid": "GAWA_147288946",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10890,7 +11146,8 @@
     "gnaf_pid": "GAWA_147289988",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10949,7 +11206,8 @@
     "gnaf_pid": "GAWA_147294393",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10969,7 +11227,8 @@
     "gnaf_pid": "GAWA_147294394",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -10983,12 +11242,11 @@
    },
    "properties": {
     "name": "FACTORY 13, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304599",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11007,7 +11265,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147304600",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -11026,7 +11285,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147304601",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -11045,7 +11305,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147304602",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -11059,12 +11320,13 @@
    },
    "properties": {
     "name": "FACTORY 4, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
+    "locID": "LOC000028660859",
     "tech": "FTTP",
-    "upgrade": "NULL_NA",
+    "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147304616",
+    "tech_change_status": "MDU Complex Eligible To Apply",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "exact"
    }
   },
   {
@@ -11078,12 +11340,11 @@
    },
    "properties": {
     "name": "FACTORY 5, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304617",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11097,12 +11358,11 @@
    },
    "properties": {
     "name": "FACTORY 6, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304618",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11116,12 +11376,11 @@
    },
    "properties": {
     "name": "FACTORY 7, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304619",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11135,12 +11394,11 @@
    },
    "properties": {
     "name": "FACTORY 8, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304620",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11154,12 +11412,13 @@
    },
    "properties": {
     "name": "FACTORY 9, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
+    "locID": "LOC000028629788",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304621",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11173,12 +11432,13 @@
    },
    "properties": {
     "name": "FACTORY 10, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
+    "locID": "LOC000028581562",
     "tech": "FTTP",
-    "upgrade": "NULL_NA",
+    "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147304622",
+    "tech_change_status": "MDU Complex Eligible To Apply",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "exact"
    }
   },
   {
@@ -11192,12 +11452,11 @@
    },
    "properties": {
     "name": "FACTORY 11, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304623",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11211,12 +11470,11 @@
    },
    "properties": {
     "name": "FACTORY 12, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147304624",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11235,7 +11493,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147304625",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -11255,7 +11514,8 @@
     "gnaf_pid": "GAWA_147304626",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11294,7 +11554,8 @@
     "gnaf_pid": "GAWA_147305684",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11334,7 +11595,8 @@
     "gnaf_pid": "GAWA_147310340",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11348,12 +11610,11 @@
    },
    "properties": {
     "name": "FACTORY 1, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147310342",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11367,12 +11628,11 @@
    },
    "properties": {
     "name": "FACTORY 2, 46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147310343",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -11391,7 +11651,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147310344",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11411,7 +11672,8 @@
     "gnaf_pid": "GAWA_147335625",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11431,7 +11693,8 @@
     "gnaf_pid": "GAWA_147341265",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11490,7 +11753,8 @@
     "gnaf_pid": "GAWA_147341268",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11510,7 +11774,8 @@
     "gnaf_pid": "GAWA_147341269",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11530,7 +11795,8 @@
     "gnaf_pid": "GAWA_147344308",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11550,7 +11816,8 @@
     "gnaf_pid": "GAWA_147344309",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11564,12 +11831,12 @@
    },
    "properties": {
     "name": "4 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000077108428",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147344310",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -11726,7 +11993,8 @@
     "gnaf_pid": "GAWA_147346776",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11746,7 +12014,8 @@
     "gnaf_pid": "GAWA_147346777",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11862,7 +12131,8 @@
     "gnaf_pid": "GAWA_147347247",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11882,7 +12152,8 @@
     "gnaf_pid": "GAWA_147350674",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11940,7 +12211,8 @@
     "gnaf_pid": "GAWA_147350716",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11960,7 +12232,8 @@
     "gnaf_pid": "GAWA_147350717",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -11980,7 +12253,8 @@
     "gnaf_pid": "GAWA_147351448",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12000,7 +12274,8 @@
     "gnaf_pid": "GAWA_147353347",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12116,7 +12391,8 @@
     "gnaf_pid": "GAWA_147353619",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12136,7 +12412,8 @@
     "gnaf_pid": "GAWA_147353620",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12156,7 +12433,8 @@
     "gnaf_pid": "GAWA_147353621",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12214,7 +12492,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147353625",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12330,7 +12609,8 @@
     "gnaf_pid": "GAWA_147354553",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12350,7 +12630,8 @@
     "gnaf_pid": "GAWA_147354554",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12410,7 +12691,8 @@
     "gnaf_pid": "GAWA_147356712",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12487,7 +12769,8 @@
     "gnaf_pid": "GAWA_147356718",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12507,7 +12790,8 @@
     "gnaf_pid": "GAWA_147356719",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12527,7 +12811,8 @@
     "gnaf_pid": "GAWA_147356721",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12567,7 +12852,8 @@
     "gnaf_pid": "GAWA_147357612",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12607,7 +12893,8 @@
     "gnaf_pid": "GAWA_147358680",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12647,7 +12934,8 @@
     "gnaf_pid": "GAWA_147359586",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12666,7 +12954,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147360950",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12685,7 +12974,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147361487",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12741,7 +13031,8 @@
     "locID": "LOC100057629021",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_147364759"
+    "gnaf_pid": "GAWA_147364759",
+    "match": "exact"
    }
   },
   {
@@ -12780,7 +13071,8 @@
     "gnaf_pid": "GAWA_147364774",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12795,12 +13087,12 @@
    "properties": {
     "name": "110 SWAN STREET GUILDFORD 6055",
     "locID": "LOC000024648528",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147364775",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12808,8 +13100,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     115.97326,
-     -31.89694
+     115.97326171,
+     -31.89693814
     ]
    },
    "properties": {
@@ -12820,7 +13112,8 @@
     "gnaf_pid": "GAWA_147364776",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12834,13 +13127,13 @@
    },
    "properties": {
     "name": "106 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000047780218",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAWA_147364777",
     "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "building-entry"
    }
   },
   {
@@ -12854,12 +13147,11 @@
    },
    "properties": {
     "name": "104 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000005461311",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147364778",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -12897,9 +13189,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147369668",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -12938,7 +13230,8 @@
     "gnaf_pid": "GAWA_147374906",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13031,13 +13324,11 @@
    },
    "properties": {
     "name": "167 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000017894484",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147385680",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -13095,7 +13386,8 @@
     "gnaf_pid": "GAWA_147726072",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13114,7 +13406,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147728961",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13147,12 +13440,13 @@
    },
    "properties": {
     "name": "UNIT 6, 10 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000081180408",
+    "locID": "LOC000081241916",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147740221",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13186,12 +13480,13 @@
    },
    "properties": {
     "name": "UNIT 1, 31 MARKET STREET GUILDFORD 6055",
-    "locID": "LOC000012891145",
+    "locID": "LOC000012871879",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147740232",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13210,7 +13505,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147740722",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13267,7 +13563,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147741082",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13286,7 +13583,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147741109",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13305,7 +13603,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147741256",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13363,7 +13662,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147741471",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13402,7 +13702,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147742272",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13461,7 +13762,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147742280",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13540,7 +13842,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147742618",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13559,7 +13862,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147742620",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13578,7 +13882,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147743032",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13597,7 +13902,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147743034",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13616,7 +13922,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147743278",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13654,7 +13961,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147743802",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13674,7 +13982,8 @@
     "gnaf_pid": "GAWA_147744096",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13688,12 +13997,11 @@
    },
    "properties": {
     "name": "14 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000081372579",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147744192",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -13712,7 +14020,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147744202",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13769,7 +14078,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147744894",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13788,7 +14098,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147745173",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13808,7 +14119,8 @@
     "gnaf_pid": "GAWA_147746078",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13827,7 +14139,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147746081",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13867,7 +14180,8 @@
     "gnaf_pid": "GAWA_147746349",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13886,7 +14200,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147746350",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13905,7 +14220,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147746351",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13925,7 +14241,8 @@
     "gnaf_pid": "GAWA_147746417",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13964,7 +14281,8 @@
     "gnaf_pid": "GAWA_147747071",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13983,7 +14301,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147747195",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14003,7 +14322,8 @@
     "gnaf_pid": "GAWA_147747511",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14037,12 +14357,13 @@
    },
    "properties": {
     "name": "UNIT 6, 4 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000077108428",
+    "locID": "LOC000076605843",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147747524",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14080,7 +14401,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147747528",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14118,7 +14440,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147747536",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14137,7 +14460,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147747876",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14151,12 +14475,13 @@
    },
    "properties": {
     "name": "UNIT 1, 10 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000081180408",
+    "locID": "LOC000081595308",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147747879",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14175,7 +14500,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147748708",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14193,9 +14519,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_147748927",
-    "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14235,7 +14561,8 @@
     "gnaf_pid": "GAWA_147748934",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14274,7 +14601,8 @@
     "gnaf_pid": "GAWA_147750408",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14293,7 +14621,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147750414",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14312,7 +14641,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147750424",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14331,7 +14661,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147750426",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14370,7 +14701,8 @@
     "gnaf_pid": "GAWA_147750953",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14409,7 +14741,8 @@
     "gnaf_pid": "GAWA_147750957",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14429,7 +14762,8 @@
     "gnaf_pid": "GAWA_147751249",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14449,7 +14783,8 @@
     "gnaf_pid": "GAWA_147751250",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14468,7 +14803,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147751412",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14487,7 +14823,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147751597",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14507,7 +14844,8 @@
     "gnaf_pid": "GAWA_147751641",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14545,7 +14883,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147752257",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14602,7 +14941,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147752336",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14622,7 +14962,8 @@
     "gnaf_pid": "GAWA_147752423",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14641,7 +14982,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147752426",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14679,7 +15021,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147752899",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14699,7 +15042,8 @@
     "gnaf_pid": "GAWA_147753035",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14757,7 +15101,8 @@
     "gnaf_pid": "GAWA_147753042",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14795,7 +15140,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147753952",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14814,7 +15160,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147753958",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14833,7 +15180,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147753963",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14852,7 +15200,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147753964",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14871,7 +15220,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_147754028",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14987,7 +15337,8 @@
     "gnaf_pid": "GAWA_148524461",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15007,7 +15358,8 @@
     "gnaf_pid": "GAWA_148524725",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15026,7 +15378,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148524730",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15084,7 +15437,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148524742",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15103,7 +15457,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148525397",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15122,7 +15477,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148525398",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15141,7 +15497,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148525399",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15155,13 +15512,11 @@
    },
    "properties": {
     "name": "169 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000066209049",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_148525403",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -15200,7 +15555,8 @@
     "gnaf_pid": "GAWA_148525416",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15219,7 +15575,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148525419",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15238,7 +15595,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148525420",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15296,7 +15654,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_148525613",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15310,12 +15669,13 @@
    },
    "properties": {
     "name": "UNIT 1, 121 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000018156201",
+    "locID": "LOC000017900445",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_148526408",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15329,12 +15689,11 @@
    },
    "properties": {
     "name": "16 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374086",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_148526419",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -15373,7 +15732,8 @@
     "gnaf_pid": "GAWA_148534143",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15412,7 +15772,8 @@
     "gnaf_pid": "GAWA_148535060",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15451,7 +15812,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_149214337",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15470,7 +15832,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_149215620",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15484,13 +15847,11 @@
    },
    "properties": {
     "name": "8 ALLPIKE STREET GUILDFORD 6055",
-    "locID": "LOC000079231380",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_160674064",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -15529,7 +15890,8 @@
     "gnaf_pid": "GAWA_160933193",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15563,12 +15925,13 @@
    },
    "properties": {
     "name": "UNIT 1, 104 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000005461311",
+    "locID": "LOC000005741271",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_161038305",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15588,7 +15951,8 @@
     "gnaf_pid": "GAWA_161038306",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15607,7 +15971,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_161038307",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15621,13 +15986,11 @@
    },
    "properties": {
     "name": "LOT 235 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000064962300",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_161541426",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -15641,13 +16004,11 @@
    },
    "properties": {
     "name": "LOT 100 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000073324053",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_161551343",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -15661,13 +16022,11 @@
    },
    "properties": {
     "name": "LOT 201 MEARES STREET GUILDFORD 6055",
-    "locID": "LOC000106428755",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_161563984",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -15681,12 +16040,11 @@
    },
    "properties": {
     "name": "LOT 124 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000003039064",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_161584373",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -15743,7 +16101,8 @@
     "gnaf_pid": "GAWA_161995042",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15762,7 +16121,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_161995043",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15782,7 +16142,8 @@
     "gnaf_pid": "GAWA_161995044",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15802,7 +16163,8 @@
     "gnaf_pid": "GAWA_161995045",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15860,7 +16222,8 @@
     "gnaf_pid": "GAWA_161995048",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15880,7 +16243,8 @@
     "gnaf_pid": "GAWA_161995049",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15920,7 +16284,8 @@
     "gnaf_pid": "GAWA_161995051",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15979,7 +16344,8 @@
     "gnaf_pid": "GAWA_161995056",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16019,7 +16385,8 @@
     "gnaf_pid": "GAWA_161995058",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16039,7 +16406,8 @@
     "gnaf_pid": "GAWA_161995062",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16059,7 +16427,8 @@
     "gnaf_pid": "GAWA_161995063",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16079,7 +16448,8 @@
     "gnaf_pid": "GAWA_161995064",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16138,7 +16508,8 @@
     "gnaf_pid": "GAWA_161995067",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16158,7 +16529,8 @@
     "gnaf_pid": "GAWA_161995070",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16409,7 +16781,8 @@
     "gnaf_pid": "GAWA_161995696",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16566,7 +16939,8 @@
     "gnaf_pid": "GAWA_161995705",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16663,7 +17037,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162002759",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16681,9 +17056,9 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162002760",
-    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -16721,7 +17096,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162250350",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16729,8 +17105,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     115.97326,
-     -31.89694
+     115.97326171,
+     -31.89693814
     ]
    },
    "properties": {
@@ -16775,12 +17151,12 @@
    },
    "properties": {
     "name": "10 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000081180408",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162403305",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -16794,12 +17170,11 @@
    },
    "properties": {
     "name": "13 FAUNTLEROY STREET GUILDFORD 6055",
-    "locID": "LOC000021075859",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162404296",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16813,12 +17188,12 @@
    },
    "properties": {
     "name": "15 FAUNTLEROY STREET GUILDFORD 6055",
-    "locID": "LOC000098606289",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162404297",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -16832,12 +17207,12 @@
    },
    "properties": {
     "name": "5 FAUNTLEROY STREET GUILDFORD 6055",
-    "locID": "LOC000080944924",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162404298",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -16851,12 +17226,11 @@
    },
    "properties": {
     "name": "14 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000103477054",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162407134",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -16870,12 +17244,12 @@
    },
    "properties": {
     "name": "6 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000032903509",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162407136",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -16889,12 +17263,12 @@
    },
    "properties": {
     "name": "96 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000030633475",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162407137",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -16908,12 +17282,11 @@
    },
    "properties": {
     "name": "46 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000028694991",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162408058",
-    "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -16927,12 +17300,12 @@
    },
    "properties": {
     "name": "26 MARKET STREET GUILDFORD 6055",
-    "locID": "LOC000059565119",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162410732",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -16946,13 +17319,11 @@
    },
    "properties": {
     "name": "10 STIRLING STREET GUILDFORD 6055",
-    "locID": "LOC000088683934",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162417445",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -17012,7 +17383,8 @@
     "gnaf_pid": "GAWA_162555519",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -17068,7 +17440,8 @@
     "locID": "LOC000132060386",
     "tech": "SATELLITE",
     "upgrade": "UNKNOWN",
-    "gnaf_pid": "GAWA_162564527"
+    "gnaf_pid": "GAWA_162564527",
+    "match": "exact"
    }
   },
   {
@@ -17234,12 +17607,12 @@
    },
    "properties": {
     "name": "3A MEADOW STREET GUILDFORD 6055",
-    "locID": "LOC000100726518",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162576665",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -17278,7 +17651,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_162651112",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17292,13 +17666,11 @@
    },
    "properties": {
     "name": "33 MARKET STREET GUILDFORD 6055",
-    "locID": "LOC000132052675",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162651394",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17369,12 +17741,11 @@
    },
    "properties": {
     "name": "LOT 147 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000029476119",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162789124",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17388,12 +17759,11 @@
    },
    "properties": {
     "name": "LOT 1 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000061245926",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162789126",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17407,12 +17777,11 @@
    },
    "properties": {
     "name": "LOT 2 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000018097129",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162789131",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17426,12 +17795,11 @@
    },
    "properties": {
     "name": "LOT 650 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000018097129",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162789135",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17445,13 +17813,11 @@
    },
    "properties": {
     "name": "LOT 3727 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000192079790",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162791525",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17465,12 +17831,11 @@
    },
    "properties": {
     "name": "LOT 16 STATION STREET GUILDFORD 6055",
-    "locID": "LOC000095957581",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162809463",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17501,13 +17866,11 @@
    },
    "properties": {
     "name": "LOT 170 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000191115236",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162810324",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17521,13 +17884,11 @@
    },
    "properties": {
     "name": "LOT 172 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000044361036",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162810326",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17541,13 +17902,11 @@
    },
    "properties": {
     "name": "LOT 174 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000027791433",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162810328",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17561,12 +17920,11 @@
    },
    "properties": {
     "name": "LOT 59 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000101044316",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162810331",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17580,13 +17938,11 @@
    },
    "properties": {
     "name": "LOT 2 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC000132080285",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162810815",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17600,10 +17956,11 @@
    },
    "properties": {
     "name": "LOT 3 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC000174558080",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_162810816"
+    "gnaf_pid": "GAWA_162810816",
+    "match": "unknown"
    }
   },
   {
@@ -17617,10 +17974,11 @@
    },
    "properties": {
     "name": "LOT 4 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC000174558098",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_162810817"
+    "gnaf_pid": "GAWA_162810817",
+    "match": "unknown"
    }
   },
   {
@@ -17634,13 +17992,11 @@
    },
    "properties": {
     "name": "LOT 5220 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC000038888944",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162810818",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17654,10 +18010,11 @@
    },
    "properties": {
     "name": "LOT 5 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC000174558108",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_162810819"
+    "gnaf_pid": "GAWA_162810819",
+    "match": "unknown"
    }
   },
   {
@@ -17671,13 +18028,11 @@
    },
    "properties": {
     "name": "LOT 6 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC000132080285",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_162810820",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -17716,7 +18071,8 @@
     "gnaf_pid": "GAWA_162871411",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -17755,7 +18111,8 @@
     "gnaf_pid": "GAWA_162982257",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -17775,7 +18132,8 @@
     "gnaf_pid": "GAWA_162982258",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -17795,7 +18153,8 @@
     "gnaf_pid": "GAWA_162982259",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -17834,7 +18193,8 @@
     "gnaf_pid": "GAWA_162982261",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -17930,7 +18290,8 @@
     "gnaf_pid": "GAWA_162982266",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18124,7 +18485,8 @@
     "gnaf_pid": "GAWA_162986761",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18164,7 +18526,8 @@
     "gnaf_pid": "GAWA_162986763",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18184,7 +18547,8 @@
     "gnaf_pid": "GAWA_162986764",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18262,7 +18626,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163006319",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -18281,7 +18646,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163006320",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -18295,13 +18661,11 @@
    },
    "properties": {
     "name": "UNIT 1, 61 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000017863325",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163047258",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18315,13 +18679,11 @@
    },
    "properties": {
     "name": "UNIT 2, 61 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000017863325",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163047259",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18335,13 +18697,11 @@
    },
    "properties": {
     "name": "61 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000017863325",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163047262",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -18380,7 +18740,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163047480",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -18399,7 +18760,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163047481",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -18438,7 +18800,8 @@
     "gnaf_pid": "GAWA_163048737",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18458,7 +18821,8 @@
     "gnaf_pid": "GAWA_163048738",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18477,7 +18841,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163048739",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18497,7 +18862,8 @@
     "gnaf_pid": "GAWA_163048794",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18530,12 +18896,11 @@
    },
    "properties": {
     "name": "2 WAYLEN STREET GUILDFORD 6055",
-    "locID": "LOC000019938783",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163051791",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18549,12 +18914,11 @@
    },
    "properties": {
     "name": "LOT 238 CLAYMORE CLOSE GUILDFORD 6055",
-    "locID": "LOC000094685629",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163076287",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18572,7 +18936,8 @@
     "tech": "FTTN",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163078858",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -18606,12 +18971,11 @@
    },
    "properties": {
     "name": "LOT 66 HELENA STREET GUILDFORD 6055",
-    "locID": "LOC000008692902",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163079573",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18631,7 +18995,8 @@
     "gnaf_pid": "GAWA_163080162",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18651,7 +19016,8 @@
     "gnaf_pid": "GAWA_163080163",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18688,7 +19054,8 @@
     "gnaf_pid": "GAWA_163083909",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18702,13 +19069,11 @@
    },
    "properties": {
     "name": "LOT 10 STATION STREET GUILDFORD 6055",
-    "locID": "LOC000084215981",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163087263",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18722,13 +19087,11 @@
    },
    "properties": {
     "name": "LOT 29 SUTHERLAND CLOSE NORTH GUILDFORD 6055",
-    "locID": "LOC000076859177",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163087520",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18742,12 +19105,11 @@
    },
    "properties": {
     "name": "LOT 60 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000083309756",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163087553",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18761,12 +19123,11 @@
    },
    "properties": {
     "name": "LOT 19 SWAN STREET EAST GUILDFORD 6055",
-    "locID": "LOC000017247113",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163087559",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18780,13 +19141,11 @@
    },
    "properties": {
     "name": "LOT 20 SWAN STREET EAST GUILDFORD 6055",
-    "locID": "LOC000007907453",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163087560",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18826,7 +19185,8 @@
     "gnaf_pid": "GAWA_163087643",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18840,13 +19200,11 @@
    },
    "properties": {
     "name": "LOT 8 TURTON STREET GUILDFORD 6055",
-    "locID": "LOC000038504144",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_163088185",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -18866,7 +19224,8 @@
     "gnaf_pid": "GAWA_163094080",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18886,7 +19245,8 @@
     "gnaf_pid": "GAWA_163208089",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18906,7 +19266,8 @@
     "gnaf_pid": "GAWA_163208090",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -18914,8 +19275,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     115.97326,
-     -31.89694
+     115.97326171,
+     -31.89693814
     ]
    },
    "properties": {
@@ -18934,38 +19295,19 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     115.97326,
-     -31.89694
-    ]
-   },
-   "properties": {
-    "name": "UNIT 3, 108 SWAN STREET GUILDFORD 6055",
-    "locID": "LOC000028745897",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAWA_163208092",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      115.96915886,
      -31.89969941
     ]
    },
    "properties": {
     "name": "UNIT 10, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374029",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241358",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -18979,12 +19321,13 @@
    },
    "properties": {
     "name": "UNIT 11, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374038",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241359",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -18998,12 +19341,13 @@
    },
    "properties": {
     "name": "UNIT 12, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374040",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241360",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19017,12 +19361,13 @@
    },
    "properties": {
     "name": "UNIT 13, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374055",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241361",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19036,12 +19381,13 @@
    },
    "properties": {
     "name": "UNIT 14, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374064",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241362",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19055,12 +19401,13 @@
    },
    "properties": {
     "name": "UNIT 15, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374072",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241363",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19074,12 +19421,13 @@
    },
    "properties": {
     "name": "UNIT 16, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374086",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241364",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19093,12 +19441,13 @@
    },
    "properties": {
     "name": "UNIT 17, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374093",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241365",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19112,12 +19461,13 @@
    },
    "properties": {
     "name": "UNIT 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374038",
+    "locID": "LOC000116374017",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241366",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19136,7 +19486,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241367",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19155,7 +19506,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241368",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19174,7 +19526,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241369",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19193,7 +19546,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241370",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19212,7 +19566,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241371",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19231,7 +19586,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241372",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19245,12 +19601,13 @@
    },
    "properties": {
     "name": "UNIT 9, FLOOR 1, 36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": "LOC000116374174",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163241374",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19264,12 +19621,12 @@
    },
    "properties": {
     "name": "36 JOHNSON STREET GUILDFORD 6055",
-    "locID": "LOC000116374103",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_163247821",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -19346,7 +19703,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_718234663",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19366,7 +19724,8 @@
     "gnaf_pid": "GAWA_718341216",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -19386,7 +19745,8 @@
     "gnaf_pid": "GAWA_718343333",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -19406,7 +19766,8 @@
     "gnaf_pid": "GAWA_718639723",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -19440,13 +19801,11 @@
    },
    "properties": {
     "name": "LOT 227 SUTHERLAND CLOSE SOUTH GUILDFORD 6055",
-    "locID": "LOC000076859177",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_718759327",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -19466,7 +19825,8 @@
     "gnaf_pid": "GAWA_718789138",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -19518,12 +19878,13 @@
    },
    "properties": {
     "name": "UNIT 1, 151 JAMES STREET GUILDFORD 6055",
-    "locID": "LOC000169898751",
+    "locID": "LOC000169898767",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_718947114",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19542,7 +19903,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_718947115",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -19556,12 +19918,14 @@
    },
    "properties": {
     "name": "41 MARKET STREET GUILDFORD 6055",
-    "locID": "LOC000184886501",
+    "locID": "LOC000195679088",
     "tech": "FTTP",
-    "upgrade": "NULL_NA",
+    "upgrade": "FTTP_NA",
     "gnaf_pid": "GAWA_718947650",
+    "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -19580,7 +19944,8 @@
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_718947651",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -19620,7 +19985,8 @@
     "gnaf_pid": "GAWA_718961414",
     "tech_change_status": "Committed",
     "program_type": "Customer-initiated N2P MDU Complex",
-    "target_eligibility_quarter": "Jun 2027"
+    "target_eligibility_quarter": "Jun 2027",
+    "match": "exact"
    }
   },
   {
@@ -19722,10 +20088,11 @@
    },
    "properties": {
     "name": "UNIT 24, 110 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC100057629021",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_719853928"
+    "gnaf_pid": "GAWA_719853928",
+    "match": "building"
    }
   },
   {
@@ -19810,7 +20177,8 @@
     "locID": "LOC000174558080",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_719855069"
+    "gnaf_pid": "GAWA_719855069",
+    "match": "exact"
    }
   },
   {
@@ -19827,7 +20195,8 @@
     "locID": "LOC000174558079",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_719855283"
+    "gnaf_pid": "GAWA_719855283",
+    "match": "exact"
    }
   },
   {
@@ -19861,7 +20230,8 @@
     "locID": "LOC000174558098",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_719855962"
+    "gnaf_pid": "GAWA_719855962",
+    "match": "exact"
    }
   },
   {
@@ -19875,10 +20245,11 @@
    },
    "properties": {
     "name": "UNIT 23, 110 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC100057629021",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_719856153"
+    "gnaf_pid": "GAWA_719856153",
+    "match": "building"
    }
   },
   {
@@ -19909,10 +20280,11 @@
    },
    "properties": {
     "name": "UNIT 11, 110 TERRACE ROAD GUILDFORD 6055",
-    "locID": "LOC000174558079",
+    "locID": "LOC000174558165",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_719857460"
+    "gnaf_pid": "GAWA_719857460",
+    "match": "exact"
    }
   },
   {
@@ -20031,7 +20403,8 @@
     "locID": "LOC000174558108",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAWA_719858168"
+    "gnaf_pid": "GAWA_719858168",
+    "match": "exact"
    }
   },
   {
@@ -20062,13 +20435,11 @@
    },
    "properties": {
     "name": "53 EAST STREET GUILDFORD 6055",
-    "locID": "LOC000080693257",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_720559363",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -20088,7 +20459,8 @@
     "gnaf_pid": "GAWA_720888880",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -20122,12 +20494,11 @@
    },
    "properties": {
     "name": "9 FAUNTLEROY STREET GUILDFORD 6055",
-    "locID": "LOC000080768346",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAWA_721280700",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   }
  ]
