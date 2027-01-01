@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-12-16T07:27:29.922371",
+ "generated": "2027-01-01T22:06:59.974209",
  "suburb": "THURINGOWA CENTRAL",
+ "matches_rechecked": "2027-01-01",
  "features": [
   {
    "type": "Feature",
@@ -456,10 +457,11 @@
    },
    "properties": {
     "name": "36 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789665",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155893532"
+    "gnaf_pid": "GAQLD155893532",
+    "match": "building-entry"
    }
   },
   {
@@ -473,10 +475,11 @@
    },
    "properties": {
     "name": "40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789683",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155893533"
+    "gnaf_pid": "GAQLD155893533",
+    "match": "building-entry"
    }
   },
   {
@@ -490,10 +493,11 @@
    },
    "properties": {
     "name": "44 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000180148852",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155893534"
+    "gnaf_pid": "GAQLD155893534",
+    "match": "building-entry"
    }
   },
   {
@@ -524,10 +528,11 @@
    },
    "properties": {
     "name": "56 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135790747",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155893538"
+    "gnaf_pid": "GAQLD155893538",
+    "match": "building-entry"
    }
   },
   {
@@ -643,10 +648,11 @@
    },
    "properties": {
     "name": "72 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000054734113",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155893545"
+    "gnaf_pid": "GAQLD155893545",
+    "match": "nearby"
    }
   },
   {
@@ -1051,10 +1057,14 @@
    },
    "properties": {
     "name": "LOT 2 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000036629676",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155898254"
+    "locID": "LOC000129726907",
+    "tech": "FTTN",
+    "upgrade": "FTTP_SA",
+    "gnaf_pid": "GAQLD155898254",
+    "tech_change_status": "Eligible to Order",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1074,7 +1084,8 @@
     "gnaf_pid": "GAQLD155898261",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -1898,23 +1909,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.72414053,
-     -19.31280033
-    ]
-   },
-   "properties": {
-    "name": "LOT 761 WELLESLEY DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000015046049",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155903136"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      146.72314008,
      -19.3114601
     ]
@@ -2604,7 +2598,8 @@
     "locID": "LOC000081651283",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155904849"
+    "gnaf_pid": "GAQLD155904849",
+    "match": "exact"
    }
   },
   {
@@ -3689,10 +3684,11 @@
    },
    "properties": {
     "name": "4 FLORENCE COURT THURINGOWA CENTRAL 4817",
-    "locID": "LOC000023534463",
+    "locID": "LOC000129589793",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155911141"
+    "gnaf_pid": "GAQLD155911141",
+    "match": "exact"
    }
   },
   {
@@ -4253,7 +4249,8 @@
     "locID": "LOC000015046049",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157214735"
+    "gnaf_pid": "GAQLD157214735",
+    "match": "exact"
    }
   },
   {
@@ -4590,10 +4587,11 @@
    },
    "properties": {
     "name": "19 TAM O'SHANTER DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000015852936",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157221699"
+    "gnaf_pid": "GAQLD157221699",
+    "match": "nearby"
    }
   },
   {
@@ -4729,7 +4727,8 @@
     "locID": "LOC000052538893",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157221709"
+    "gnaf_pid": "GAQLD157221709",
+    "match": "exact"
    }
   },
   {
@@ -5103,7 +5102,8 @@
     "locID": "LOC000023534463",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157224717"
+    "gnaf_pid": "GAQLD157224717",
+    "match": "exact"
    }
   },
   {
@@ -5151,10 +5151,11 @@
    },
    "properties": {
     "name": "32 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789030",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157224756"
+    "gnaf_pid": "GAQLD157224756",
+    "match": "building-entry"
    }
   },
   {
@@ -5168,10 +5169,11 @@
    },
    "properties": {
     "name": "48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789801",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157224760"
+    "gnaf_pid": "GAQLD157224760",
+    "match": "building-entry"
    }
   },
   {
@@ -5494,7 +5496,8 @@
     "locID": "LOC000153928187",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157225189"
+    "gnaf_pid": "GAQLD157225189",
+    "match": "exact"
    }
   },
   {
@@ -7823,7 +7826,8 @@
     "locID": "LOC000015852936",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157235623"
+    "gnaf_pid": "GAQLD157235623",
+    "match": "exact"
    }
   },
   {
@@ -9163,10 +9167,11 @@
    },
    "properties": {
     "name": "2 TIMANA STREET THURINGOWA CENTRAL 4817",
-    "locID": "LOC000035646041",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157238697"
+    "gnaf_pid": "GAQLD157238697",
+    "match": "nearby"
    }
   },
   {
@@ -9217,7 +9222,8 @@
     "locID": "LOC000035646041",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157238700"
+    "gnaf_pid": "GAQLD157238700",
+    "match": "exact"
    }
   },
   {
@@ -10560,7 +10566,8 @@
     "locID": "LOC000061596242",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157242764"
+    "gnaf_pid": "GAQLD157242764",
+    "match": "exact"
    }
   },
   {
@@ -10917,7 +10924,8 @@
     "locID": "LOC000078253523",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157245711"
+    "gnaf_pid": "GAQLD157245711",
+    "match": "exact"
    }
   },
   {
@@ -11070,7 +11078,8 @@
     "locID": "LOC000061654486",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157245806"
+    "gnaf_pid": "GAQLD157245806",
+    "match": "exact"
    }
   },
   {
@@ -11087,7 +11096,8 @@
     "locID": "LOC000050766958",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157245807"
+    "gnaf_pid": "GAQLD157245807",
+    "match": "exact"
    }
   },
   {
@@ -11138,7 +11148,8 @@
     "locID": "LOC000091230424",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157245810"
+    "gnaf_pid": "GAQLD157245810",
+    "match": "exact"
    }
   },
   {
@@ -11155,7 +11166,8 @@
     "locID": "LOC000054734113",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD157245811"
+    "gnaf_pid": "GAQLD157245811",
+    "match": "exact"
    }
   },
   {
@@ -12209,7 +12221,8 @@
     "locID": "LOC000020201784",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160510037"
+    "gnaf_pid": "GAQLD160510037",
+    "match": "exact"
    }
   },
   {
@@ -12223,10 +12236,11 @@
    },
    "properties": {
     "name": "UNIT 4, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000019995537",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160510038"
+    "gnaf_pid": "GAQLD160510038",
+    "match": "building"
    }
   },
   {
@@ -12240,12 +12254,11 @@
    },
    "properties": {
     "name": "UNIT 4, 32 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168167566",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135789011",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160510039",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12259,10 +12272,11 @@
    },
    "properties": {
     "name": "UNIT 3, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000019985719",
+    "locID": "LOC000135789801",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160510040"
+    "gnaf_pid": "GAQLD160510040",
+    "match": "exact"
    }
   },
   {
@@ -12276,12 +12290,11 @@
    },
    "properties": {
     "name": "UNIT 3, 32 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168167566",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135789007",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160510041",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12295,12 +12308,11 @@
    },
    "properties": {
     "name": "UNIT 2, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159758052",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160510042",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -12314,12 +12326,11 @@
    },
    "properties": {
     "name": "UNIT 2, 32 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168167566",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135788996",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160510043",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12333,12 +12344,11 @@
    },
    "properties": {
     "name": "UNIT 10, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC100074944777",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135789872",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160510044",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12352,10 +12362,11 @@
    },
    "properties": {
     "name": "UNIT 1, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000019936208",
+    "locID": "LOC000135789789",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160510045"
+    "gnaf_pid": "GAQLD160510045",
+    "match": "exact"
    }
   },
   {
@@ -12369,12 +12380,11 @@
    },
    "properties": {
     "name": "UNIT 1, 32 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168167566",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160510046",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -12388,12 +12398,11 @@
    },
    "properties": {
     "name": "UNIT 9, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168949707",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160513089",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -12407,12 +12416,11 @@
    },
    "properties": {
     "name": "UNIT 3, 36 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095518496",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160513099",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -12426,12 +12434,11 @@
    },
    "properties": {
     "name": "UNIT 4, 36 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095518496",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000068892227",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160513100",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12445,10 +12452,11 @@
    },
    "properties": {
     "name": "UNIT 5, 36 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789665",
+    "locID": "LOC000069173594",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160513101"
+    "gnaf_pid": "GAQLD160513101",
+    "match": "exact"
    }
   },
   {
@@ -12462,10 +12470,11 @@
    },
    "properties": {
     "name": "UNIT 6, 36 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789665",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160513102"
+    "gnaf_pid": "GAQLD160513102",
+    "match": "building"
    }
   },
   {
@@ -12479,10 +12488,11 @@
    },
    "properties": {
     "name": "UNIT 5, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000020201784",
+    "locID": "LOC000135789829",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160514717"
+    "gnaf_pid": "GAQLD160514717",
+    "match": "exact"
    }
   },
   {
@@ -12496,10 +12506,11 @@
    },
    "properties": {
     "name": "UNIT 6, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000020201784",
+    "locID": "LOC000135789838",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160514718"
+    "gnaf_pid": "GAQLD160514718",
+    "match": "exact"
    }
   },
   {
@@ -12513,10 +12524,11 @@
    },
    "properties": {
     "name": "UNIT 6, 44 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000020201784",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160514719"
+    "gnaf_pid": "GAQLD160514719",
+    "match": "building"
    }
   },
   {
@@ -12530,10 +12542,11 @@
    },
    "properties": {
     "name": "20 HINCHINBROOK DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000078253523",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160516150"
+    "gnaf_pid": "GAQLD160516150",
+    "match": "nearby"
    }
   },
   {
@@ -12547,12 +12560,11 @@
    },
    "properties": {
     "name": "UNIT 1, 36 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095518496",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135789654",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160517782",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12569,7 +12581,8 @@
     "locID": "LOC000135789665",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160517783"
+    "gnaf_pid": "GAQLD160517783",
+    "match": "exact"
    }
   },
   {
@@ -12583,12 +12596,11 @@
    },
    "properties": {
     "name": "UNIT 1, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159757895",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135789683",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160519354",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12602,10 +12614,11 @@
    },
    "properties": {
     "name": "UNIT 2, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789683",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519355"
+    "gnaf_pid": "GAQLD160519355",
+    "match": "building"
    }
   },
   {
@@ -12619,10 +12632,11 @@
    },
    "properties": {
     "name": "UNIT 3, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789683",
+    "locID": "LOC000135789704",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519356"
+    "gnaf_pid": "GAQLD160519356",
+    "match": "exact"
    }
   },
   {
@@ -12636,12 +12650,11 @@
    },
    "properties": {
     "name": "UNIT 4, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159757895",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135789715",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160519357",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -12655,10 +12668,11 @@
    },
    "properties": {
     "name": "UNIT 5, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789683",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519358"
+    "gnaf_pid": "GAQLD160519358",
+    "match": "building"
    }
   },
   {
@@ -12672,10 +12686,11 @@
    },
    "properties": {
     "name": "UNIT 6, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789683",
+    "locID": "LOC100091797679",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519359"
+    "gnaf_pid": "GAQLD160519359",
+    "match": "exact"
    }
   },
   {
@@ -12689,10 +12704,11 @@
    },
    "properties": {
     "name": "UNIT 7, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789683",
+    "locID": "LOC000135789743",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519360"
+    "gnaf_pid": "GAQLD160519360",
+    "match": "exact"
    }
   },
   {
@@ -12706,10 +12722,11 @@
    },
    "properties": {
     "name": "UNIT 8, 40 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789683",
+    "locID": "LOC000135789758",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519361"
+    "gnaf_pid": "GAQLD160519361",
+    "match": "exact"
    }
   },
   {
@@ -12740,10 +12757,11 @@
    },
    "properties": {
     "name": "UNIT 8B, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789801",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519382"
+    "gnaf_pid": "GAQLD160519382",
+    "match": "building"
    }
   },
   {
@@ -12774,12 +12792,11 @@
    },
    "properties": {
     "name": "164 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145489256",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160519385",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "nearby"
    }
   },
   {
@@ -12796,7 +12813,8 @@
     "locID": "LOC000019936208",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519387"
+    "gnaf_pid": "GAQLD160519387",
+    "match": "exact"
    }
   },
   {
@@ -12813,7 +12831,8 @@
     "locID": "LOC000180148852",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519388"
+    "gnaf_pid": "GAQLD160519388",
+    "match": "exact"
    }
   },
   {
@@ -12830,7 +12849,8 @@
     "locID": "LOC000019985719",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519389"
+    "gnaf_pid": "GAQLD160519389",
+    "match": "exact"
    }
   },
   {
@@ -12847,7 +12867,8 @@
     "locID": "LOC000019995537",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160519390"
+    "gnaf_pid": "GAQLD160519390",
+    "match": "exact"
    }
   },
   {
@@ -12861,10 +12882,11 @@
    },
    "properties": {
     "name": "UNIT 1, 45 CARTHEW STREET THURINGOWA CENTRAL 4817",
-    "locID": "LOC000153928187",
+    "locID": "LOC000047316941",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160752319"
+    "gnaf_pid": "GAQLD160752319",
+    "match": "exact"
    }
   },
   {
@@ -12906,86 +12928,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     146.72583825,
-     -19.31851199
-    ]
-   },
-   "properties": {
-    "name": "LOT 6 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000129709370",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD161178366",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72636817,
-     -19.31759237
-    ]
-   },
-   "properties": {
-    "name": "LOT 799 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135786160",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161178367"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72737186,
-     -19.31755042
-    ]
-   },
-   "properties": {
-    "name": "LOT 888 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135786160",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161178368"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      146.72648881,
      -19.31784721
     ]
    },
    "properties": {
     "name": "LOT 899 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135786160",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161178369"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72682017,
-     -19.31775451
-    ]
-   },
-   "properties": {
-    "name": "LOT 999 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135786160",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161178370"
+    "gnaf_pid": "GAQLD161178369",
+    "match": "unknown"
    }
   },
   {
@@ -13101,13 +13054,11 @@
    },
    "properties": {
     "name": "11 BLACK HAWK BOULEVARD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000023999527",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162010730",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -13127,7 +13078,8 @@
     "gnaf_pid": "GAQLD162010731",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13141,13 +13093,11 @@
    },
    "properties": {
     "name": "14 BLACK HAWK BOULEVARD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145490346",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162010732",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "building-entry"
    }
   },
   {
@@ -13167,7 +13117,8 @@
     "gnaf_pid": "GAQLD162010733",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13181,13 +13132,11 @@
    },
    "properties": {
     "name": "LOT 1 BLACK HAWK BOULEVARD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145490322",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162010734",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -13247,7 +13196,8 @@
     "gnaf_pid": "GAQLD162010737",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13266,7 +13216,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD162036006",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13280,10 +13231,11 @@
    },
    "properties": {
     "name": "13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
+    "locID": "LOC100064317865",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162036008"
+    "gnaf_pid": "GAQLD162036008",
+    "match": "exact"
    }
   },
   {
@@ -13314,12 +13266,13 @@
    },
    "properties": {
     "name": "22 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159709167",
+    "locID": "LOC000168133314",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD162036012",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13338,7 +13291,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD162036013",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13355,7 +13309,8 @@
     "locID": "LOC000036629676",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162036014"
+    "gnaf_pid": "GAQLD162036014",
+    "match": "exact"
    }
   },
   {
@@ -13369,12 +13324,12 @@
    },
    "properties": {
     "name": "62 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159720394",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD162036015",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -13394,7 +13349,8 @@
     "gnaf_pid": "GAQLD162036016",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13408,13 +13364,14 @@
    },
    "properties": {
     "name": "16 HIGH RANGE DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168136446",
+    "locID": "LOC000010817074",
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162036140",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13434,25 +13391,8 @@
     "gnaf_pid": "GAQLD162036141",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72730283,
-     -19.32030294
-    ]
-   },
-   "properties": {
-    "name": "LOT 4 HIGH RANGE DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000129596317",
-    "tech": "FTTN",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162036142",
-    "tech_change_status": "Not Planned"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13506,7 +13446,8 @@
     "gnaf_pid": "GAQLD162058974",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13526,7 +13467,8 @@
     "gnaf_pid": "GAQLD162058975",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13563,24 +13505,8 @@
     "gnaf_pid": "GAQLD162061435",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.73558929,
-     -19.31627092
-    ]
-   },
-   "properties": {
-    "name": "LOT 481 ROSS RIVER ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000143737298",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162062993"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13600,7 +13526,8 @@
     "gnaf_pid": "GAQLD162309298",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13620,7 +13547,8 @@
     "gnaf_pid": "GAQLD162309299",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13640,7 +13568,8 @@
     "gnaf_pid": "GAQLD162309303",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13654,13 +13583,14 @@
    },
    "properties": {
     "name": "UNIT 2, 743 RIVERWAY DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000008392604",
+    "locID": "LOC000145490457",
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162478886",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13680,7 +13610,8 @@
     "gnaf_pid": "GAQLD162478890",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13700,7 +13631,8 @@
     "gnaf_pid": "GAQLD162478891",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13720,7 +13652,8 @@
     "gnaf_pid": "GAQLD162670820",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -13734,11 +13667,11 @@
    },
    "properties": {
     "name": "4 HIGH RANGE DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000129596317",
-    "tech": "FTTN",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162674161",
-    "tech_change_status": "Not Planned"
+    "match": "unknown"
    }
   },
   {
@@ -13752,12 +13685,11 @@
    },
    "properties": {
     "name": "UNIT 11, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC100074944834",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162861969",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -13771,12 +13703,11 @@
    },
    "properties": {
     "name": "UNIT 12, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145489900",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162861970",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -13790,12 +13721,11 @@
    },
    "properties": {
     "name": "UNIT 1, 56 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC100074944945",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135790747",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162861971",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -13809,10 +13739,11 @@
    },
    "properties": {
     "name": "UNIT 2, 56 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135790747",
+    "locID": "LOC000135790752",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162861972"
+    "gnaf_pid": "GAQLD162861972",
+    "match": "exact"
    }
   },
   {
@@ -13843,12 +13774,14 @@
    },
    "properties": {
     "name": "UNIT 10, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000095477053",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025514",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -13862,12 +13795,11 @@
    },
    "properties": {
     "name": "UNIT 11, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025515",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -13886,7 +13818,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025516",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13905,7 +13838,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025517",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13919,12 +13853,13 @@
    },
    "properties": {
     "name": "UNIT 14, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000159757784",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025518",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13938,12 +13873,13 @@
    },
    "properties": {
     "name": "UNIT 15, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000159757797",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025519",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13957,12 +13893,13 @@
    },
    "properties": {
     "name": "UNIT 16, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000159757807",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025520",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13976,12 +13913,13 @@
    },
    "properties": {
     "name": "UNIT 17, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000159757811",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025521",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -13995,12 +13933,14 @@
    },
    "properties": {
     "name": "UNIT 18, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000095233923",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025522",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -14014,12 +13954,13 @@
    },
    "properties": {
     "name": "UNIT 19, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145489130",
+    "locID": "LOC000159757830",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025523",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14033,12 +13974,13 @@
    },
    "properties": {
     "name": "UNIT 1, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000168856227",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025524",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14052,12 +13994,11 @@
    },
    "properties": {
     "name": "UNIT 20, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145488979",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025525",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14071,12 +14012,14 @@
    },
    "properties": {
     "name": "UNIT 21, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000095266438",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025526",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -14090,12 +14033,13 @@
    },
    "properties": {
     "name": "UNIT 22, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000159757848",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025527",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14114,7 +14058,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025528",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14128,12 +14073,11 @@
    },
    "properties": {
     "name": "UNIT 24, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025529",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14147,12 +14091,13 @@
    },
    "properties": {
     "name": "UNIT 25, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000159758052",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025530",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14171,7 +14116,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025531",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14185,12 +14131,11 @@
    },
    "properties": {
     "name": "UNIT 27, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145489182",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025532",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14204,12 +14149,11 @@
    },
    "properties": {
     "name": "UNIT 28, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025533",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14223,12 +14167,13 @@
    },
    "properties": {
     "name": "UNIT 29, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000180083074",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025534",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14247,7 +14192,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025535",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14261,12 +14207,11 @@
    },
    "properties": {
     "name": "UNIT 30, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025536",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14280,12 +14225,13 @@
    },
    "properties": {
     "name": "UNIT 31, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000159757869",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025537",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14299,12 +14245,13 @@
    },
    "properties": {
     "name": "UNIT 32, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000168167566",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025538",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14318,12 +14265,13 @@
    },
    "properties": {
     "name": "UNIT 33, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000159757876",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025539",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14342,7 +14290,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025540",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14356,12 +14305,13 @@
    },
    "properties": {
     "name": "UNIT 35, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000168167858",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025541",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14380,7 +14330,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025542",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14394,12 +14345,11 @@
    },
    "properties": {
     "name": "UNIT 37, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025543",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14413,12 +14363,13 @@
    },
    "properties": {
     "name": "UNIT 38, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000159757882",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025544",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14432,12 +14383,11 @@
    },
    "properties": {
     "name": "UNIT 39, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025545",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14451,12 +14401,11 @@
    },
    "properties": {
     "name": "UNIT 3, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025546",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14470,12 +14419,13 @@
    },
    "properties": {
     "name": "UNIT 40, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000159757895",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025547",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14489,12 +14439,13 @@
    },
    "properties": {
     "name": "UNIT 41, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000169356994",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025548",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14508,12 +14459,11 @@
    },
    "properties": {
     "name": "UNIT 42, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025549",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14527,12 +14477,13 @@
    },
    "properties": {
     "name": "UNIT 43, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000095398695",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025550",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14546,12 +14497,11 @@
    },
    "properties": {
     "name": "UNIT 44, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025551",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14565,12 +14515,11 @@
    },
    "properties": {
     "name": "UNIT 45, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025552",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14584,12 +14533,11 @@
    },
    "properties": {
     "name": "UNIT 46, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025553",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14603,12 +14551,13 @@
    },
    "properties": {
     "name": "UNIT 47, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000175468316",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025554",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14622,12 +14571,13 @@
    },
    "properties": {
     "name": "UNIT 48, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000095470793",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025555",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14641,12 +14591,13 @@
    },
    "properties": {
     "name": "UNIT 49, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000159758075",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025556",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14660,12 +14611,14 @@
    },
    "properties": {
     "name": "UNIT 4, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000197354826",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025557",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -14684,7 +14637,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025558",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14698,12 +14652,11 @@
    },
    "properties": {
     "name": "UNIT 51, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163025559",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -14717,12 +14670,13 @@
    },
    "properties": {
     "name": "UNIT 52, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000169272750",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025560",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14736,12 +14690,13 @@
    },
    "properties": {
     "name": "UNIT 5, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095076547",
+    "locID": "LOC000159757824",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025562",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14760,7 +14715,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025563",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14774,12 +14730,14 @@
    },
    "properties": {
     "name": "UNIT 7, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000095076568",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025564",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -14793,12 +14751,13 @@
    },
    "properties": {
     "name": "UNIT 8, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350266",
+    "locID": "LOC000159757853",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025565",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14812,12 +14771,13 @@
    },
    "properties": {
     "name": "UNIT 9, 1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000168949707",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163025566",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14831,12 +14791,11 @@
    },
    "properties": {
     "name": "UNIT 1B, 48 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159758338",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163043532",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -14850,10 +14809,11 @@
    },
    "properties": {
     "name": "UNIT 7, 32 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135789030",
+    "locID": "LOC000135789048",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163043533"
+    "gnaf_pid": "GAQLD163043533",
+    "match": "exact"
    }
   },
   {
@@ -14867,12 +14827,13 @@
    },
    "properties": {
     "name": "1-15 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192535277",
+    "locID": "LOC000168167300",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163045483",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -14886,13 +14847,11 @@
    },
    "properties": {
     "name": "2 REGIMENT COURT THURINGOWA CENTRAL 4817",
-    "locID": "LOC000129721049",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163071064",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -14912,7 +14871,8 @@
     "gnaf_pid": "GAQLD163145159",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -14943,12 +14903,11 @@
    },
    "properties": {
     "name": "1-3 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159706016",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": "LOC000135786160",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163282360",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "exact"
    }
   },
   {
@@ -14967,61 +14926,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD163282361",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72607822,
-     -19.31802877
-    ]
-   },
-   "properties": {
-    "name": "LOT 777 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000135786160",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163282363"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72673558,
-     -19.31818088
-    ]
-   },
-   "properties": {
-    "name": "LOT 7 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000185347980",
-    "tech": "FTTP",
-    "upgrade": "FTTP_NA",
-    "gnaf_pid": "GAQLD163282364",
-    "tech_change_status": "Previous Tech Disconnected",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72618525,
-     -19.31838056
-    ]
-   },
-   "properties": {
-    "name": "LOT 8 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192626330",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163282365"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15038,24 +14944,8 @@
     "locID": "LOC000129606855",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163282366"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     146.72734325,
-     -19.31795654
-    ]
-   },
-   "properties": {
-    "name": "LOT 9 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000129606855",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163282367"
+    "gnaf_pid": "GAQLD163282366",
+    "match": "exact"
    }
   },
   {
@@ -15069,13 +14959,77 @@
    },
    "properties": {
     "name": "UNIT 1, 741 RIVERWAY DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000020077084",
+    "locID": "LOC000145491040",
     "tech": "FTTN",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD163284873",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.7218786,
+     -19.32069716
+    ]
+   },
+   "properties": {
+    "name": "SHOP 1, 14 BLACK HAWK BOULEVARD THURINGOWA CENTRAL 4817",
+    "locID": "LOC000145490322",
+    "tech": "FTTN",
+    "upgrade": "FTTP_SA",
+    "gnaf_pid": "GAQLD163302790",
+    "tech_change_status": "Eligible to Order",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.72182739,
+     -19.32089173
+    ]
+   },
+   "properties": {
+    "name": "SHOP 2, 14 BLACK HAWK BOULEVARD THURINGOWA CENTRAL 4817",
+    "locID": "LOC000145490333",
+    "tech": "FTTP",
+    "upgrade": "FTTP_NA",
+    "gnaf_pid": "GAQLD163302791",
+    "tech_change_status": "Previous Tech Disconnected",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     146.72184366,
+     -19.3210547
+    ]
+   },
+   "properties": {
+    "name": "SHOP 3, 14 BLACK HAWK BOULEVARD THURINGOWA CENTRAL 4817",
+    "locID": "LOC000145490346",
+    "tech": "FTTN",
+    "upgrade": "FTTP_SA",
+    "gnaf_pid": "GAQLD163302792",
+    "tech_change_status": "Eligible to Order",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15095,7 +15049,8 @@
     "gnaf_pid": "GAQLD163317168",
     "tech_change_status": "Eligible to Order",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -15109,13 +15064,11 @@
    },
    "properties": {
     "name": "LOT 1 RIVERWAY DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000129726969",
-    "tech": "FTTN",
-    "upgrade": "FTTP_SA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163317169",
-    "tech_change_status": "Eligible to Order",
-    "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "match": "unknown"
    }
   },
   {
@@ -15149,12 +15102,12 @@
    },
    "properties": {
     "name": "UNIT 10, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942024",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15168,12 +15121,12 @@
    },
    "properties": {
     "name": "UNIT 11, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942025",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15187,12 +15140,12 @@
    },
    "properties": {
     "name": "UNIT 12, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942026",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15206,12 +15159,12 @@
    },
    "properties": {
     "name": "UNIT 13, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942027",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15225,12 +15178,12 @@
    },
    "properties": {
     "name": "UNIT 14, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942028",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15249,7 +15202,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942029",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15268,7 +15222,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942030",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15282,12 +15237,12 @@
    },
    "properties": {
     "name": "UNIT 1, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942031",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15306,7 +15261,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942032",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15320,12 +15276,13 @@
    },
    "properties": {
     "name": "SHOP 2, 22 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159709167",
+    "locID": "LOC000145480771",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942033",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15339,12 +15296,12 @@
    },
    "properties": {
     "name": "UNIT 2, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942034",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15363,7 +15320,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942035",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15377,12 +15335,13 @@
    },
    "properties": {
     "name": "UNIT 3, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": "LOC000145490712",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942037",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15396,12 +15355,13 @@
    },
    "properties": {
     "name": "SHOP 4, 12 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145481789",
+    "locID": "LOC000145481743",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942038",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15415,12 +15375,12 @@
    },
    "properties": {
     "name": "UNIT 4, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942039",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15439,7 +15399,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942040",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15453,12 +15414,13 @@
    },
    "properties": {
     "name": "UNIT 5, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": "LOC000145490670",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942041",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15477,7 +15439,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942042",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15491,12 +15454,13 @@
    },
    "properties": {
     "name": "UNIT 6, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": "LOC000145490586",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942043",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15515,7 +15479,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942044",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15529,12 +15494,12 @@
    },
    "properties": {
     "name": "UNIT 7, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942045",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15548,12 +15513,12 @@
    },
    "properties": {
     "name": "UNIT 8, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942046",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15567,12 +15532,12 @@
    },
    "properties": {
     "name": "UNIT 9, 52 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000168133847",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD424942047",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -15586,10 +15551,11 @@
    },
    "properties": {
     "name": "3A MORNINGTON COURT THURINGOWA CENTRAL 4817",
-    "locID": "LOC000081651283",
+    "locID": "LOC000129606935",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425175060"
+    "gnaf_pid": "GAQLD425175060",
+    "match": "exact"
    }
   },
   {
@@ -15603,12 +15569,12 @@
    },
    "properties": {
     "name": "1A SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159758075",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425267134",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building-entry"
    }
   },
   {
@@ -15622,12 +15588,13 @@
    },
    "properties": {
     "name": "1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
+    "locID": "LOC000145489032",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425267135",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15646,7 +15613,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425426500",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15660,12 +15628,11 @@
    },
    "properties": {
     "name": "42 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000145489890",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425429364",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -15684,7 +15651,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642679",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15703,7 +15671,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642680",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15722,7 +15691,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642681",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15741,7 +15711,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642682",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15760,7 +15731,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642683",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15779,7 +15751,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642684",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15798,7 +15771,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642685",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15817,7 +15791,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642686",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15836,7 +15811,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642687",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15855,7 +15831,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642688",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15874,7 +15851,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642689",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15893,7 +15871,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642690",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15912,7 +15891,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642691",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15931,7 +15911,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642692",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15950,7 +15931,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642693",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15969,7 +15951,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642694",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -15988,7 +15971,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642695",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16007,7 +15991,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642696",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16026,7 +16011,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642697",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16045,7 +16031,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642698",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16064,7 +16051,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642699",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16083,7 +16071,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642700",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16102,7 +16091,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642701",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16121,7 +16111,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642702",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16140,7 +16131,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642703",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16159,7 +16151,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642704",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16178,7 +16171,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642705",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16197,7 +16191,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642706",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16216,7 +16211,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642707",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16230,12 +16226,14 @@
    },
    "properties": {
     "name": "UNIT 130, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
+    "locID": "LOC000145488980",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642708",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -16254,7 +16252,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642709",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16268,12 +16267,11 @@
    },
    "properties": {
     "name": "UNIT 132, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642710",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16292,7 +16290,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642711",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16311,7 +16310,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642712",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16330,7 +16330,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642713",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16344,12 +16345,13 @@
    },
    "properties": {
     "name": "UNIT 136, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
+    "locID": "LOC000145489343",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642714",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16368,7 +16370,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642715",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16387,7 +16390,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642716",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16406,7 +16410,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642717",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16425,7 +16430,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642718",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16439,12 +16445,11 @@
    },
    "properties": {
     "name": "UNIT 141, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642719",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16458,12 +16463,11 @@
    },
    "properties": {
     "name": "UNIT 142, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642720",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16477,12 +16481,14 @@
    },
    "properties": {
     "name": "UNIT 143, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
+    "locID": "LOC000145489239",
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642721",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Planned",
+    "program_type": "On-Demand N2P SDU/MDU Simple",
+    "target_eligibility_quarter": "Jun 2029",
+    "match": "exact"
    }
   },
   {
@@ -16496,12 +16502,11 @@
    },
    "properties": {
     "name": "UNIT 144, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642722",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16515,12 +16520,11 @@
    },
    "properties": {
     "name": "UNIT 145, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642723",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16534,12 +16538,11 @@
    },
    "properties": {
     "name": "UNIT 146, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642724",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16558,7 +16561,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642725",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16572,12 +16576,11 @@
    },
    "properties": {
     "name": "UNIT 148, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642726",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16591,12 +16594,11 @@
    },
    "properties": {
     "name": "UNIT 149, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642727",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16615,7 +16617,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642728",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16634,7 +16637,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642729",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16653,7 +16657,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642730",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16672,7 +16677,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642731",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16686,12 +16692,11 @@
    },
    "properties": {
     "name": "UNIT 154, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642732",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16710,7 +16715,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642733",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16729,7 +16735,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642734",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16743,12 +16750,11 @@
    },
    "properties": {
     "name": "UNIT 157, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642735",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16762,12 +16768,11 @@
    },
    "properties": {
     "name": "UNIT 158, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642736",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16781,12 +16786,11 @@
    },
    "properties": {
     "name": "UNIT 159, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642737",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16800,12 +16804,11 @@
    },
    "properties": {
     "name": "UNIT 160, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642738",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16819,12 +16822,11 @@
    },
    "properties": {
     "name": "UNIT 161, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642739",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16843,7 +16845,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642740",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16862,7 +16865,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642741",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16881,7 +16885,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642742",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16895,12 +16900,11 @@
    },
    "properties": {
     "name": "UNIT 165, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642743",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16914,12 +16918,12 @@
    },
    "properties": {
     "name": "UNIT 166, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
+    "locID": "LOC000145488998",
     "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642744",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -16933,12 +16937,11 @@
    },
    "properties": {
     "name": "UNIT 167, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642745",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16952,12 +16955,11 @@
    },
    "properties": {
     "name": "UNIT 168, 1B SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000170272889",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD425642746",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -16976,7 +16978,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD425642747",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -16990,10 +16993,11 @@
    },
    "properties": {
     "name": "116 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000091230424",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425755187"
+    "gnaf_pid": "GAQLD425755187",
+    "match": "nearby"
    }
   },
   {
@@ -17012,7 +17016,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719084630",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17026,12 +17031,12 @@
    },
    "properties": {
     "name": "UNIT 131, 1A SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159758075",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719084895",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -17045,12 +17050,12 @@
    },
    "properties": {
     "name": "UNIT 137, 1A SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159758075",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719084896",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -17069,7 +17074,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719085829",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17088,7 +17094,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719086429",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17107,7 +17114,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719086702",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17126,7 +17134,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719086856",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17145,7 +17154,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719086890",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17164,7 +17174,8 @@
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719087316",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "program_type": "Customer-initiated N2P MDU Complex",
+    "match": "exact"
    }
   },
   {
@@ -17178,12 +17189,12 @@
    },
    "properties": {
     "name": "UNIT 129, 1A SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000159758075",
+    "locID": null,
     "tech": "FTTN",
     "upgrade": "FTTP_NA",
     "gnaf_pid": "GAQLD719087582",
     "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "building"
    }
   },
   {
@@ -17197,10 +17208,11 @@
    },
    "properties": {
     "name": "SHOP 1F, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562085"
+    "gnaf_pid": "GAQLD719562085",
+    "match": "nearby"
    }
   },
   {
@@ -17214,11 +17226,11 @@
    },
    "properties": {
     "name": "SHOP 1, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000174946384",
-    "tech": "FTTP",
+    "locID": "LOC000138058995",
+    "tech": "FTTB",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719562131",
-    "tech_change_status": "Previous Tech Disconnected"
+    "match": "exact"
    }
   },
   {
@@ -17235,7 +17247,8 @@
     "locID": "LOC000138066620",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562340"
+    "gnaf_pid": "GAQLD719562340",
+    "match": "exact"
    }
   },
   {
@@ -17252,7 +17265,8 @@
     "locID": "LOC100069216788",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562342"
+    "gnaf_pid": "GAQLD719562342",
+    "match": "exact"
    }
   },
   {
@@ -17266,12 +17280,11 @@
    },
    "properties": {
     "name": "UNIT 10, 26 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350245",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719562438",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -17288,7 +17301,8 @@
     "locID": "LOC100069216800",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562455"
+    "gnaf_pid": "GAQLD719562455",
+    "match": "exact"
    }
   },
   {
@@ -17305,7 +17319,8 @@
     "locID": "LOC000173581232",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562461"
+    "gnaf_pid": "GAQLD719562461",
+    "match": "exact"
    }
   },
   {
@@ -17340,7 +17355,8 @@
     "locID": "LOC000175939707",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562463"
+    "gnaf_pid": "GAQLD719562463",
+    "match": "exact"
    }
   },
   {
@@ -17357,7 +17373,8 @@
     "locID": "LOC000138066961",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562512"
+    "gnaf_pid": "GAQLD719562512",
+    "match": "exact"
    }
   },
   {
@@ -17374,7 +17391,8 @@
     "locID": "LOC100069216648",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562513"
+    "gnaf_pid": "GAQLD719562513",
+    "match": "exact"
    }
   },
   {
@@ -17391,7 +17409,8 @@
     "locID": "LOC000138066855",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719562514"
+    "gnaf_pid": "GAQLD719562514",
+    "match": "exact"
    }
   },
   {
@@ -17408,7 +17427,8 @@
     "locID": "LOC100069216828",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563076"
+    "gnaf_pid": "GAQLD719563076",
+    "match": "exact"
    }
   },
   {
@@ -17425,7 +17445,8 @@
     "locID": "LOC100069216774",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563077"
+    "gnaf_pid": "GAQLD719563077",
+    "match": "exact"
    }
   },
   {
@@ -17442,7 +17463,8 @@
     "locID": "LOC100069216761",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563078"
+    "gnaf_pid": "GAQLD719563078",
+    "match": "exact"
    }
   },
   {
@@ -17459,7 +17481,8 @@
     "locID": "LOC000138066864",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563090"
+    "gnaf_pid": "GAQLD719563090",
+    "match": "exact"
    }
   },
   {
@@ -17476,7 +17499,8 @@
     "locID": "LOC000138066758",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563091"
+    "gnaf_pid": "GAQLD719563091",
+    "match": "exact"
    }
   },
   {
@@ -17493,7 +17517,8 @@
     "locID": "LOC000138066696",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563093"
+    "gnaf_pid": "GAQLD719563093",
+    "match": "exact"
    }
   },
   {
@@ -17510,7 +17535,8 @@
     "locID": "LOC000138066445",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563094"
+    "gnaf_pid": "GAQLD719563094",
+    "match": "exact"
    }
   },
   {
@@ -17524,10 +17550,11 @@
    },
    "properties": {
     "name": "SHOP 185, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563102"
+    "gnaf_pid": "GAQLD719563102",
+    "match": "nearby"
    }
   },
   {
@@ -17544,7 +17571,8 @@
     "locID": "LOC000138066302",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563103"
+    "gnaf_pid": "GAQLD719563103",
+    "match": "exact"
    }
   },
   {
@@ -17561,7 +17589,8 @@
     "locID": "LOC000138066654",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563104"
+    "gnaf_pid": "GAQLD719563104",
+    "match": "exact"
    }
   },
   {
@@ -17575,10 +17604,11 @@
    },
    "properties": {
     "name": "SHOP 18, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000174748826",
+    "locID": "LOC000138066360",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563146"
+    "gnaf_pid": "GAQLD719563146",
+    "match": "exact"
    }
   },
   {
@@ -17592,12 +17622,11 @@
    },
    "properties": {
     "name": "26 SPORTING DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000095350245",
-    "tech": "FTTN",
-    "upgrade": "FTTP_NA",
+    "locID": null,
+    "tech": "NULL",
+    "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719563531",
-    "tech_change_status": "MDU Complex Eligible To Apply",
-    "program_type": "Customer-initiated N2P MDU Complex"
+    "match": "unknown"
    }
   },
   {
@@ -17615,7 +17644,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719563556",
-    "tech_change_status": "Previous Tech Disconnected"
+    "match": "exact"
    }
   },
   {
@@ -17629,10 +17658,11 @@
    },
    "properties": {
     "name": "SHOP 159, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719563557"
+    "gnaf_pid": "GAQLD719563557",
+    "match": "nearby"
    }
   },
   {
@@ -17649,7 +17679,8 @@
     "locID": "LOC000174748826",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564152"
+    "gnaf_pid": "GAQLD719564152",
+    "match": "exact"
    }
   },
   {
@@ -17663,10 +17694,11 @@
    },
    "properties": {
     "name": "SHOP 123, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000188697646",
+    "locID": "LOC000138066727",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564161"
+    "gnaf_pid": "GAQLD719564161",
+    "match": "exact"
    }
   },
   {
@@ -17680,10 +17712,11 @@
    },
    "properties": {
     "name": "SHOP 3, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000177501206",
+    "locID": "LOC000138059010",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564162"
+    "gnaf_pid": "GAQLD719564162",
+    "match": "exact"
    }
   },
   {
@@ -17700,7 +17733,8 @@
     "locID": "LOC000138066325",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564163"
+    "gnaf_pid": "GAQLD719564163",
+    "match": "exact"
    }
   },
   {
@@ -17717,7 +17751,8 @@
     "locID": "LOC000138066683",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564164"
+    "gnaf_pid": "GAQLD719564164",
+    "match": "exact"
    }
   },
   {
@@ -17734,7 +17769,8 @@
     "locID": "LOC000138066394",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564165"
+    "gnaf_pid": "GAQLD719564165",
+    "match": "exact"
    }
   },
   {
@@ -17751,7 +17787,8 @@
     "locID": "LOC100069216653",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564166"
+    "gnaf_pid": "GAQLD719564166",
+    "match": "exact"
    }
   },
   {
@@ -17765,10 +17802,11 @@
    },
    "properties": {
     "name": "SHOP 158, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564176"
+    "gnaf_pid": "GAQLD719564176",
+    "match": "nearby"
    }
   },
   {
@@ -17785,7 +17823,8 @@
     "locID": "LOC000174212697",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564177"
+    "gnaf_pid": "GAQLD719564177",
+    "match": "exact"
    }
   },
   {
@@ -17802,7 +17841,8 @@
     "locID": "LOC000169985575",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564178"
+    "gnaf_pid": "GAQLD719564178",
+    "match": "exact"
    }
   },
   {
@@ -17819,7 +17859,8 @@
     "locID": "LOC000138066547",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564179"
+    "gnaf_pid": "GAQLD719564179",
+    "match": "exact"
    }
   },
   {
@@ -17833,10 +17874,11 @@
    },
    "properties": {
     "name": "KIOSK 2F, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564180"
+    "gnaf_pid": "GAQLD719564180",
+    "match": "nearby"
    }
   },
   {
@@ -17853,7 +17895,8 @@
     "locID": "LOC000138066292",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564181"
+    "gnaf_pid": "GAQLD719564181",
+    "match": "exact"
    }
   },
   {
@@ -17870,7 +17913,8 @@
     "locID": "LOC000138066743",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564182"
+    "gnaf_pid": "GAQLD719564182",
+    "match": "exact"
    }
   },
   {
@@ -17887,7 +17931,8 @@
     "locID": "LOC000138066409",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564183"
+    "gnaf_pid": "GAQLD719564183",
+    "match": "exact"
    }
   },
   {
@@ -17904,7 +17949,8 @@
     "locID": "LOC100069216607",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564184"
+    "gnaf_pid": "GAQLD719564184",
+    "match": "exact"
    }
   },
   {
@@ -17921,7 +17967,8 @@
     "locID": "LOC000177656068",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564616"
+    "gnaf_pid": "GAQLD719564616",
+    "match": "exact"
    }
   },
   {
@@ -17935,10 +17982,11 @@
    },
    "properties": {
     "name": "SHOP 163, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564617"
+    "gnaf_pid": "GAQLD719564617",
+    "match": "nearby"
    }
   },
   {
@@ -17952,10 +18000,11 @@
    },
    "properties": {
     "name": "SHOP 160, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564618"
+    "gnaf_pid": "GAQLD719564618",
+    "match": "nearby"
    }
   },
   {
@@ -17972,7 +18021,8 @@
     "locID": "LOC000176845250",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564619"
+    "gnaf_pid": "GAQLD719564619",
+    "match": "exact"
    }
   },
   {
@@ -17989,7 +18039,8 @@
     "locID": "LOC000138066649",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564620"
+    "gnaf_pid": "GAQLD719564620",
+    "match": "exact"
    }
   },
   {
@@ -18006,7 +18057,8 @@
     "locID": "LOC000177501206",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564621"
+    "gnaf_pid": "GAQLD719564621",
+    "match": "exact"
    }
   },
   {
@@ -18020,10 +18072,11 @@
    },
    "properties": {
     "name": "SHOP 176, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564622"
+    "gnaf_pid": "GAQLD719564622",
+    "match": "nearby"
    }
   },
   {
@@ -18040,7 +18093,8 @@
     "locID": "LOC000138066974",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564678"
+    "gnaf_pid": "GAQLD719564678",
+    "match": "exact"
    }
   },
   {
@@ -18057,7 +18111,8 @@
     "locID": "LOC000138066271",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719564679"
+    "gnaf_pid": "GAQLD719564679",
+    "match": "exact"
    }
   },
   {
@@ -18074,7 +18129,8 @@
     "locID": "LOC000138066506",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565272"
+    "gnaf_pid": "GAQLD719565272",
+    "match": "exact"
    }
   },
   {
@@ -18088,10 +18144,11 @@
    },
    "properties": {
     "name": "SHOP 193, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000186534311",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565273"
+    "gnaf_pid": "GAQLD719565273",
+    "match": "nearby"
    }
   },
   {
@@ -18105,10 +18162,11 @@
    },
    "properties": {
     "name": "SHOP 112, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565282"
+    "gnaf_pid": "GAQLD719565282",
+    "match": "nearby"
    }
   },
   {
@@ -18122,10 +18180,11 @@
    },
    "properties": {
     "name": "SHOP 9F, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565283"
+    "gnaf_pid": "GAQLD719565283",
+    "match": "nearby"
    }
   },
   {
@@ -18142,7 +18201,8 @@
     "locID": "LOC100069216669",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565284"
+    "gnaf_pid": "GAQLD719565284",
+    "match": "exact"
    }
   },
   {
@@ -18156,10 +18216,11 @@
    },
    "properties": {
     "name": "SHOP 173, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565290"
+    "gnaf_pid": "GAQLD719565290",
+    "match": "nearby"
    }
   },
   {
@@ -18173,10 +18234,11 @@
    },
    "properties": {
     "name": "SHOP 167, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC100069216735",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565291"
+    "gnaf_pid": "GAQLD719565291",
+    "match": "nearby"
    }
   },
   {
@@ -18190,10 +18252,11 @@
    },
    "properties": {
     "name": "SHOP 17, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000174212697",
+    "locID": "LOC000138066356",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565292"
+    "gnaf_pid": "GAQLD719565292",
+    "match": "exact"
    }
   },
   {
@@ -18210,7 +18273,8 @@
     "locID": "LOC000138066497",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565293"
+    "gnaf_pid": "GAQLD719565293",
+    "match": "exact"
    }
   },
   {
@@ -18227,7 +18291,8 @@
     "locID": "LOC000138066450",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565294"
+    "gnaf_pid": "GAQLD719565294",
+    "match": "exact"
    }
   },
   {
@@ -18241,10 +18306,11 @@
    },
    "properties": {
     "name": "SHOP 22, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565295"
+    "gnaf_pid": "GAQLD719565295",
+    "match": "nearby"
    }
   },
   {
@@ -18261,7 +18327,8 @@
     "locID": "LOC000138066801",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565296"
+    "gnaf_pid": "GAQLD719565296",
+    "match": "exact"
    }
   },
   {
@@ -18278,7 +18345,8 @@
     "locID": "LOC000138066677",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565378"
+    "gnaf_pid": "GAQLD719565378",
+    "match": "exact"
    }
   },
   {
@@ -18295,7 +18363,8 @@
     "locID": "LOC000138066534",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565482"
+    "gnaf_pid": "GAQLD719565482",
+    "match": "exact"
    }
   },
   {
@@ -18312,7 +18381,8 @@
     "locID": "LOC100069216844",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565611"
+    "gnaf_pid": "GAQLD719565611",
+    "match": "exact"
    }
   },
   {
@@ -18329,7 +18399,8 @@
     "locID": "LOC000138066568",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565724"
+    "gnaf_pid": "GAQLD719565724",
+    "match": "exact"
    }
   },
   {
@@ -18346,7 +18417,8 @@
     "locID": "LOC000138066829",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565725"
+    "gnaf_pid": "GAQLD719565725",
+    "match": "exact"
    }
   },
   {
@@ -18363,7 +18435,8 @@
     "locID": "LOC000172604533",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565734"
+    "gnaf_pid": "GAQLD719565734",
+    "match": "exact"
    }
   },
   {
@@ -18397,7 +18470,8 @@
     "locID": "LOC000170008265",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565736"
+    "gnaf_pid": "GAQLD719565736",
+    "match": "exact"
    }
   },
   {
@@ -18414,7 +18488,8 @@
     "locID": "LOC000138066919",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565737"
+    "gnaf_pid": "GAQLD719565737",
+    "match": "exact"
    }
   },
   {
@@ -18431,7 +18506,8 @@
     "locID": "LOC000138066704",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565738"
+    "gnaf_pid": "GAQLD719565738",
+    "match": "exact"
    }
   },
   {
@@ -18448,7 +18524,8 @@
     "locID": "LOC100069216837",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565739"
+    "gnaf_pid": "GAQLD719565739",
+    "match": "exact"
    }
   },
   {
@@ -18465,7 +18542,8 @@
     "locID": "LOC000138066552",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565790"
+    "gnaf_pid": "GAQLD719565790",
+    "match": "exact"
    }
   },
   {
@@ -18482,7 +18560,8 @@
     "locID": "LOC000138066988",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565792"
+    "gnaf_pid": "GAQLD719565792",
+    "match": "exact"
    }
   },
   {
@@ -18499,7 +18578,8 @@
     "locID": "LOC000138066893",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719565793"
+    "gnaf_pid": "GAQLD719565793",
+    "match": "exact"
    }
   },
   {
@@ -18516,7 +18596,8 @@
     "locID": "LOC000172890861",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566359"
+    "gnaf_pid": "GAQLD719566359",
+    "match": "exact"
    }
   },
   {
@@ -18533,7 +18614,8 @@
     "locID": "LOC100069216816",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566360"
+    "gnaf_pid": "GAQLD719566360",
+    "match": "exact"
    }
   },
   {
@@ -18550,7 +18632,8 @@
     "locID": "LOC000171953829",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566361"
+    "gnaf_pid": "GAQLD719566361",
+    "match": "exact"
    }
   },
   {
@@ -18567,7 +18650,8 @@
     "locID": "LOC100069216630",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566376"
+    "gnaf_pid": "GAQLD719566376",
+    "match": "exact"
    }
   },
   {
@@ -18581,10 +18665,11 @@
    },
    "properties": {
     "name": "SHOP 125, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566377"
+    "gnaf_pid": "GAQLD719566377",
+    "match": "nearby"
    }
   },
   {
@@ -18598,10 +18683,11 @@
    },
    "properties": {
     "name": "SHOP 2K, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566378"
+    "gnaf_pid": "GAQLD719566378",
+    "match": "nearby"
    }
   },
   {
@@ -18618,7 +18704,8 @@
     "locID": "LOC000138066484",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566386"
+    "gnaf_pid": "GAQLD719566386",
+    "match": "exact"
    }
   },
   {
@@ -18635,7 +18722,8 @@
     "locID": "LOC000175072998",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566387"
+    "gnaf_pid": "GAQLD719566387",
+    "match": "exact"
    }
   },
   {
@@ -18667,10 +18755,11 @@
    },
    "properties": {
     "name": "SHOP 162, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566389"
+    "gnaf_pid": "GAQLD719566389",
+    "match": "nearby"
    }
   },
   {
@@ -18684,10 +18773,11 @@
    },
    "properties": {
     "name": "SHOP 161, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566390"
+    "gnaf_pid": "GAQLD719566390",
+    "match": "nearby"
    }
   },
   {
@@ -18704,7 +18794,8 @@
     "locID": "LOC000171745695",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566391"
+    "gnaf_pid": "GAQLD719566391",
+    "match": "exact"
    }
   },
   {
@@ -18721,7 +18812,8 @@
     "locID": "LOC000138066762",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566392"
+    "gnaf_pid": "GAQLD719566392",
+    "match": "exact"
    }
   },
   {
@@ -18738,7 +18830,8 @@
     "locID": "LOC000138059023",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566393"
+    "gnaf_pid": "GAQLD719566393",
+    "match": "exact"
    }
   },
   {
@@ -18752,10 +18845,11 @@
    },
    "properties": {
     "name": "KIOSK 4, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000172760816",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566394"
+    "gnaf_pid": "GAQLD719566394",
+    "match": "nearby"
    }
   },
   {
@@ -18772,7 +18866,8 @@
     "locID": "LOC000138066285",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566474"
+    "gnaf_pid": "GAQLD719566474",
+    "match": "exact"
    }
   },
   {
@@ -18789,7 +18884,8 @@
     "locID": "LOC000138066478",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566810"
+    "gnaf_pid": "GAQLD719566810",
+    "match": "exact"
    }
   },
   {
@@ -18803,10 +18899,11 @@
    },
    "properties": {
     "name": "SHOP 19, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000172890861",
+    "locID": "LOC000138066373",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566811"
+    "gnaf_pid": "GAQLD719566811",
+    "match": "exact"
    }
   },
   {
@@ -18823,7 +18920,8 @@
     "locID": "LOC000138066421",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566812"
+    "gnaf_pid": "GAQLD719566812",
+    "match": "exact"
    }
   },
   {
@@ -18840,7 +18938,8 @@
     "locID": "LOC000138067003",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566813"
+    "gnaf_pid": "GAQLD719566813",
+    "match": "exact"
    }
   },
   {
@@ -18854,10 +18953,11 @@
    },
    "properties": {
     "name": "SHOP 2L, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566857"
+    "gnaf_pid": "GAQLD719566857",
+    "match": "nearby"
    }
   },
   {
@@ -18874,7 +18974,8 @@
     "locID": "LOC100069216624",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719566858"
+    "gnaf_pid": "GAQLD719566858",
+    "match": "exact"
    }
   },
   {
@@ -18891,7 +18992,8 @@
     "locID": "LOC000173252247",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567420"
+    "gnaf_pid": "GAQLD719567420",
+    "match": "exact"
    }
   },
   {
@@ -18905,10 +19007,11 @@
    },
    "properties": {
     "name": "SHOP 188, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567421"
+    "gnaf_pid": "GAQLD719567421",
+    "match": "nearby"
    }
   },
   {
@@ -18922,10 +19025,11 @@
    },
    "properties": {
     "name": "SHOP 106, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000186986458",
+    "locID": "LOC000138066903",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567432"
+    "gnaf_pid": "GAQLD719567432",
+    "match": "exact"
    }
   },
   {
@@ -18942,7 +19046,8 @@
     "locID": "LOC100069216598",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567443"
+    "gnaf_pid": "GAQLD719567443",
+    "match": "exact"
    }
   },
   {
@@ -18976,7 +19081,8 @@
     "locID": "LOC000138066942",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567445"
+    "gnaf_pid": "GAQLD719567445",
+    "match": "exact"
    }
   },
   {
@@ -18993,7 +19099,8 @@
     "locID": "LOC000138066413",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567446"
+    "gnaf_pid": "GAQLD719567446",
+    "match": "exact"
    }
   },
   {
@@ -19010,7 +19117,8 @@
     "locID": "LOC000138066926",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567491"
+    "gnaf_pid": "GAQLD719567491",
+    "match": "exact"
    }
   },
   {
@@ -19024,10 +19132,11 @@
    },
    "properties": {
     "name": "SHOP 37, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567528"
+    "gnaf_pid": "GAQLD719567528",
+    "match": "nearby"
    }
   },
   {
@@ -19044,7 +19153,8 @@
     "locID": "LOC000171300371",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567529"
+    "gnaf_pid": "GAQLD719567529",
+    "match": "exact"
    }
   },
   {
@@ -19061,7 +19171,8 @@
     "locID": "LOC100069216703",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567897"
+    "gnaf_pid": "GAQLD719567897",
+    "match": "exact"
    }
   },
   {
@@ -19078,7 +19189,8 @@
     "locID": "LOC000138066631",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567904"
+    "gnaf_pid": "GAQLD719567904",
+    "match": "exact"
    }
   },
   {
@@ -19095,7 +19207,8 @@
     "locID": "LOC000173955970",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567911"
+    "gnaf_pid": "GAQLD719567911",
+    "match": "exact"
    }
   },
   {
@@ -19112,7 +19225,8 @@
     "locID": "LOC000138066612",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567912"
+    "gnaf_pid": "GAQLD719567912",
+    "match": "exact"
    }
   },
   {
@@ -19129,7 +19243,8 @@
     "locID": "LOC000172894379",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567913"
+    "gnaf_pid": "GAQLD719567913",
+    "match": "exact"
    }
   },
   {
@@ -19143,10 +19258,11 @@
    },
    "properties": {
     "name": "SHOP 3K, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567946"
+    "gnaf_pid": "GAQLD719567946",
+    "match": "nearby"
    }
   },
   {
@@ -19160,10 +19276,11 @@
    },
    "properties": {
     "name": "SHOP 137A, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567947"
+    "gnaf_pid": "GAQLD719567947",
+    "match": "nearby"
    }
   },
   {
@@ -19180,7 +19297,8 @@
     "locID": "LOC000138066736",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567948"
+    "gnaf_pid": "GAQLD719567948",
+    "match": "exact"
    }
   },
   {
@@ -19197,7 +19315,8 @@
     "locID": "LOC000174065513",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567949"
+    "gnaf_pid": "GAQLD719567949",
+    "match": "exact"
    }
   },
   {
@@ -19214,7 +19333,8 @@
     "locID": "LOC000169860266",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719567950"
+    "gnaf_pid": "GAQLD719567950",
+    "match": "exact"
    }
   },
   {
@@ -19231,7 +19351,8 @@
     "locID": "LOC100069216790",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568481"
+    "gnaf_pid": "GAQLD719568481",
+    "match": "exact"
    }
   },
   {
@@ -19248,7 +19369,8 @@
     "locID": "LOC000173667255",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568496"
+    "gnaf_pid": "GAQLD719568496",
+    "match": "exact"
    }
   },
   {
@@ -19265,7 +19387,8 @@
     "locID": "LOC100069216579",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568497"
+    "gnaf_pid": "GAQLD719568497",
+    "match": "exact"
    }
   },
   {
@@ -19282,7 +19405,8 @@
     "locID": "LOC000138066789",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568498"
+    "gnaf_pid": "GAQLD719568498",
+    "match": "exact"
    }
   },
   {
@@ -19299,7 +19423,8 @@
     "locID": "LOC100069216757",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568503"
+    "gnaf_pid": "GAQLD719568503",
+    "match": "exact"
    }
   },
   {
@@ -19313,10 +19438,11 @@
    },
    "properties": {
     "name": "SHOP 136, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000138066599",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568504"
+    "gnaf_pid": "GAQLD719568504",
+    "match": "nearby"
    }
   },
   {
@@ -19333,7 +19459,8 @@
     "locID": "LOC100069216676",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568505"
+    "gnaf_pid": "GAQLD719568505",
+    "match": "exact"
    }
   },
   {
@@ -19350,7 +19477,8 @@
     "locID": "LOC000138066770",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568506"
+    "gnaf_pid": "GAQLD719568506",
+    "match": "exact"
    }
   },
   {
@@ -19367,7 +19495,8 @@
     "locID": "LOC000138066838",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568507"
+    "gnaf_pid": "GAQLD719568507",
+    "match": "exact"
    }
   },
   {
@@ -19384,7 +19513,8 @@
     "locID": "LOC000138066957",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568508"
+    "gnaf_pid": "GAQLD719568508",
+    "match": "exact"
    }
   },
   {
@@ -19398,10 +19528,11 @@
    },
    "properties": {
     "name": "SHOP 170, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568553"
+    "gnaf_pid": "GAQLD719568553",
+    "match": "nearby"
    }
   },
   {
@@ -19418,7 +19549,8 @@
     "locID": "LOC000170669762",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568942"
+    "gnaf_pid": "GAQLD719568942",
+    "match": "exact"
    }
   },
   {
@@ -19432,10 +19564,11 @@
    },
    "properties": {
     "name": "SHOP 26, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568943"
+    "gnaf_pid": "GAQLD719568943",
+    "match": "nearby"
    }
   },
   {
@@ -19452,7 +19585,8 @@
     "locID": "LOC000138059006",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568944"
+    "gnaf_pid": "GAQLD719568944",
+    "match": "exact"
    }
   },
   {
@@ -19469,7 +19603,8 @@
     "locID": "LOC100069216719",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568945"
+    "gnaf_pid": "GAQLD719568945",
+    "match": "exact"
    }
   },
   {
@@ -19483,10 +19618,11 @@
    },
    "properties": {
     "name": "SHOP 189, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568946"
+    "gnaf_pid": "GAQLD719568946",
+    "match": "nearby"
    }
   },
   {
@@ -19503,7 +19639,8 @@
     "locID": "LOC100069216580",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568982"
+    "gnaf_pid": "GAQLD719568982",
+    "match": "exact"
    }
   },
   {
@@ -19520,7 +19657,8 @@
     "locID": "LOC000138066886",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719568983"
+    "gnaf_pid": "GAQLD719568983",
+    "match": "exact"
    }
   },
   {
@@ -19537,7 +19675,8 @@
     "locID": "LOC000138066523",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569499"
+    "gnaf_pid": "GAQLD719569499",
+    "match": "exact"
    }
   },
   {
@@ -19554,7 +19693,8 @@
     "locID": "LOC000138066935",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569510"
+    "gnaf_pid": "GAQLD719569510",
+    "match": "exact"
    }
   },
   {
@@ -19586,10 +19726,11 @@
    },
    "properties": {
     "name": "SHOP 7F, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569512"
+    "gnaf_pid": "GAQLD719569512",
+    "match": "nearby"
    }
   },
   {
@@ -19623,7 +19764,8 @@
     "locID": "LOC000138066466",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569514"
+    "gnaf_pid": "GAQLD719569514",
+    "match": "exact"
    }
   },
   {
@@ -19640,7 +19782,8 @@
     "locID": "LOC100069216551",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569515"
+    "gnaf_pid": "GAQLD719569515",
+    "match": "exact"
    }
   },
   {
@@ -19657,7 +19800,8 @@
     "locID": "LOC000138066432",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569516"
+    "gnaf_pid": "GAQLD719569516",
+    "match": "exact"
    }
   },
   {
@@ -19674,7 +19818,8 @@
     "locID": "LOC000138066872",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569517"
+    "gnaf_pid": "GAQLD719569517",
+    "match": "exact"
    }
   },
   {
@@ -19691,7 +19836,8 @@
     "locID": "LOC100069216726",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569518"
+    "gnaf_pid": "GAQLD719569518",
+    "match": "exact"
    }
   },
   {
@@ -19705,10 +19851,11 @@
    },
    "properties": {
     "name": "SHOP 164, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569527"
+    "gnaf_pid": "GAQLD719569527",
+    "match": "nearby"
    }
   },
   {
@@ -19725,7 +19872,8 @@
     "locID": "LOC000173481796",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569528"
+    "gnaf_pid": "GAQLD719569528",
+    "match": "exact"
    }
   },
   {
@@ -19742,7 +19890,8 @@
     "locID": "LOC000138066510",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569529"
+    "gnaf_pid": "GAQLD719569529",
+    "match": "exact"
    }
   },
   {
@@ -19759,7 +19908,8 @@
     "locID": "LOC000138066990",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569530"
+    "gnaf_pid": "GAQLD719569530",
+    "match": "exact"
    }
   },
   {
@@ -19776,7 +19926,8 @@
     "locID": "LOC000138066318",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569593"
+    "gnaf_pid": "GAQLD719569593",
+    "match": "exact"
    }
   },
   {
@@ -19790,10 +19941,11 @@
    },
    "properties": {
     "name": "SHOP 25C, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569595"
+    "gnaf_pid": "GAQLD719569595",
+    "match": "nearby"
    }
   },
   {
@@ -19810,7 +19962,8 @@
     "locID": "LOC000138066608",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569965"
+    "gnaf_pid": "GAQLD719569965",
+    "match": "exact"
    }
   },
   {
@@ -19824,10 +19977,11 @@
    },
    "properties": {
     "name": "SHOP 157, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569981"
+    "gnaf_pid": "GAQLD719569981",
+    "match": "nearby"
    }
   },
   {
@@ -19841,10 +19995,11 @@
    },
    "properties": {
     "name": "SHOP 24A, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000178803804",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569982"
+    "gnaf_pid": "GAQLD719569982",
+    "match": "nearby"
    }
   },
   {
@@ -19858,10 +20013,11 @@
    },
    "properties": {
     "name": "SHOP 2, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000174065513",
+    "locID": "LOC000173252268",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719569983"
+    "gnaf_pid": "GAQLD719569983",
+    "match": "exact"
    }
   },
   {
@@ -19878,7 +20034,8 @@
     "locID": "LOC000138066339",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719570016"
+    "gnaf_pid": "GAQLD719570016",
+    "match": "exact"
    }
   },
   {
@@ -19895,7 +20052,8 @@
     "locID": "LOC000138066840",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719570613"
+    "gnaf_pid": "GAQLD719570613",
+    "match": "exact"
    }
   },
   {
@@ -19946,7 +20104,8 @@
     "locID": "LOC000138066715",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719570616"
+    "gnaf_pid": "GAQLD719570616",
+    "match": "exact"
    }
   },
   {
@@ -19960,10 +20119,11 @@
    },
    "properties": {
     "name": "SHOP 168, 13 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000192821668",
+    "locID": "LOC100069216742",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719570624"
+    "gnaf_pid": "GAQLD719570624",
+    "match": "exact"
    }
   },
   {
@@ -19980,7 +20140,8 @@
     "locID": "LOC000175216352",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719570625"
+    "gnaf_pid": "GAQLD719570625",
+    "match": "exact"
    }
   },
   {
@@ -19997,7 +20158,8 @@
     "locID": "LOC000138066817",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719570626"
+    "gnaf_pid": "GAQLD719570626",
+    "match": "exact"
    }
   },
   {
@@ -20011,10 +20173,11 @@
    },
    "properties": {
     "name": "85 TAM O'SHANTER DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000052538893",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719632231"
+    "gnaf_pid": "GAQLD719632231",
+    "match": "nearby"
    }
   },
   {
@@ -20045,10 +20208,11 @@
    },
    "properties": {
     "name": "74 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000050766958",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719954645"
+    "gnaf_pid": "GAQLD719954645",
+    "match": "nearby"
    }
   },
   {
@@ -20085,7 +20249,8 @@
     "gnaf_pid": "GAQLD720729012",
     "tech_change_status": "Previous Tech Disconnected",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "NA"
+    "target_eligibility_quarter": "NA",
+    "match": "exact"
    }
   },
   {
@@ -20099,10 +20264,11 @@
    },
    "properties": {
     "name": "76 HERVEY RANGE ROAD THURINGOWA CENTRAL 4817",
-    "locID": "LOC000175216352",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720736024"
+    "gnaf_pid": "GAQLD720736024",
+    "match": "unknown"
    }
   },
   {
@@ -20133,10 +20299,11 @@
    },
    "properties": {
     "name": "1 KERN BROTHERS DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000061596242",
+    "locID": "LOC000135787679",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721189537"
+    "gnaf_pid": "GAQLD721189537",
+    "match": "exact"
    }
   },
   {
@@ -20150,10 +20317,11 @@
    },
    "properties": {
     "name": "24 THURINGOWA DRIVE THURINGOWA CENTRAL 4817",
-    "locID": "LOC000061654486",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721189757"
+    "gnaf_pid": "GAQLD721189757",
+    "match": "nearby"
    }
   }
  ]
