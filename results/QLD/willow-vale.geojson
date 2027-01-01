@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-12-16T11:30:53.805138",
+ "generated": "2027-01-01T23:22:50.326329",
  "suburb": "WILLOW VALE",
+ "matches_rechecked": "2027-01-01",
  "features": [
   {
    "type": "Feature",
@@ -228,7 +229,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155958613",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -263,7 +264,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155958615",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -399,10 +401,11 @@
    },
    "properties": {
     "name": "57 STUCKEY CLOSE WILLOW VALE 4209",
-    "locID": "LOC000187131634",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155959324"
+    "gnaf_pid": "GAQLD155959324",
+    "match": "building"
    }
   },
   {
@@ -683,7 +686,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155965046",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -718,7 +722,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155965048",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -928,7 +933,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155966049",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -980,24 +986,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155966055",
-    "tech_change_status": "Eligible to Order"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.26291716,
-     -27.8551754
-    ]
-   },
-   "properties": {
-    "name": "LOT 800 GALT ROAD WILLOW VALE 4209",
-    "locID": "LOC000014426253",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155966056"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -1032,7 +1022,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155966058",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -1050,7 +1041,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155966060",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -1189,7 +1180,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155967819",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -1259,7 +1250,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155967823",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -1294,7 +1285,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD155967826",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -1418,7 +1410,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD155967842",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -1643,7 +1636,8 @@
     "locID": "LOC000093717278",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155967879"
+    "gnaf_pid": "GAQLD155967879",
+    "match": "exact"
    }
   },
   {
@@ -1716,7 +1710,8 @@
     "gnaf_pid": "GAQLD155984785",
     "tech_change_status": "In Design",
     "program_type": "On-Demand N2P SDU/MDU Simple",
-    "target_eligibility_quarter": "Jun 2028"
+    "target_eligibility_quarter": "Jun 2028",
+    "match": "exact"
    }
   },
   {
@@ -1730,10 +1725,11 @@
    },
    "properties": {
     "name": "2 BAILEYS MOUNTAIN ROAD WILLOW VALE 4209",
-    "locID": "LOC000058729280",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155984786"
+    "gnaf_pid": "GAQLD155984786",
+    "match": "unknown"
    }
   },
   {
@@ -1875,7 +1871,8 @@
     "locID": "LOC000058729280",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD155984794"
+    "gnaf_pid": "GAQLD155984794",
+    "match": "exact"
    }
   },
   {
@@ -2051,7 +2048,8 @@
     "locID": "LOC000087272418",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD156054103"
+    "gnaf_pid": "GAQLD156054103",
+    "match": "exact"
    }
   },
   {
@@ -2172,7 +2170,8 @@
     "locID": "LOC000014426253",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD156057772"
+    "gnaf_pid": "GAQLD156057772",
+    "match": "exact"
    }
   },
   {
@@ -2470,7 +2469,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD157268482",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -2784,7 +2784,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD157289494",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -3148,7 +3149,8 @@
     "locID": "LOC000086538102",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160901279"
+    "gnaf_pid": "GAQLD160901279",
+    "match": "exact"
    }
   },
   {
@@ -3325,7 +3327,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD160946600",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -3432,7 +3435,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD160949609",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -3450,7 +3454,8 @@
     "tech": "SATELLITE",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD160951274",
-    "tech_change_status": "Not Planned"
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -3520,7 +3525,8 @@
     "locID": "LOC000035277048",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160960266"
+    "gnaf_pid": "GAQLD160960266",
+    "match": "exact"
    }
   },
   {
@@ -3609,7 +3615,8 @@
     "locID": "LOC000071053676",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160960272"
+    "gnaf_pid": "GAQLD160960272",
+    "match": "exact"
    }
   },
   {
@@ -3627,7 +3634,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD160960273",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -3679,7 +3687,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD160960276",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -3713,7 +3722,8 @@
     "locID": "LOC000096456750",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160960842"
+    "gnaf_pid": "GAQLD160960842",
+    "match": "exact"
    }
   },
   {
@@ -3798,7 +3808,8 @@
     "locID": "LOC000048201326",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160962197"
+    "gnaf_pid": "GAQLD160962197",
+    "match": "exact"
    }
   },
   {
@@ -3833,7 +3844,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD160975211",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -3899,10 +3911,11 @@
    },
    "properties": {
     "name": "338 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000071053676",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD160983548"
+    "gnaf_pid": "GAQLD160983548",
+    "match": "unknown"
    }
   },
   {
@@ -3997,53 +4010,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     153.27393683,
-     -27.84172865
-    ]
-   },
-   "properties": {
-    "name": "LOT 900 COULTER ROAD WILLOW VALE 4209",
-    "locID": "LOC000095762016",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161113037",
-    "tech_change_status": "Eligible to Order"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.28457338,
-     -27.84477227
-    ]
-   },
-   "properties": {
-    "name": "LOT 906 COULTER ROAD WILLOW VALE 4209",
-    "locID": "LOC000095762016",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161113038",
-    "tech_change_status": "Eligible to Order"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      153.28042742,
      -27.84806079
     ]
    },
    "properties": {
     "name": "LOT 907 COULTER ROAD WILLOW VALE 4209",
-    "locID": "LOC000095762016",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161113039",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -4057,11 +4034,11 @@
    },
    "properties": {
     "name": "LOT 909 COULTER ROAD WILLOW VALE 4209",
-    "locID": "LOC000095762016",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161113040",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -4079,7 +4056,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD161116319",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4093,11 +4071,11 @@
    },
    "properties": {
     "name": "LOT 903 CRYSTAL CREEK ROAD WILLOW VALE 4209",
-    "locID": "LOC000039505113",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161116326",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -4111,29 +4089,11 @@
    },
    "properties": {
     "name": "LOT 911 CRYSTAL CREEK ROAD WILLOW VALE 4209",
-    "locID": "LOC000039505113",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161116327",
-    "tech_change_status": "Eligible to Order"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.25124828,
-     -27.83185589
-    ]
-   },
-   "properties": {
-    "name": "LOT 17 HOTHAM CREEK ROAD WILLOW VALE 4209",
-    "locID": "LOC000106051812",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161183504",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -4147,11 +4107,11 @@
    },
    "properties": {
     "name": "LOT 1 HOTHAM CREEK ROAD WILLOW VALE 4209",
-    "locID": "LOC000011918504",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161183505",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -4165,10 +4125,11 @@
    },
    "properties": {
     "name": "LOT 996 HOTHAM CREEK ROAD WILLOW VALE 4209",
-    "locID": "LOC000186465406",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161183511"
+    "gnaf_pid": "GAQLD161183511",
+    "match": "unknown"
    }
   },
   {
@@ -4186,7 +4147,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD161185254",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4240,7 +4202,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD161185257",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4254,11 +4217,11 @@
    },
    "properties": {
     "name": "LOT 6 NIJINSKY WAY WILLOW VALE 4209",
-    "locID": "LOC000127361004",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161256370",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -4275,43 +4238,8 @@
     "locID": "LOC000003472241",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161279203"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.26723756,
-     -27.84528026
-    ]
-   },
-   "properties": {
-    "name": "LOT 47 PITTAS PLACE WILLOW VALE 4209",
-    "locID": "LOC000053162037",
-    "tech": "FTTC",
-    "upgrade": "FTTP_SA",
-    "gnaf_pid": "GAQLD161279205",
-    "tech_change_status": "Eligible to Order"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.26723756,
-     -27.84528026
-    ]
-   },
-   "properties": {
-    "name": "LOT 52 PITTAS PLACE WILLOW VALE 4209",
-    "locID": "LOC000100549811",
-    "tech": "FTTC",
-    "upgrade": "FTTP_SA",
-    "gnaf_pid": "GAQLD161279210",
-    "tech_change_status": "Eligible to Order"
+    "gnaf_pid": "GAQLD161279203",
+    "match": "exact"
    }
   },
   {
@@ -4329,25 +4257,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161279212",
-    "tech_change_status": "Eligible to Order"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.26723756,
-     -27.84528026
-    ]
-   },
-   "properties": {
-    "name": "LOT 55 PITTAS PLACE WILLOW VALE 4209",
-    "locID": "LOC000001736319",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161279213",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -4432,10 +4342,11 @@
    },
    "properties": {
     "name": "LOT 1 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000093717278",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161297428"
+    "gnaf_pid": "GAQLD161297428",
+    "match": "unknown"
    }
   },
   {
@@ -4467,10 +4378,11 @@
    },
    "properties": {
     "name": "LOT 900 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000035277048",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161297440"
+    "gnaf_pid": "GAQLD161297440",
+    "match": "unknown"
    }
   },
   {
@@ -4484,10 +4396,11 @@
    },
    "properties": {
     "name": "LOT 901 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000035277048",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161297441"
+    "gnaf_pid": "GAQLD161297441",
+    "match": "unknown"
    }
   },
   {
@@ -4501,10 +4414,11 @@
    },
    "properties": {
     "name": "LOT 902 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000035277048",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161297442"
+    "gnaf_pid": "GAQLD161297442",
+    "match": "unknown"
    }
   },
   {
@@ -4518,27 +4432,11 @@
    },
    "properties": {
     "name": "LOT 904 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000035277048",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161297443"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.27533296,
-     -27.84277797
-    ]
-   },
-   "properties": {
-    "name": "LOT 908 SHANE ROAD WILLOW VALE 4209",
-    "locID": "LOC000096456750",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD161306411"
+    "gnaf_pid": "GAQLD161297443",
+    "match": "unknown"
    }
   },
   {
@@ -4590,7 +4488,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD161946442",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4643,7 +4542,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD161953127",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4678,7 +4578,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD161972185",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4696,7 +4597,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD161974505",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -4817,7 +4718,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162020769",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4835,7 +4737,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162020770",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -4974,7 +4877,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162346148",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -4992,7 +4895,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162349260",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5082,7 +4986,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162359220",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5100,7 +5005,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162359221",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -5118,7 +5023,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162359222",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5201,10 +5107,11 @@
    },
    "properties": {
     "name": "32B PEANBA PARK ROAD WILLOW VALE 4209",
-    "locID": "LOC000087272418",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162377371"
+    "gnaf_pid": "GAQLD162377371",
+    "match": "unknown"
    }
   },
   {
@@ -5218,11 +5125,11 @@
    },
    "properties": {
     "name": "LOT 34 HOTHAM CREEK ROAD WILLOW VALE 4209",
-    "locID": "LOC000037434860",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162432793",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -5264,92 +5171,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     153.25455752,
-     -27.83981498
-    ]
-   },
-   "properties": {
-    "name": "LOT 995 BLACKS ROAD WILLOW VALE 4209",
-    "locID": "LOC000112397644",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162598498"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.25468538,
-     -27.83893117
-    ]
-   },
-   "properties": {
-    "name": "LOT 996 BLACKS ROAD WILLOW VALE 4209",
-    "locID": "LOC000112397644",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162598499"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.25434998,
-     -27.8384259
-    ]
-   },
-   "properties": {
-    "name": "LOT 997 BLACKS ROAD WILLOW VALE 4209",
-    "locID": "LOC000112397644",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162598500"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.25125894,
-     -27.84152265
-    ]
-   },
-   "properties": {
-    "name": "LOT 998 BLACKS ROAD WILLOW VALE 4209",
-    "locID": "LOC000112397644",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162598501"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     153.24882648,
-     -27.84428252
-    ]
-   },
-   "properties": {
-    "name": "LOT 999 BLACKS ROAD WILLOW VALE 4209",
-    "locID": "LOC000112108067",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162598502",
-    "tech_change_status": "Eligible to Order"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      153.2669991,
      -27.84904611
     ]
@@ -5360,7 +5181,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162600651",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5440,33 +5262,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     153.24699152,
-     -27.84232078
-    ]
-   },
-   "properties": {
-    "name": "LOT 992 ELLEN GRANT DRIVE WILLOW VALE 4209",
-    "locID": "LOC100055504514",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162825809"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      153.24463063,
      -27.84011327
     ]
    },
    "properties": {
     "name": "LOT 994 ELLEN GRANT DRIVE WILLOW VALE 4209",
-    "locID": "LOC100055504514",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162825810"
+    "gnaf_pid": "GAQLD162825810",
+    "match": "unknown"
    }
   },
   {
@@ -5483,7 +5289,8 @@
     "locID": "LOC000003472241",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD162831381"
+    "gnaf_pid": "GAQLD162831381",
+    "match": "exact"
    }
   },
   {
@@ -5501,7 +5308,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162831382",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -5519,7 +5326,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162831383",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5537,7 +5345,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162831384",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5572,7 +5381,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162831386",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5590,7 +5400,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162831387",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5608,7 +5419,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD162831388",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -5662,7 +5473,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD162962097",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5680,7 +5492,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD163024119",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5802,7 +5615,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD163172924",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -5816,10 +5630,11 @@
    },
    "properties": {
     "name": "32C PEANBA PARK ROAD WILLOW VALE 4209",
-    "locID": "LOC000086538102",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163180901"
+    "gnaf_pid": "GAQLD163180901",
+    "match": "unknown"
    }
   },
   {
@@ -5836,7 +5651,8 @@
     "locID": "LOC000100859826",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223209"
+    "gnaf_pid": "GAQLD163223209",
+    "match": "exact"
    }
   },
   {
@@ -5853,7 +5669,8 @@
     "locID": "LOC000100361756",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223210"
+    "gnaf_pid": "GAQLD163223210",
+    "match": "exact"
    }
   },
   {
@@ -5870,7 +5687,8 @@
     "locID": "LOC000100870542",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223211"
+    "gnaf_pid": "GAQLD163223211",
+    "match": "exact"
    }
   },
   {
@@ -5887,7 +5705,8 @@
     "locID": "LOC000100687019",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223212"
+    "gnaf_pid": "GAQLD163223212",
+    "match": "exact"
    }
   },
   {
@@ -5904,7 +5723,8 @@
     "locID": "LOC000100356433",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223213"
+    "gnaf_pid": "GAQLD163223213",
+    "match": "exact"
    }
   },
   {
@@ -5921,7 +5741,8 @@
     "locID": "LOC000100678048",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223214"
+    "gnaf_pid": "GAQLD163223214",
+    "match": "exact"
    }
   },
   {
@@ -5938,7 +5759,8 @@
     "locID": "LOC000100622454",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223215"
+    "gnaf_pid": "GAQLD163223215",
+    "match": "exact"
    }
   },
   {
@@ -5955,7 +5777,8 @@
     "locID": "LOC000100627442",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223216"
+    "gnaf_pid": "GAQLD163223216",
+    "match": "exact"
    }
   },
   {
@@ -5972,7 +5795,8 @@
     "locID": "LOC000100628120",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223217"
+    "gnaf_pid": "GAQLD163223217",
+    "match": "exact"
    }
   },
   {
@@ -5989,7 +5813,8 @@
     "locID": "LOC000100794495",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223218"
+    "gnaf_pid": "GAQLD163223218",
+    "match": "exact"
    }
   },
   {
@@ -6003,10 +5828,11 @@
    },
    "properties": {
     "name": "UNIT 1, 400 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000100870542",
+    "locID": "LOC000100788104",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223219"
+    "gnaf_pid": "GAQLD163223219",
+    "match": "exact"
    }
   },
   {
@@ -6023,7 +5849,8 @@
     "locID": "LOC000100171160",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223220"
+    "gnaf_pid": "GAQLD163223220",
+    "match": "exact"
    }
   },
   {
@@ -6040,7 +5867,8 @@
     "locID": "LOC000100835460",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223221"
+    "gnaf_pid": "GAQLD163223221",
+    "match": "exact"
    }
   },
   {
@@ -6057,7 +5885,8 @@
     "locID": "LOC000100673562",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223222"
+    "gnaf_pid": "GAQLD163223222",
+    "match": "exact"
    }
   },
   {
@@ -6074,7 +5903,8 @@
     "locID": "LOC000100483411",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223223"
+    "gnaf_pid": "GAQLD163223223",
+    "match": "exact"
    }
   },
   {
@@ -6091,7 +5921,8 @@
     "locID": "LOC000100551798",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223224"
+    "gnaf_pid": "GAQLD163223224",
+    "match": "exact"
    }
   },
   {
@@ -6108,7 +5939,8 @@
     "locID": "LOC000100538292",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223225"
+    "gnaf_pid": "GAQLD163223225",
+    "match": "exact"
    }
   },
   {
@@ -6122,10 +5954,11 @@
    },
    "properties": {
     "name": "UNIT 3, 400 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000177614838",
+    "locID": "LOC000100704376",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223226"
+    "gnaf_pid": "GAQLD163223226",
+    "match": "exact"
    }
   },
   {
@@ -6139,10 +5972,12 @@
    },
    "properties": {
     "name": "UNIT 4, 400 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000100538292",
-    "tech": "FTTB",
+    "locID": "LOC000100722223",
+    "tech": "SATELLITE",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223227"
+    "gnaf_pid": "GAQLD163223227",
+    "tech_change_status": "Not Planned",
+    "match": "exact"
    }
   },
   {
@@ -6159,7 +5994,8 @@
     "locID": "LOC000100689367",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223228"
+    "gnaf_pid": "GAQLD163223228",
+    "match": "exact"
    }
   },
   {
@@ -6176,7 +6012,8 @@
     "locID": "LOC000100950842",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223229"
+    "gnaf_pid": "GAQLD163223229",
+    "match": "exact"
    }
   },
   {
@@ -6193,7 +6030,8 @@
     "locID": "LOC000100861187",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223230"
+    "gnaf_pid": "GAQLD163223230",
+    "match": "exact"
    }
   },
   {
@@ -6210,7 +6048,8 @@
     "locID": "LOC000100366899",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223232"
+    "gnaf_pid": "GAQLD163223232",
+    "match": "exact"
    }
   },
   {
@@ -6224,10 +6063,11 @@
    },
    "properties": {
     "name": "400 RUFFLES ROAD WILLOW VALE 4209",
-    "locID": "LOC000100296684",
-    "tech": "FTTB",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163223233"
+    "gnaf_pid": "GAQLD163223233",
+    "match": "building-entry"
    }
   },
   {
@@ -6262,7 +6102,8 @@
     "locID": "LOC000100296684",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163235246"
+    "gnaf_pid": "GAQLD163235246",
+    "match": "exact"
    }
   },
   {
@@ -6298,7 +6139,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD163251064",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -6369,7 +6211,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD163302191",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -6386,7 +6229,8 @@
     "locID": "LOC000112397644",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD163302814"
+    "gnaf_pid": "GAQLD163302814",
+    "match": "exact"
    }
   },
   {
@@ -6631,7 +6475,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD163357715",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -6807,7 +6651,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD163362396",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -6977,10 +6822,11 @@
    },
    "properties": {
     "name": "42 BELLA BOULEVARD WILLOW VALE 4209",
-    "locID": "LOC000140637318",
+    "locID": "LOC100089829151",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424981195"
+    "gnaf_pid": "GAQLD424981195",
+    "match": "exact"
    }
   },
   {
@@ -7215,10 +7061,11 @@
    },
    "properties": {
     "name": "2 CASSIDY CRESCENT WILLOW VALE 4209",
-    "locID": "LOC000147457931",
+    "locID": "LOC100089829285",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424982998"
+    "gnaf_pid": "GAQLD424982998",
+    "match": "exact"
    }
   },
   {
@@ -7266,10 +7113,11 @@
    },
    "properties": {
     "name": "2 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140107060",
+    "locID": "LOC100089829302",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424984345"
+    "gnaf_pid": "GAQLD424984345",
+    "match": "exact"
    }
   },
   {
@@ -7422,7 +7270,8 @@
     "locID": "LOC000127222032",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991093"
+    "gnaf_pid": "GAQLD424991093",
+    "match": "exact"
    }
   },
   {
@@ -7453,10 +7302,11 @@
    },
    "properties": {
     "name": "1 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000127222032",
+    "locID": "LOC100089829325",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991095"
+    "gnaf_pid": "GAQLD424991095",
+    "match": "exact"
    }
   },
   {
@@ -7487,10 +7337,11 @@
    },
    "properties": {
     "name": "3 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089070046",
+    "locID": "LOC100089829341",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991097"
+    "gnaf_pid": "GAQLD424991097",
+    "match": "exact"
    }
   },
   {
@@ -7521,10 +7372,11 @@
    },
    "properties": {
     "name": "43 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089125004",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991099"
+    "gnaf_pid": "GAQLD424991099",
+    "match": "building-entry"
    }
   },
   {
@@ -7538,10 +7390,11 @@
    },
    "properties": {
     "name": "45 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100088326783",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991100"
+    "gnaf_pid": "GAQLD424991100",
+    "match": "building-entry"
    }
   },
   {
@@ -7606,10 +7459,11 @@
    },
    "properties": {
     "name": "4 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000127222032",
+    "locID": "LOC100089829339",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991104"
+    "gnaf_pid": "GAQLD424991104",
+    "match": "exact"
    }
   },
   {
@@ -7762,7 +7616,8 @@
     "locID": "LOC100089829817",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991113"
+    "gnaf_pid": "GAQLD424991113",
+    "match": "exact"
    }
   },
   {
@@ -7847,7 +7702,8 @@
     "locID": "LOC100082399124",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991118"
+    "gnaf_pid": "GAQLD424991118",
+    "match": "exact"
    }
   },
   {
@@ -7878,10 +7734,11 @@
    },
    "properties": {
     "name": "6 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100082399124",
+    "locID": "LOC100089829373",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991120"
+    "gnaf_pid": "GAQLD424991120",
+    "match": "exact"
    }
   },
   {
@@ -7929,10 +7786,11 @@
    },
    "properties": {
     "name": "74 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089124950",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991123"
+    "gnaf_pid": "GAQLD424991123",
+    "match": "building-entry"
    }
   },
   {
@@ -7963,10 +7821,11 @@
    },
    "properties": {
     "name": "7 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089124950",
+    "locID": "LOC100089829387",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424991125"
+    "gnaf_pid": "GAQLD424991125",
+    "match": "exact"
    }
   },
   {
@@ -8000,7 +7859,8 @@
     "locID": "LOC100088326796",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424995126"
+    "gnaf_pid": "GAQLD424995126",
+    "match": "exact"
    }
   },
   {
@@ -8017,7 +7877,8 @@
     "locID": "LOC100088326796",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424995127"
+    "gnaf_pid": "GAQLD424995127",
+    "match": "exact"
    }
   },
   {
@@ -8201,10 +8062,11 @@
    },
    "properties": {
     "name": "1 WATERHOUSE DRIVE WILLOW VALE 4209",
-    "locID": "LOC100088326834",
+    "locID": "LOC100089829957",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424997670"
+    "gnaf_pid": "GAQLD424997670",
+    "match": "exact"
    }
   },
   {
@@ -8235,10 +8097,11 @@
    },
    "properties": {
     "name": "21 WATERHOUSE DRIVE WILLOW VALE 4209",
-    "locID": "LOC000127227930",
+    "locID": "LOC000127213927",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424997672"
+    "gnaf_pid": "GAQLD424997672",
+    "match": "exact"
    }
   },
   {
@@ -8340,7 +8203,8 @@
     "locID": "LOC000127227930",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424997678"
+    "gnaf_pid": "GAQLD424997678",
+    "match": "exact"
    }
   },
   {
@@ -8442,7 +8306,8 @@
     "locID": "LOC100088326810",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424997684"
+    "gnaf_pid": "GAQLD424997684",
+    "match": "exact"
    }
   },
   {
@@ -8524,10 +8389,11 @@
    },
    "properties": {
     "name": "3 WATERHOUSE DRIVE WILLOW VALE 4209",
-    "locID": "LOC100088326810",
+    "locID": "LOC100089829935",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD424997689"
+    "gnaf_pid": "GAQLD424997689",
+    "match": "exact"
    }
   },
   {
@@ -8630,7 +8496,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD424998071",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -8717,7 +8583,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD425123254",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -8782,10 +8649,11 @@
    },
    "properties": {
     "name": "DUPLEX 1, 1 SCOBIE STREET WILLOW VALE 4209",
-    "locID": "LOC100088326796",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425152825"
+    "gnaf_pid": "GAQLD425152825",
+    "match": "building"
    }
   },
   {
@@ -8799,10 +8667,11 @@
    },
    "properties": {
     "name": "DUPLEX 2, 1 SCOBIE STREET WILLOW VALE 4209",
-    "locID": "LOC100088326796",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425152826"
+    "gnaf_pid": "GAQLD425152826",
+    "match": "building"
    }
   },
   {
@@ -8816,10 +8685,11 @@
    },
    "properties": {
     "name": "UNIT 1, 27 WATERHOUSE DRIVE WILLOW VALE 4209",
-    "locID": "LOC000127227930",
+    "locID": "LOC100089125043",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425153627"
+    "gnaf_pid": "GAQLD425153627",
+    "match": "exact"
    }
   },
   {
@@ -8833,10 +8703,11 @@
    },
    "properties": {
     "name": "UNIT 2, 27 WATERHOUSE DRIVE WILLOW VALE 4209",
-    "locID": "LOC000127227930",
+    "locID": "LOC100089125062",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425153628"
+    "gnaf_pid": "GAQLD425153628",
+    "match": "exact"
    }
   },
   {
@@ -8870,7 +8741,8 @@
     "locID": "LOC100089125004",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425251599"
+    "gnaf_pid": "GAQLD425251599",
+    "match": "exact"
    }
   },
   {
@@ -8905,7 +8777,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD425270335",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -8923,7 +8796,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD425270336",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -8971,10 +8845,11 @@
    },
    "properties": {
     "name": "16 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089124984",
+    "locID": "LOC100089829450",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425331762"
+    "gnaf_pid": "GAQLD425331762",
+    "match": "exact"
    }
   },
   {
@@ -9175,10 +9050,11 @@
    },
    "properties": {
     "name": "32 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089070046",
+    "locID": "LOC100089829581",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425331776"
+    "gnaf_pid": "GAQLD425331776",
+    "match": "exact"
    }
   },
   {
@@ -9195,7 +9071,8 @@
     "locID": "LOC100089070046",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425331777"
+    "gnaf_pid": "GAQLD425331777",
+    "match": "exact"
    }
   },
   {
@@ -9209,10 +9086,11 @@
    },
    "properties": {
     "name": "33 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089124984",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425331778"
+    "gnaf_pid": "GAQLD425331778",
+    "match": "building-entry"
    }
   },
   {
@@ -9311,10 +9189,11 @@
    },
    "properties": {
     "name": "42 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100082399124",
+    "locID": "LOC100089829654",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425331784"
+    "gnaf_pid": "GAQLD425331784",
+    "match": "exact"
    }
   },
   {
@@ -9396,10 +9275,11 @@
    },
    "properties": {
     "name": "4 SCOBIE STREET WILLOW VALE 4209",
-    "locID": "LOC100089070080",
+    "locID": "LOC100089829919",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425333628"
+    "gnaf_pid": "GAQLD425333628",
+    "match": "exact"
    }
   },
   {
@@ -9430,10 +9310,11 @@
    },
    "properties": {
     "name": "6 SCOBIE STREET WILLOW VALE 4209",
-    "locID": "LOC100089125015",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425333630"
+    "gnaf_pid": "GAQLD425333630",
+    "match": "building-entry"
    }
   },
   {
@@ -9447,10 +9328,11 @@
    },
    "properties": {
     "name": "7 SCOBIE STREET WILLOW VALE 4209",
-    "locID": "LOC100089124997",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425333631"
+    "gnaf_pid": "GAQLD425333631",
+    "match": "building-entry"
    }
   },
   {
@@ -9464,10 +9346,11 @@
    },
    "properties": {
     "name": "20 MCLACHLAN CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC100089829817",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425349597"
+    "gnaf_pid": "GAQLD425349597",
+    "match": "nearby"
    }
   },
   {
@@ -9535,7 +9418,8 @@
     "locID": "LOC100089070080",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425351328"
+    "gnaf_pid": "GAQLD425351328",
+    "match": "exact"
    }
   },
   {
@@ -9688,7 +9572,8 @@
     "locID": "LOC000139087520",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425474521"
+    "gnaf_pid": "GAQLD425474521",
+    "match": "exact"
    }
   },
   {
@@ -9702,10 +9587,11 @@
    },
    "properties": {
     "name": "62 DEEPAK DRIVE WILLOW VALE 4209",
-    "locID": "LOC000139767733",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425474523"
+    "gnaf_pid": "GAQLD425474523",
+    "match": "building-entry"
    }
   },
   {
@@ -9855,10 +9741,11 @@
    },
    "properties": {
     "name": "71 DEEPAK DRIVE WILLOW VALE 4209",
-    "locID": "LOC000139767767",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425474532"
+    "gnaf_pid": "GAQLD425474532",
+    "match": "building-entry"
    }
   },
   {
@@ -10019,23 +9906,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     153.28022477,
-     -27.8256456
-    ]
-   },
-   "properties": {
-    "name": "LOT 900 DEEPAK DRIVE WILLOW VALE 4209",
-    "locID": "LOC000139087520",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425474542"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      153.28200942,
      -27.82649144
     ]
@@ -10096,7 +9966,8 @@
     "locID": "LOC000139533226",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425474550"
+    "gnaf_pid": "GAQLD425474550",
+    "match": "exact"
    }
   },
   {
@@ -10113,7 +9984,8 @@
     "locID": "LOC000139087336",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425474551"
+    "gnaf_pid": "GAQLD425474551",
+    "match": "exact"
    }
   },
   {
@@ -10215,7 +10087,8 @@
     "locID": "LOC000139767934",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425541346"
+    "gnaf_pid": "GAQLD425541346",
+    "match": "exact"
    }
   },
   {
@@ -10232,7 +10105,8 @@
     "locID": "LOC000186465406",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425543601"
+    "gnaf_pid": "GAQLD425543601",
+    "match": "exact"
    }
   },
   {
@@ -10249,7 +10123,8 @@
     "locID": "LOC000146677737",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425543632"
+    "gnaf_pid": "GAQLD425543632",
+    "match": "exact"
    }
   },
   {
@@ -10266,7 +10141,8 @@
     "locID": "LOC100088326783",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425553126"
+    "gnaf_pid": "GAQLD425553126",
+    "match": "exact"
    }
   },
   {
@@ -10300,7 +10176,8 @@
     "locID": "LOC100088326834",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425554293"
+    "gnaf_pid": "GAQLD425554293",
+    "match": "exact"
    }
   },
   {
@@ -10314,10 +10191,11 @@
    },
    "properties": {
     "name": "DUPLEX 2, 34 WATERHOUSE DRIVE WILLOW VALE 4209",
-    "locID": "LOC100088326810",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425554294"
+    "gnaf_pid": "GAQLD425554294",
+    "match": "building"
    }
   },
   {
@@ -10334,7 +10212,8 @@
     "locID": "LOC100089124950",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425591859"
+    "gnaf_pid": "GAQLD425591859",
+    "match": "exact"
    }
   },
   {
@@ -10368,7 +10247,8 @@
     "locID": "LOC100089125015",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425606782"
+    "gnaf_pid": "GAQLD425606782",
+    "match": "exact"
    }
   },
   {
@@ -10382,10 +10262,11 @@
    },
    "properties": {
     "name": "UNIT 1, 7 SCOBIE STREET WILLOW VALE 4209",
-    "locID": "LOC100089124997",
+    "locID": "LOC100089125027",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425606783"
+    "gnaf_pid": "GAQLD425606783",
+    "match": "exact"
    }
   },
   {
@@ -10419,7 +10300,8 @@
     "locID": "LOC100089124997",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425606785"
+    "gnaf_pid": "GAQLD425606785",
+    "match": "exact"
    }
   },
   {
@@ -10470,7 +10352,8 @@
     "locID": "LOC000140637318",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425638573"
+    "gnaf_pid": "GAQLD425638573",
+    "match": "exact"
    }
   },
   {
@@ -10569,10 +10452,11 @@
    },
    "properties": {
     "name": "11 CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000144367500",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425639204"
+    "gnaf_pid": "GAQLD425639204",
+    "match": "nearby"
    }
   },
   {
@@ -10586,10 +10470,11 @@
    },
    "properties": {
     "name": "3 CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000181774370",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425639212"
+    "gnaf_pid": "GAQLD425639212",
+    "match": "nearby"
    }
   },
   {
@@ -10603,10 +10488,11 @@
    },
    "properties": {
     "name": "5 CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000144367592",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425639213"
+    "gnaf_pid": "GAQLD425639213",
+    "match": "nearby"
    }
   },
   {
@@ -10620,10 +10506,11 @@
    },
    "properties": {
     "name": "7 CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140637011",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425639214"
+    "gnaf_pid": "GAQLD425639214",
+    "match": "nearby"
    }
   },
   {
@@ -10671,10 +10558,11 @@
    },
    "properties": {
     "name": "31 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140636953",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425639357"
+    "gnaf_pid": "GAQLD425639357",
+    "match": "building-entry"
    }
   },
   {
@@ -10756,10 +10644,11 @@
    },
    "properties": {
     "name": "LOT 903 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000139087225",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425639362"
+    "gnaf_pid": "GAQLD425639362",
+    "match": "nearby"
    }
   },
   {
@@ -10773,10 +10662,11 @@
    },
    "properties": {
     "name": "LOT 904 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000139533226",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425639363"
+    "gnaf_pid": "GAQLD425639363",
+    "match": "nearby"
    }
   },
   {
@@ -10807,10 +10697,11 @@
    },
    "properties": {
     "name": "11 SNOWDEN CRESCENT WILLOW VALE 4209",
-    "locID": "LOC000140637167",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425642637"
+    "gnaf_pid": "GAQLD425642637",
+    "match": "building-entry"
    }
   },
   {
@@ -10977,10 +10868,11 @@
    },
    "properties": {
     "name": "8 SNOWDEN CRESCENT WILLOW VALE 4209",
-    "locID": "LOC000140637228",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425642647"
+    "gnaf_pid": "GAQLD425642647",
+    "match": "building-entry"
    }
   },
   {
@@ -11014,7 +10906,8 @@
     "locID": "LOC000186386344",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646729"
+    "gnaf_pid": "GAQLD425646729",
+    "match": "exact"
    }
   },
   {
@@ -11031,7 +10924,8 @@
     "locID": "LOC000186386359",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646730"
+    "gnaf_pid": "GAQLD425646730",
+    "match": "exact"
    }
   },
   {
@@ -11048,7 +10942,8 @@
     "locID": "LOC000186386363",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646731"
+    "gnaf_pid": "GAQLD425646731",
+    "match": "exact"
    }
   },
   {
@@ -11065,7 +10960,8 @@
     "locID": "LOC000186386371",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646732"
+    "gnaf_pid": "GAQLD425646732",
+    "match": "exact"
    }
   },
   {
@@ -11082,7 +10978,8 @@
     "locID": "LOC000186386385",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646733"
+    "gnaf_pid": "GAQLD425646733",
+    "match": "exact"
    }
   },
   {
@@ -11099,7 +10996,8 @@
     "locID": "LOC000177614838",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646734"
+    "gnaf_pid": "GAQLD425646734",
+    "match": "exact"
    }
   },
   {
@@ -11116,7 +11014,8 @@
     "locID": "LOC000170183359",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646735"
+    "gnaf_pid": "GAQLD425646735",
+    "match": "exact"
    }
   },
   {
@@ -11133,7 +11032,8 @@
     "locID": "LOC000186386392",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646736"
+    "gnaf_pid": "GAQLD425646736",
+    "match": "exact"
    }
   },
   {
@@ -11150,7 +11050,8 @@
     "locID": "LOC000186386407",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646737"
+    "gnaf_pid": "GAQLD425646737",
+    "match": "exact"
    }
   },
   {
@@ -11167,7 +11068,8 @@
     "locID": "LOC000186386411",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425646738"
+    "gnaf_pid": "GAQLD425646738",
+    "match": "exact"
    }
   },
   {
@@ -11202,7 +11104,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD425649457",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -11219,7 +11122,8 @@
     "locID": "LOC000186386424",
     "tech": "FTTB",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425650788"
+    "gnaf_pid": "GAQLD425650788",
+    "match": "exact"
    }
   },
   {
@@ -11251,10 +11155,11 @@
    },
    "properties": {
     "name": "19A SUNNYSIDE LANE WILLOW VALE 4209",
-    "locID": "LOC000048201326",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425651203"
+    "gnaf_pid": "GAQLD425651203",
+    "match": "unknown"
    }
   },
   {
@@ -11483,33 +11388,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     153.28366918,
-     -27.82991362
-    ]
-   },
-   "properties": {
-    "name": "LOT 901 CASSIDY CRESCENT WILLOW VALE 4209",
-    "locID": "LOC000147458111",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654038"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      153.28095635,
      -27.82779246
     ]
    },
    "properties": {
     "name": "10 CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000177247414",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654551"
+    "gnaf_pid": "GAQLD425654551",
+    "match": "nearby"
    }
   },
   {
@@ -11526,7 +11415,8 @@
     "locID": "LOC000181774370",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654552"
+    "gnaf_pid": "GAQLD425654552",
+    "match": "exact"
    }
   },
   {
@@ -11591,10 +11481,11 @@
    },
    "properties": {
     "name": "20 CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140637082",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654557"
+    "gnaf_pid": "GAQLD425654557",
+    "match": "building-entry"
    }
   },
   {
@@ -11645,7 +11536,8 @@
     "locID": "LOC000144367500",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654560"
+    "gnaf_pid": "GAQLD425654560",
+    "match": "exact"
    }
   },
   {
@@ -11693,10 +11585,11 @@
    },
    "properties": {
     "name": "32 CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000144368169",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654563"
+    "gnaf_pid": "GAQLD425654563",
+    "match": "building-entry"
    }
   },
   {
@@ -11849,7 +11742,8 @@
     "locID": "LOC000140637011",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654572"
+    "gnaf_pid": "GAQLD425654572",
+    "match": "exact"
    }
   },
   {
@@ -11866,7 +11760,8 @@
     "locID": "LOC000144367592",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654573"
+    "gnaf_pid": "GAQLD425654573",
+    "match": "exact"
    }
   },
   {
@@ -11985,7 +11880,8 @@
     "locID": "LOC000139767733",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654744"
+    "gnaf_pid": "GAQLD425654744",
+    "match": "exact"
    }
   },
   {
@@ -12036,7 +11932,8 @@
     "locID": "LOC000139767767",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654747"
+    "gnaf_pid": "GAQLD425654747",
+    "match": "exact"
    }
   },
   {
@@ -12050,10 +11947,11 @@
    },
    "properties": {
     "name": "11 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140108855",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654755"
+    "gnaf_pid": "GAQLD425654755",
+    "match": "building-entry"
    }
   },
   {
@@ -12121,7 +12019,8 @@
     "locID": "LOC000139087225",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654759"
+    "gnaf_pid": "GAQLD425654759",
+    "match": "exact"
    }
   },
   {
@@ -12152,10 +12051,11 @@
    },
    "properties": {
     "name": "18 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140107041",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654761"
+    "gnaf_pid": "GAQLD425654761",
+    "match": "building-entry"
    }
   },
   {
@@ -12271,10 +12171,11 @@
    },
    "properties": {
     "name": "32-34 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140107115",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654771"
+    "gnaf_pid": "GAQLD425654771",
+    "match": "nearby"
    }
   },
   {
@@ -12356,10 +12257,11 @@
    },
    "properties": {
     "name": "44 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140108789",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654777"
+    "gnaf_pid": "GAQLD425654777",
+    "match": "building-entry"
    }
   },
   {
@@ -12486,33 +12388,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     153.28011522,
-     -27.82635011
-    ]
-   },
-   "properties": {
-    "name": "LOT 901 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000139087336",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654786"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      153.27951638,
      -27.82568784
     ]
    },
    "properties": {
     "name": "LOT 902 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000139087336",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425654787"
+    "gnaf_pid": "GAQLD425654787",
+    "match": "nearby"
    }
   },
   {
@@ -12730,10 +12616,11 @@
    },
    "properties": {
     "name": "5 FREEDMAN DRIVE WILLOW VALE 4209",
-    "locID": "LOC000144368148",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425655564"
+    "gnaf_pid": "GAQLD425655564",
+    "match": "building-entry"
    }
   },
   {
@@ -12819,7 +12706,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD425656813",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -12853,7 +12741,8 @@
     "locID": "LOC100089124984",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425658201"
+    "gnaf_pid": "GAQLD425658201",
+    "match": "exact"
    }
   },
   {
@@ -13075,7 +12964,8 @@
     "locID": "LOC000140108829",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425792120"
+    "gnaf_pid": "GAQLD425792120",
+    "match": "exact"
    }
   },
   {
@@ -13092,7 +12982,8 @@
     "locID": "LOC000147458111",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425792958"
+    "gnaf_pid": "GAQLD425792958",
+    "match": "exact"
    }
   },
   {
@@ -13279,7 +13170,8 @@
     "locID": "LOC000147457931",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425792969"
+    "gnaf_pid": "GAQLD425792969",
+    "match": "exact"
    }
   },
   {
@@ -13644,23 +13536,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     153.28564866,
-     -27.82895911
-    ]
-   },
-   "properties": {
-    "name": "LOT 902 CASSIDY CRESCENT WILLOW VALE 4209",
-    "locID": "LOC000147458111",
-    "tech": "FTTP",
-    "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425792991"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      153.2816684,
      -27.8281913
     ]
@@ -13670,7 +13545,8 @@
     "locID": "LOC000140637082",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425793388"
+    "gnaf_pid": "GAQLD425793388",
+    "match": "exact"
    }
   },
   {
@@ -13701,10 +13577,11 @@
    },
    "properties": {
     "name": "UNIT 1, 31 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140637339",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425793561"
+    "gnaf_pid": "GAQLD425793561",
+    "match": "nearby"
    }
   },
   {
@@ -13718,10 +13595,11 @@
    },
    "properties": {
     "name": "UNIT 2, 31 DENHAM CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000140637339",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425793562"
+    "gnaf_pid": "GAQLD425793562",
+    "match": "nearby"
    }
   },
   {
@@ -14041,10 +13919,11 @@
    },
    "properties": {
     "name": "5 HUTCHINS LANE WILLOW VALE 4209",
-    "locID": "LOC000146677737",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425795414"
+    "gnaf_pid": "GAQLD425795414",
+    "match": "nearby"
    }
   },
   {
@@ -14061,7 +13940,8 @@
     "locID": "LOC000140108855",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425810001"
+    "gnaf_pid": "GAQLD425810001",
+    "match": "exact"
    }
   },
   {
@@ -14074,11 +13954,12 @@
     ]
    },
    "properties": {
-    "name": "DUPLEX 1, 18 DENHAM CIRCUIT WILLOW VALE 4209",
+    "name": "UNIT 1, 18 DENHAM CIRCUIT WILLOW VALE 4209",
     "locID": "LOC000140107041",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425810002"
+    "gnaf_pid": "GAQLD425810002",
+    "match": "exact"
    }
   },
   {
@@ -14095,7 +13976,8 @@
     "locID": "LOC000140108789",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425810003"
+    "gnaf_pid": "GAQLD425810003",
+    "match": "exact"
    }
   },
   {
@@ -14180,7 +14062,8 @@
     "locID": "LOC000140107115",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425836201"
+    "gnaf_pid": "GAQLD425836201",
+    "match": "exact"
    }
   },
   {
@@ -14197,7 +14080,8 @@
     "locID": "LOC000140107060",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425836202"
+    "gnaf_pid": "GAQLD425836202",
+    "match": "exact"
    }
   },
   {
@@ -14367,7 +14251,8 @@
     "locID": "LOC000140637167",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425842182"
+    "gnaf_pid": "GAQLD425842182",
+    "match": "exact"
    }
   },
   {
@@ -14398,10 +14283,11 @@
    },
    "properties": {
     "name": "UNIT 1, 2 BEADMAN STREET WILLOW VALE 4209",
-    "locID": "LOC000139767934",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425857612"
+    "gnaf_pid": "GAQLD425857612",
+    "match": "building"
    }
   },
   {
@@ -14415,10 +14301,11 @@
    },
    "properties": {
     "name": "42 CASSIDY CRESCENT WILLOW VALE 4209",
-    "locID": "LOC000147458111",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD425863357"
+    "gnaf_pid": "GAQLD425863357",
+    "match": "nearby"
    }
   },
   {
@@ -14484,10 +14371,11 @@
    },
    "properties": {
     "name": "UNIT 5, 5 HUTCHINS LANE WILLOW VALE 4209",
-    "locID": "LOC000146677737",
+    "locID": "LOC000140108838",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719084609"
+    "gnaf_pid": "GAQLD719084609",
+    "match": "exact"
    }
   },
   {
@@ -14501,10 +14389,11 @@
    },
    "properties": {
     "name": "UNIT 4, 16 BEADMAN STREET WILLOW VALE 4209",
-    "locID": "LOC000140108829",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719086399"
+    "gnaf_pid": "GAQLD719086399",
+    "match": "building"
    }
   },
   {
@@ -14521,7 +14410,8 @@
     "locID": "LOC000144368148",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719088595"
+    "gnaf_pid": "GAQLD719088595",
+    "match": "exact"
    }
   },
   {
@@ -14572,7 +14462,8 @@
     "locID": "LOC000144368169",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719092077"
+    "gnaf_pid": "GAQLD719092077",
+    "match": "exact"
    }
   },
   {
@@ -14606,7 +14497,8 @@
     "locID": "LOC000140637228",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719139733"
+    "gnaf_pid": "GAQLD719139733",
+    "match": "exact"
    }
   },
   {
@@ -14624,7 +14516,7 @@
     "tech": "FTTP",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD719329734",
-    "tech_change_status": "Eligible to Order"
+    "match": "exact"
    }
   },
   {
@@ -14692,7 +14584,8 @@
     "locID": "LOC100055504514",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719556901"
+    "gnaf_pid": "GAQLD719556901",
+    "match": "exact"
    }
   },
   {
@@ -14757,10 +14650,11 @@
    },
    "properties": {
     "name": "12A CUMMINGS CIRCUIT WILLOW VALE 4209",
-    "locID": "LOC000181312266",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD719846989"
+    "gnaf_pid": "GAQLD719846989",
+    "match": "building-entry"
    }
   },
   {
@@ -14829,7 +14723,8 @@
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD720310893",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "exact"
    }
   },
   {
@@ -14843,11 +14738,12 @@
    },
    "properties": {
     "name": "DUPLEX 1, 87 FAIRVIEW DRIVE WILLOW VALE 4209",
-    "locID": "LOC000086119626",
+    "locID": null,
     "tech": "FTTC",
     "upgrade": "FTTP_SA",
     "gnaf_pid": "GAQLD720336989",
-    "tech_change_status": "Eligible to Order"
+    "tech_change_status": "Eligible to Order",
+    "match": "building"
    }
   },
   {
@@ -14899,7 +14795,8 @@
     "locID": "LOC000181312266",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD720733194"
+    "gnaf_pid": "GAQLD720733194",
+    "match": "exact"
    }
   },
   {
@@ -14930,11 +14827,11 @@
    },
    "properties": {
     "name": "14 WILLOWVALE DRIVE WILLOW VALE 4209",
-    "locID": "LOC000127347078",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
     "gnaf_pid": "GAQLD720772291",
-    "tech_change_status": "Eligible to Order"
+    "match": "unknown"
    }
   },
   {
@@ -14965,10 +14862,11 @@
    },
    "properties": {
     "name": "57A STUCKEY CLOSE WILLOW VALE 4209",
-    "locID": "LOC000187131634",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721133753"
+    "gnaf_pid": "GAQLD721133753",
+    "match": "unknown"
    }
   },
   {
@@ -15070,7 +14968,8 @@
     "locID": "LOC000177247414",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GAQLD721515017"
+    "gnaf_pid": "GAQLD721515017",
+    "match": "exact"
    }
   },
   {
