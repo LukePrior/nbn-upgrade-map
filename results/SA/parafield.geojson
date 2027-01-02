@@ -1,7 +1,8 @@
 {
  "type": "FeatureCollection",
- "generated": "2026-12-17T08:40:28.266469",
+ "generated": "2027-01-02T08:11:45.972950",
  "suburb": "PARAFIELD",
+ "matches_rechecked": "2027-01-02",
  "features": [
   {
    "type": "Feature",
@@ -34,7 +35,8 @@
     "locID": "LOC000183353603",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_416819240"
+    "gnaf_pid": "GASA_416819240",
+    "match": "exact"
    }
   },
   {
@@ -286,10 +288,11 @@
    },
    "properties": {
     "name": "SHOP 1, 10 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000180021536",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_416822113"
+    "gnaf_pid": "GASA_416822113",
+    "match": "building"
    }
   },
   {
@@ -303,10 +306,11 @@
    },
    "properties": {
     "name": "SHOP 2, 10 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000180021536",
+    "locID": "LOC000180021543",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_416822114"
+    "gnaf_pid": "GASA_416822114",
+    "match": "exact"
    }
   },
   {
@@ -320,10 +324,11 @@
    },
    "properties": {
     "name": "SHOP 3, 10 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000180021536",
+    "locID": "LOC000180021515",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_416822115"
+    "gnaf_pid": "GASA_416822115",
+    "match": "exact"
    }
   },
   {
@@ -337,10 +342,11 @@
    },
    "properties": {
     "name": "14 KINGS ROAD PARAFIELD 5106",
-    "locID": "LOC000157128558",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_422041504"
+    "gnaf_pid": "GASA_422041504",
+    "match": "building"
    }
   },
   {
@@ -354,10 +360,11 @@
    },
    "properties": {
     "name": "10 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000180021536",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_422050123"
+    "gnaf_pid": "GASA_422050123",
+    "match": "building-entry"
    }
   },
   {
@@ -371,10 +378,11 @@
    },
    "properties": {
     "name": "11 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000008460670",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_422050124"
+    "gnaf_pid": "GASA_422050124",
+    "match": "building"
    }
   },
   {
@@ -388,10 +396,11 @@
    },
    "properties": {
     "name": "17 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000152551922",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_423685512"
+    "gnaf_pid": "GASA_423685512",
+    "match": "building-entry"
    }
   },
   {
@@ -456,10 +465,11 @@
    },
    "properties": {
     "name": "LOT 201 KINGS ROAD PARAFIELD 5106",
-    "locID": "LOC000021724976",
-    "tech": "HFC",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_424184175"
+    "gnaf_pid": "GASA_424184175",
+    "match": "unknown"
    }
   },
   {
@@ -527,10 +537,11 @@
    },
    "properties": {
     "name": "UNIT 1, 9 DAKOTA DRIVE PARAFIELD 5106",
-    "locID": "LOC000183353603",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_424834364"
+    "gnaf_pid": "GASA_424834364",
+    "match": "building"
    }
   },
   {
@@ -544,10 +555,11 @@
    },
    "properties": {
     "name": "SHOP 1, 14 KINGS ROAD PARAFIELD 5106",
-    "locID": "LOC000157128558",
+    "locID": "LOC000116161983",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_424835905"
+    "gnaf_pid": "GASA_424835905",
+    "match": "exact"
    }
   },
   {
@@ -606,16 +618,53 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     138.64301781,
+     -34.79488485
+    ]
+   },
+   "properties": {
+    "name": "SHOP 1, 17 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
+    "locID": "LOC000152551914",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GASA_425139055",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.64301781,
+     -34.79488485
+    ]
+   },
+   "properties": {
+    "name": "SHOP 2, 17 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
+    "locID": "LOC000152551922",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GASA_425139057",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      138.64562915,
      -34.7916449
     ]
    },
    "properties": {
     "name": "3 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000180638710",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_425718361"
+    "gnaf_pid": "GASA_425718361",
+    "match": "building-entry"
    }
   },
   {
@@ -629,10 +678,11 @@
    },
    "properties": {
     "name": "SHOP 2, 3 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000180638710",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721274537"
+    "gnaf_pid": "GASA_721274537",
+    "match": "unknown"
    }
   },
   {
@@ -646,10 +696,11 @@
    },
    "properties": {
     "name": "SHOP 3, 3 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000008444528",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721274687"
+    "gnaf_pid": "GASA_721274687",
+    "match": "unknown"
    }
   },
   {
@@ -663,10 +714,11 @@
    },
    "properties": {
     "name": "SHOP 1, 3 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000008444528",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721276258"
+    "gnaf_pid": "GASA_721276258",
+    "match": "unknown"
    }
   },
   {
@@ -697,10 +749,11 @@
    },
    "properties": {
     "name": "SHOP 4, 10 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000180021536",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721277054"
+    "gnaf_pid": "GASA_721277054",
+    "match": "building"
    }
   },
   {
@@ -731,10 +784,11 @@
    },
    "properties": {
     "name": "15 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000184025442",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721304516"
+    "gnaf_pid": "GASA_721304516",
+    "match": "unknown"
    }
   },
   {
@@ -748,10 +802,11 @@
    },
    "properties": {
     "name": "5 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000008460670",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721304545"
+    "gnaf_pid": "GASA_721304545",
+    "match": "unknown"
    }
   },
   {
@@ -765,10 +820,11 @@
    },
    "properties": {
     "name": "SHOP 1, 15 LAWRENCE HARGRAVE WAY PARAFIELD 5106",
-    "locID": "LOC000184025442",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721304596"
+    "gnaf_pid": "GASA_721304596",
+    "match": "unknown"
    }
   },
   {
@@ -793,16 +849,35 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
+    ]
+   },
+   "properties": {
+    "name": "SHOP 1, 14 NOBBY BUCKLEY DRIVE PARAFIELD 5106",
+    "locID": "LOC000191551859",
+    "tech": "FTTP",
+    "upgrade": "NULL_NA",
+    "gnaf_pid": "GASA_721352138",
+    "match": "exact"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
     "name": "22-24 NOBBY BUCKLEY DRIVE PARAFIELD 5106",
-    "locID": "LOC000192835114",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721352142"
+    "gnaf_pid": "GASA_721352142",
+    "match": "building-entry"
    }
   },
   {
@@ -810,16 +885,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
     "name": "14 NOBBY BUCKLEY DRIVE PARAFIELD 5106",
-    "locID": "LOC000191551859",
-    "tech": "FTTP",
+    "locID": null,
+    "tech": "NULL",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721352644"
+    "gnaf_pid": "GASA_721352644",
+    "match": "building-entry"
    }
   },
   {
@@ -827,8 +903,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
@@ -844,16 +920,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
     "name": "SHOP 22, 22-24 NOBBY BUCKLEY DRIVE PARAFIELD 5106",
-    "locID": "LOC000192835114",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721513360"
+    "gnaf_pid": "GASA_721513360",
+    "match": "building"
    }
   },
   {
@@ -861,8 +938,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
@@ -870,7 +947,8 @@
     "locID": "LOC000192835114",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721513561"
+    "gnaf_pid": "GASA_721513561",
+    "match": "exact"
    }
   },
   {
@@ -878,8 +956,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
@@ -895,8 +973,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
@@ -904,7 +982,8 @@
     "locID": "LOC000192835409",
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721513919"
+    "gnaf_pid": "GASA_721513919",
+    "match": "exact"
    }
   },
   {
@@ -912,16 +991,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
     "name": "SHOP 3, 22-24 NOBBY BUCKLEY DRIVE PARAFIELD 5106",
-    "locID": "LOC000192835409",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721514056"
+    "gnaf_pid": "GASA_721514056",
+    "match": "building"
    }
   },
   {
@@ -929,16 +1009,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
     "name": "SHOP 2, 22-24 NOBBY BUCKLEY DRIVE PARAFIELD 5106",
-    "locID": "LOC000192835409",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721514081"
+    "gnaf_pid": "GASA_721514081",
+    "match": "building"
    }
   },
   {
@@ -946,16 +1027,17 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     138.63925523,
-     -34.79753347
+     138.63817931,
+     -34.79930084
     ]
    },
    "properties": {
     "name": "SHOP 1, 22-24 NOBBY BUCKLEY DRIVE PARAFIELD 5106",
-    "locID": "LOC000192835114",
+    "locID": null,
     "tech": "FTTP",
     "upgrade": "NULL_NA",
-    "gnaf_pid": "GASA_721514082"
+    "gnaf_pid": "GASA_721514082",
+    "match": "building"
    }
   }
  ]
